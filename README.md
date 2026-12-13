@@ -58,11 +58,66 @@ Keys needed: `GOOGLE_API_KEY` ([AI Studio](https://aistudio.google.com/apikey)),
 src/triage/   application code (config.py creates all models)
 scripts/      one-off scripts (check_setup.py)
 data/raw/     downloaded dataset (gitignored)
-data/kb/      knowledge-base documents (committed)
-evals/        LangSmith evaluations
+data/splits/  holdout.csv and dev.csv (committed)
+data/kb/      knowledge-base articles, one per intent (committed)
+evals/        evaluations; results in evals/results/
 tests/        pytest tests (model calls are mocked)
 docs/         notes and design docs
 ```
+
+## Week 1: knowledge base and retrieval
+
+### Commands
+```powershell
+.venv\Scripts\python -m triage.cli split           # holdout/dev splits -> data/splits/
+.venv\Scripts\python -m triage.cli build-kb        # 27 articles -> data/kb/ (no LLM calls)
+.venv\Scripts\python -m triage.cli index           # chunk + embed -> chroma_db/
+.venv\Scripts\python -m triage.cli eval-retrieval --n 100 --out retrieval_baseline.json
+.venv\Scripts\python -m triage.cli ask "I want my money back for order 123"   # ONE Gemini call
+```
+`build-kb` adds example customer questions by default; use `--no-with-examples` to leave them out.
+`eval-retrieval` writes to `evals/results/retrieval_latest.json` unless you pass `--out`.
+
+### Data splits
+- **holdout** (300 messages): stratified by intent (11–12 per intent) with seed 42.
+  It is the final test set: never used to build the knowledge base or to tune anything.
+- **dev** (300 messages): drawn the same way from the remaining rows; used while developing.
+- **build** (26,272 messages): every row whose `row_id` is in neither file. Only this set
+  is used to build the knowledge base.
+
+Both split files include `row_id` (the row's position in the original dataset) and are
+committed. That way everyone uses exactly the same test messages, even if the dataset
+or the split code changes. They are small (~200 KB each), and the dataset's
+CDLA-Sharing-1.0 licence allows sharing with credit to Bitext (see [Data](#data)).
+
+### Knowledge base
+One markdown article per intent (`data/kb/<CATEGORY>__<intent>.md`) with:
+- category and intent as front-matter, a title and a one-line description;
+- 3 representative answers: the Bitext responses closest to the intent's average
+  embedding (the most typical answers; "shortest" tends to pick vague one-liners);
+- optionally, 5 example customer questions picked the same way, skipping any message
+  that matches a dev or holdout message (ignoring case).
+
+Store-level placeholders (company name, support phone, hours, website, email, login and
+recovery URLs, live chat, currency, store location) are replaced with fictional
+**ShopNest** details from one dictionary at the top of
+[kb_builder.py](src/triage/kb_builder.py). Per-customer placeholders such as
+`{{Order Number}}` are left unchanged.
+
+Articles are split into 800-character chunks with 100 characters of overlap, because the
+embedding model only reads ~256 tokens (~1,000 characters) of each text.
+
+### Retrieval results (dev, first 100 messages, no LLM calls)
+| Knowledge base | hit@1 | hit@3 | Chunks |
+|---|---|---|---|
+| Baseline (answers only) | 0.94 | 1.00 | 102 |
+| v2 (+ 5 example questions) | 0.94 | 0.98 | 117 |
+
+The example questions did not improve retrieval. In both v2 top-3 misses, all 3 retrieved
+chunks came from the same (wrong) article, which pushed the right article out of the top 3.
+Bitext messages are generated from templates, so near-duplicate wording between the dev
+set and the knowledge base may still inflate these scores.
+Full results: [evals/results/](evals/results/).
 
 ## Licence
 Code: MIT (see [LICENSE](LICENSE)). Data: CDLA-Sharing-1.0, © Bitext.
