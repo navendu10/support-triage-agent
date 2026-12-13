@@ -6,6 +6,14 @@ intent: registration_problems
 
 **When customers ask this:** Customers hit an error or get stuck while registering.
 
+## Example customer questions
+
+- I have to inform of a signup issue
+- I am trying to inform of a problem with a signup
+- I want help to inform of problems with a sign-up
+- i do not know what i need to do to report errors with signup
+- how can I inform of a signup problem?
+
 ## Representative answers
 
 ### Answer 1

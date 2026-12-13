@@ -6,6 +6,14 @@ intent: change_shipping_address
 
 **When customers ask this:** Customers want to change where an order is delivered.
 
+## Example customer questions
+
+- I want assistance to update my delivery address
+- I want assistance trying to change my delivery address
+- i want help trying  to correct my delivery address
+- I have a trouble changing my delivery address
+- I have to modify my delivery address
+
 ## Representative answers
 
 ### Answer 1

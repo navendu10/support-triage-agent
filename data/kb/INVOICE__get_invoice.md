@@ -6,6 +6,14 @@ intent: get_invoice
 
 **When customers ask this:** Customers need a copy of an invoice sent or downloaded.
 
+## Example customer questions
+
+- how do i get my invoice #85632
+- i have to get my invoice #85632
+- i want help getting the invoice #00108
+- want help getting my invoice #85632
+- i dont know how i can download my invoice #85632
+
 ## Representative answers
 
 ### Answer 1

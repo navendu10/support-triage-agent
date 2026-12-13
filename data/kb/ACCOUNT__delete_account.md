@@ -6,6 +6,14 @@ intent: delete_account
 
 **When customers ask this:** Customers want to close or permanently delete their account.
 
+## Example customer questions
+
+- i dont know what i need to do to cancel my {{Account Type}} account
+- i want assistance to cancel a {{Account Type}} account
+- i want assistance cancelling an {{Account Category}} account
+- I want assistance deleting my standard account
+- i dont know what i need to do to delete a {{Account Category}} account
+
 ## Representative answers
 
 ### Answer 1

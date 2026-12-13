@@ -13,11 +13,12 @@ import numpy as np
 import pandas as pd
 
 from triage.config import get_embeddings
-from triage.data import ROOT, load_build_set
+from triage.data import ROOT, load_build_set, load_split
 
 KB_DIR = ROOT / "data" / "kb"
 SEED = 42
 N_ANSWERS = 3
+N_EXAMPLES = 5  # example customer questions per article (when enabled)
 SAMPLE_PER_INTENT = 200  # embed a fixed sample per intent to keep CPU time ~1 min
 
 # ---------------------------------------------------------------------------
@@ -113,7 +114,26 @@ def sample_unique(texts: pd.Series, n: int = SAMPLE_PER_INTENT) -> list[str]:
     return unique.sample(min(n, len(unique)), random_state=SEED).tolist()
 
 
-def render_article(category: str, intent: str, answers: list[str]) -> str:
+def normalise(text: str) -> str:
+    """Lowercase and trim, so 'Track my order ' matches 'track my order'."""
+    return text.strip().lower()
+
+
+def example_candidates(instructions: pd.Series, excluded: set[str]) -> pd.Series:
+    """Build-set messages that may be shown as examples.
+
+    Skips any message whose text exactly matches (case-insensitive) a dev or
+    holdout message. Otherwise the evaluation could find its own test question
+    pasted into an article and score an easy, unfair hit.
+    """
+    keep = ~instructions.map(normalise).isin(excluded)
+    candidates = instructions[keep]
+    # Drop case-insensitive duplicates so the 5 examples are all different.
+    return candidates[~candidates.map(normalise).duplicated()]
+
+
+def render_article(category: str, intent: str, answers: list[str],
+                   examples: list[str] | None = None) -> str:
     """Build the markdown text for one article."""
     title, description = INTENT_INFO.get(
         intent, (intent.replace("_", " ").capitalize(), f"Customers ask about: {intent.replace('_', ' ')}.")
@@ -127,16 +147,30 @@ def render_article(category: str, intent: str, answers: list[str]) -> str:
         "",
         f"**When customers ask this:** {description}",
         "",
-        "## Representative answers",
     ]
+    if examples:
+        # Real customer phrasings help retrieval: incoming messages are
+        # questions, so they match questions better than answers.
+        lines += ["## Example customer questions", ""]
+        lines += [f"- {fill_store_details(q).strip()}" for q in examples]
+        lines += [""]
+    lines += ["## Representative answers"]
     for i, answer in enumerate(answers, start=1):
         lines += ["", f"### Answer {i}", "", fill_store_details(answer).strip()]
     return "\n".join(lines) + "\n"
 
 
-def build_kb() -> list[Path]:
-    """Write one article per intent into data/kb/. Returns the written paths."""
+def build_kb(with_examples: bool = True) -> list[Path]:
+    """Write one article per intent into data/kb/. Returns the written paths.
+
+    with_examples adds an "Example customer questions" section. It is on by
+    default because it improved retrieval (see evals/results/ and the README).
+    """
     build = load_build_set()
+    # Every dev and holdout message, normalised, so examples never copy them.
+    test_messages = pd.concat([load_split("dev")["instruction"], load_split("holdout")["instruction"]])
+    excluded = set(test_messages.map(normalise))
+
     KB_DIR.mkdir(parents=True, exist_ok=True)
     for old in KB_DIR.glob("*.md"):  # start clean so removed intents disappear
         old.unlink()
@@ -144,8 +178,12 @@ def build_kb() -> list[Path]:
     written = []
     for (category, intent), group in build.groupby(["category", "intent"]):
         answers = closest_to_centre(sample_unique(group["response"]), N_ANSWERS)
+        examples = None
+        if with_examples:
+            candidates = example_candidates(group["instruction"], excluded)
+            examples = closest_to_centre(sample_unique(candidates), N_EXAMPLES)
         path = KB_DIR / f"{category}__{intent}.md"
-        path.write_text(render_article(category, intent, answers), encoding="utf-8")
+        path.write_text(render_article(category, intent, answers, examples), encoding="utf-8")
         written.append(path)
         print(f"  wrote {path.name}")
 

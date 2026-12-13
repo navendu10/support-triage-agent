@@ -6,6 +6,14 @@ intent: payment_issue
 
 **When customers ask this:** Customers had a payment fail, get declined or charge incorrectly.
 
+## Example customer questions
+
+- I want help notifying of problems with online payment
+- can you help me to notify of a problem with online payment?
+- I don't know how I can report problems with payment
+- I need assistance to inform of a problem with payments
+- how do i inform of troubles with online payment
+
 ## Representative answers
 
 ### Answer 1

@@ -1,0 +1,16 @@
+{
+  "n": 100,
+  "hit@1": 0.94,
+  "hit@3": 0.98,
+  "top_wrong_matches": {
+    "change_order -> cancel_order": 2,
+    "cancel_order -> change_order": 1,
+    "check_payment_methods -> payment_issue": 1,
+    "check_refund_policy -> track_refund": 1,
+    "check_refund_policy -> get_refund": 1
+  },
+  "kb_has_example_questions": true,
+  "chunk_size": 800,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "run_at": "2026-12-13T13:58:31+00:00"
+}

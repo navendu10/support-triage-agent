@@ -6,6 +6,14 @@ intent: review
 
 **When customers ask this:** Customers want to share feedback or review a product or service.
 
+## Example customer questions
+
+- I want assistance to leave feedback about a product
+- I want assistance to leave some feedback for a product
+- want assistance to send my feedback about a product
+- I need help submitting some feedback about a product
+- I would like to submit my feedback about a product, help me
+
 ## Representative answers
 
 ### Answer 1

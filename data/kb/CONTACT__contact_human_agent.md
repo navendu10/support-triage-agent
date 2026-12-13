@@ -6,6 +6,14 @@ intent: contact_human_agent
 
 **When customers ask this:** Customers want to speak to a real person instead of a bot.
 
+## Example customer questions
+
+- assistance to talk to an agent
+- i want assistance talking with somebody
+- I don't know how to chat with an agent
+- I want help to talk with a human agent
+- i want assistance to talk to a person
+
 ## Representative answers
 
 ### Answer 1

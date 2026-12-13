@@ -6,6 +6,14 @@ intent: recover_password
 
 **When customers ask this:** Customers forgot their password or cannot log in.
 
+## Example customer questions
+
+- I forgot my user account PIN code, help me recover it
+- how do i recover the pin code of my user account
+- what do I need to do to recover my user account PIN code?
+- can you help me recover my user account PIN code ?
+- I lost the access key of my account, help me reset it
+
 ## Representative answers
 
 ### Answer 1

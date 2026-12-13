@@ -6,6 +6,14 @@ intent: delivery_options
 
 **When customers ask this:** Customers ask which delivery methods and speeds are available.
 
+## Example customer questions
+
+- I need help checking what delivery options are there
+- I need to check what damn delivery methods are available
+- help me to see what delivery options i have
+- can you help me check what delivery methods are available?
+- I have got to see what delivery options are there
+
 ## Representative answers
 
 ### Answer 1

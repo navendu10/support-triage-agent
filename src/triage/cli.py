@@ -19,7 +19,10 @@ def main(argv: list[str] | None = None) -> None:
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("split", help="create holdout/dev splits in data/splits/")
-    sub.add_parser("build-kb", help="write KB articles to data/kb/ (no LLM calls)")
+    kb = sub.add_parser("build-kb", help="write KB articles to data/kb/ (no LLM calls)")
+    # BooleanOptionalAction gives both --with-examples and --no-with-examples.
+    kb.add_argument("--with-examples", action=argparse.BooleanOptionalAction, default=True,
+                    help="add 5 example customer questions per article (default: on)")
     sub.add_parser("index", help="rebuild the Chroma index from data/kb/")
     ask = sub.add_parser("ask", help="answer one message (makes ONE chat model call)")
     ask.add_argument("message")
@@ -36,7 +39,7 @@ def main(argv: list[str] | None = None) -> None:
         run_split()
     elif args.command == "build-kb":
         from triage.kb_builder import build_kb
-        build_kb()
+        build_kb(with_examples=args.with_examples)
     elif args.command == "index":
         from triage.retriever import build_index
         build_index()
