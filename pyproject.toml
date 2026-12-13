@@ -13,6 +13,7 @@ dependencies = [
     "langchain-google-genai",   # Gemini chat models
     "langchain-huggingface",    # local HuggingFaceEmbeddings
     "langchain-chroma",         # current Chroma vector store integration
+    "langchain-text-splitters", # splits KB articles into chunks
     "sentence-transformers",    # runs the embedding model locally
     # Tracing and evaluation
     "langsmith",
