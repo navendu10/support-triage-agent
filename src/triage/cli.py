@@ -11,6 +11,8 @@ Run from the project root:
 import argparse
 import sys
 
+from langsmith import tracing_context
+
 from triage.data import ROOT
 
 
@@ -33,6 +35,19 @@ def main(argv: list[str] | None = None) -> None:
 
     args = parser.parse_args(argv)
 
+    if args.command == "ask":
+        # `ask` is the one command we WANT traced in LangSmith: one trace per question.
+        run_command(args)
+    else:
+        # Tracing off for the offline commands. LangSmith otherwise records one
+        # trace per retriever search, so `eval-retrieval --n 300` alone would use
+        # 300 of the free 5,000 traces/month, and these traces tell us nothing
+        # the printed results don't. This overrides LANGSMITH_TRACING=true.
+        with tracing_context(enabled=False):
+            run_command(args)
+
+
+def run_command(args: argparse.Namespace) -> None:
     # Imports are inside each branch so e.g. `split` doesn't load the embedding model.
     if args.command == "split":
         from triage.data import run_split
