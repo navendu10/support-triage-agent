@@ -6,14 +6,6 @@ intent: complaint
 
 **When customers ask this:** Customers are unhappy and want to file a complaint.
 
-## Example customer questions
-
-- need assistance making a consumer claim against ur company
-- I'm trying to lodge a customer claim against ur organization
-- help me to  lodge a customer claim against ur organization
-- I'm trying to make a  customer claim against ur company
-- i have got to make an consumer claim against ur business
-
 ## Representative answers
 
 ### Answer 1

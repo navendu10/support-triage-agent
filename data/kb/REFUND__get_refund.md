@@ -6,14 +6,6 @@ intent: get_refund
 
 **When customers ask this:** Customers want their money back for an order.
 
-## Example customer questions
-
-- I do not know how I can request refunds of money
-- want help obtaining refunds of my money
-- assistance to request a reimbursement of my money
-- I want assistance to demand refunds of my  money
-- I do not know how I can obtain refunds of money
-
 ## Representative answers
 
 ### Answer 1

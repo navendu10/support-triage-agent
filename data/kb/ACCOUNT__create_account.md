@@ -6,14 +6,6 @@ intent: create_account
 
 **When customers ask this:** Customers want to sign up for a new ShopNest account.
 
-## Example customer questions
-
-- I want help opening a standard account
-- I want assistamce creating a standard account
-- how can i create a standard account
-- need to create a standard account
-- i do not know hows i could open a standard account
-
 ## Representative answers
 
 ### Answer 1

@@ -6,14 +6,6 @@ intent: track_order
 
 **When customers ask this:** Customers want to know where their order is.
 
-## Example customer questions
-
-- see status of purchase {{Order Number}}
-- help me see the status of purchase {{Order Number}}
-- I have to see the status of purchase {{Order Number}}
-- want help to see the status of purchase {{Order Number}}
-- where do I see the status of purchase {{Order Number}}?
-
 ## Representative answers
 
 ### Answer 1

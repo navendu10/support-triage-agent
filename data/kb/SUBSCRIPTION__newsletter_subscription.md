@@ -6,14 +6,6 @@ intent: newsletter_subscription
 
 **When customers ask this:** Customers want to subscribe to or unsubscribe from the newsletter.
 
-## Example customer questions
-
-- I want to unsubscribe to your corporate newsletter, help me
-- i need assistance to unsubscribe to the company newsletter
-- i need help to unsubscribe to ur company newsletter
-- I need assistance to unsubscribe to the corporate newsletter
-- help me to unsubscribe from the company newsletter
-
 ## Representative answers
 
 ### Answer 1

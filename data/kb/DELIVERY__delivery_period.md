@@ -6,14 +6,6 @@ intent: delivery_period
 
 **When customers ask this:** Customers ask how long delivery takes or when their order will arrive.
 
-## Example customer questions
-
-- I need help checking how soon can I expect my shipment
-- want assistance to see how soon can i expectr my shipment
-- I am trying to see when will my item arrive
-- assistance seeing how soon can i expect the shipment
-- I am trying to see how soon can I expect my shipment
-
 ## Representative answers
 
 ### Answer 1

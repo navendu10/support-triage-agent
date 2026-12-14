@@ -160,11 +160,12 @@ def render_article(category: str, intent: str, answers: list[str],
     return "\n".join(lines) + "\n"
 
 
-def build_kb(with_examples: bool = True) -> list[Path]:
+def build_kb(with_examples: bool = False) -> list[Path]:
     """Write one article per intent into data/kb/. Returns the written paths.
 
-    with_examples adds an "Example customer questions" section. It is on by
-    default because it improved retrieval (see evals/results/ and the README).
+    with_examples adds an "Example customer questions" section. It is off by
+    default because it did not improve retrieval (see evals/results/ and the
+    README); keep it for experiments.
     """
     build = load_build_set()
     # Every dev and holdout message, normalised, so examples never copy them.

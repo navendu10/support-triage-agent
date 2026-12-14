@@ -6,14 +6,6 @@ intent: check_payment_methods
 
 **When customers ask this:** Customers ask which payment methods are accepted.
 
-## Example customer questions
-
-- help me check your available payment methods
-- I need help to see what payment methods are accepted
-- I need to check the available payment methods, help me
-- I have to list your accepted payment methods
-- i want help to see ur available payment methods
-
 ## Representative answers
 
 ### Answer 1

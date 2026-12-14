@@ -6,14 +6,6 @@ intent: set_up_shipping_address
 
 **When customers ask this:** Customers want to add or save a new shipping address.
 
-## Example customer questions
-
-- I want help setting a new shipping address up
-- help me setting up another delivery address
-- I have a problem setting another delivery address up
-- I have to set my new delivery address up, I need assistance
-- help me to set the delivery address up
-
 ## Representative answers
 
 ### Answer 1

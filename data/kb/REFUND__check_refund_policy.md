@@ -6,14 +6,6 @@ intent: check_refund_policy
 
 **When customers ask this:** Customers ask about the rules for getting a refund.
 
-## Example customer questions
-
-- I want help to check in which cases can I ask for refunds
-- want help to check in what cases can i request refunds
-- I want help seeing in what cases can I ask for refunds
-- assistance to see in which cases can i ask for refunds
-- need help to see in what cases can I ask for refunds
-
 ## Representative answers
 
 ### Answer 1

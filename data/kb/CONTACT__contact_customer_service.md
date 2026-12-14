@@ -6,14 +6,6 @@ intent: contact_customer_service
 
 **When customers ask this:** Customers want to know how and when to reach support.
 
-## Example customer questions
-
-- where to see at what time I can call customer support?
-- where do I see at what time I can contact customer support?
-- see what hours i can reach customer support
-- help to see at what time i can reach customer support
-- where can I see at what time I can reach customer support?
-
 ## Representative answers
 
 ### Answer 1

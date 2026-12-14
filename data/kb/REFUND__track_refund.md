@@ -6,14 +6,6 @@ intent: track_refund
 
 **When customers ask this:** Customers want to know the status of a refund they requested.
 
-## Example customer questions
-
-- could ya help me checking the current status of my refund
-- i need assistance to see the refund status
-- help me check the status of my reimbursement
-- assistance seeing the refund current status
-- want assistance checking my refund current status
-
 ## Representative answers
 
 ### Answer 1

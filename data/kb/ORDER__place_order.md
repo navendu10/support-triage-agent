@@ -6,14 +6,6 @@ intent: place_order
 
 **When customers ask this:** Customers need help buying something or completing checkout.
 
-## Example customer questions
-
-- I need assistance purchasing several products
-- assistance purchasing a few of your item
-- I want help to purchase some items
-- need assistance purchasing some of ur article
-- I want assistance to purchase a few of your item
-
 ## Representative answers
 
 ### Answer 1

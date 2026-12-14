@@ -72,11 +72,12 @@ docs/         notes and design docs
 .venv\Scripts\python -m triage.cli split           # holdout/dev splits -> data/splits/
 .venv\Scripts\python -m triage.cli build-kb        # 27 articles -> data/kb/ (no LLM calls)
 .venv\Scripts\python -m triage.cli index           # chunk + embed -> chroma_db/
-.venv\Scripts\python -m triage.cli eval-retrieval --n 100 --out retrieval_baseline.json
+.venv\Scripts\python -m triage.cli eval-retrieval --n 300 --out retrieval_baseline.json
 .venv\Scripts\python -m triage.cli ask "I want my money back for order 123"   # ONE Gemini call
 ```
-`build-kb` adds example customer questions by default; use `--no-with-examples` to leave them out.
-`eval-retrieval` writes to `evals/results/retrieval_latest.json` unless you pass `--out`.
+`build-kb` leaves out example customer questions by default; add `--with-examples` to
+experiment with them. `eval-retrieval` writes to `evals/results/retrieval_latest.json`
+(gitignored) unless you pass `--out`.
 
 ### Data splits
 - **holdout** (300 messages): stratified by intent (11–12 per intent) with seed 42.
@@ -95,8 +96,9 @@ One markdown article per intent (`data/kb/<CATEGORY>__<intent>.md`) with:
 - category and intent as front-matter, a title and a one-line description;
 - 3 representative answers: the Bitext responses closest to the intent's average
   embedding (the most typical answers; "shortest" tends to pick vague one-liners);
-- optionally, 5 example customer questions picked the same way, skipping any message
-  that matches a dev or holdout message (ignoring case).
+- with `--with-examples` (an experiment, off by default): 5 example customer questions
+  picked the same way, skipping any message that matches a dev or holdout message
+  (ignoring case).
 
 Store-level placeholders (company name, support phone, hours, website, email, login and
 recovery URLs, live chat, currency, store location) are replaced with fictional
@@ -107,17 +109,25 @@ recovery URLs, live chat, currency, store location) are replaced with fictional
 Articles are split into 800-character chunks with 100 characters of overlap, because the
 embedding model only reads ~256 tokens (~1,000 characters) of each text.
 
-### Retrieval results (dev, first 100 messages, no LLM calls)
+### Retrieval results (all 300 dev messages, no LLM calls)
 | Knowledge base | hit@1 | hit@3 | Chunks |
 |---|---|---|---|
-| Baseline (answers only) | 0.94 | 1.00 | 102 |
-| v2 (+ 5 example questions) | 0.94 | 0.98 | 117 |
+| **Baseline (answers only, default)** | 0.897 | 0.963 | 102 |
+| v2 (+ 5 example questions) | 0.910 | 0.957 | 117 |
 
-The example questions did not improve retrieval. In both v2 top-3 misses, all 3 retrieved
-chunks came from the same (wrong) article, which pushed the right article out of the top 3.
-Bitext messages are generated from templates, so near-duplicate wording between the dev
-set and the knowledge base may still inflate these scores.
+The example questions gave no clear gain: hit@1 rose by 4 messages and hit@3 fell by 2,
+so the simpler baseline is the default. A likely reason is that the chosen examples were
+near-duplicates of each other (e.g. "see status of purchase {{Order Number}}" five
+times), so they added little new wording. hit@3 is already above 95% because Bitext
+messages are generated from templates and closely resemble the knowledge base, so this
+test has little room to show gains; the harder evaluation comes in Week 4.
 Full results: [evals/results/](evals/results/).
+
+### Ideas to try later
+- Keep only the best chunk per article, so the top 3 results come from 3 different
+  articles. In several misses, all 3 chunks came from the same wrong article.
+- Choose diverse example questions (e.g. spread out across the intent's messages)
+  instead of the 5 most typical ones.
 
 ## Licence
 Code: MIT (see [LICENSE](LICENSE)). Data: CDLA-Sharing-1.0, © Bitext.

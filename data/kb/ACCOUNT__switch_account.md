@@ -6,14 +6,6 @@ intent: switch_account
 
 **When customers ask this:** Customers want to change to a different account or plan type.
 
-## Example customer questions
-
-- I do not know what to do to change to the {{Account Type}} account
-- how do I change to the standard account?
-- i dont know what to do to switch to the {{Account Type}} account
-- I don't know what to do to change to the {{Account Type}} account
-- can you help me change to the standard account?
-
 ## Representative answers
 
 ### Answer 1

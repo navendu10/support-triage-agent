@@ -21,8 +21,8 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("split", help="create holdout/dev splits in data/splits/")
     kb = sub.add_parser("build-kb", help="write KB articles to data/kb/ (no LLM calls)")
     # BooleanOptionalAction gives both --with-examples and --no-with-examples.
-    kb.add_argument("--with-examples", action=argparse.BooleanOptionalAction, default=True,
-                    help="add 5 example customer questions per article (default: on)")
+    kb.add_argument("--with-examples", action=argparse.BooleanOptionalAction, default=False,
+                    help="experiment: add 5 example customer questions per article (default: off)")
     sub.add_parser("index", help="rebuild the Chroma index from data/kb/")
     ask = sub.add_parser("ask", help="answer one message (makes ONE chat model call)")
     ask.add_argument("message")

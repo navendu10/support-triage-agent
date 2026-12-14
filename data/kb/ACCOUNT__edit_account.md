@@ -6,14 +6,6 @@ intent: edit_account
 
 **When customers ask this:** Customers want to update their name, email or other profile details.
 
-## Example customer questions
-
-- edit information on account
-- editing info on standard account
-- i want assistance changing the info on my user account
-- editing account
-- changing info on standard account
-
 ## Representative answers
 
 ### Answer 1

@@ -6,14 +6,6 @@ intent: change_order
 
 **When customers ask this:** Customers want to add, remove or change items in an order.
 
-## Example customer questions
-
-- how do I modify purchase {{Order Number}}?
-- change purchase {{Order Number}}
-- modify purchase {{Order Number}}
-- how can i change purchase {{Order Number}}
-- help me edit purchase {{Order Number}}
-
 ## Representative answers
 
 ### Answer 1

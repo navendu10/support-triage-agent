@@ -6,14 +6,6 @@ intent: check_cancellation_fee
 
 **When customers ask this:** Customers ask whether cancelling costs anything and how much.
 
-## Example customer questions
-
-- want help to check the early termination fees
-- I don't know how I can check the early termination fees
-- how to see the early termination  fees?
-- need assistance checking the early termination fee
-- I don't know how I can see the termination fee
-
 ## Representative answers
 
 ### Answer 1

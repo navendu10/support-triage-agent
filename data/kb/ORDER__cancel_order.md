@@ -6,14 +6,6 @@ intent: cancel_order
 
 **When customers ask this:** Customers want to cancel an order they placed.
 
-## Example customer questions
-
-- i need assistance to cancel order {{Order Number}}
-- can you help me cancel order {{Order Number}}?
-- I want assistance to cancel order {{Order Number}}
-- i need assistance canceling order {{Order Number}}
-- need assistance to cancel order {{Order Number}}
-
 ## Representative answers
 
 ### Answer 1

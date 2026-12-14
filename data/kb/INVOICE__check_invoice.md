@@ -6,14 +6,6 @@ intent: check_invoice
 
 **When customers ask this:** Customers want to view or understand an existing invoice.
 
-## Example customer questions
-
-- help me looking for my bill from {{Person Name}}
-- I want help to look for my invoice #85632
-- I don't know what to do to look for my bill from {{Person Name}}
-- help locating my invoice #00108
-- assistance giving a quick look at my bill from {{Person Name}}
-
 ## Representative answers
 
 ### Answer 1
