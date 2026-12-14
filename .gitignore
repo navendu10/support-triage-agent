@@ -223,3 +223,5 @@ __marimo__/
 data/raw/
 # Local Chroma vector store files
 chroma_db/
+# Scratch eval output (named results are committed)
+evals/results/retrieval_latest.json

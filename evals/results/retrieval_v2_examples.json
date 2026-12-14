@@ -1,0 +1,21 @@
+{
+  "n": 300,
+  "hit@1": 0.91,
+  "hit@3": 0.957,
+  "top_wrong_matches": {
+    "delivery_period -> track_order": 4,
+    "get_refund -> track_refund": 4,
+    "change_order -> cancel_order": 2,
+    "create_account -> switch_account": 2,
+    "delivery_period -> delivery_options": 2,
+    "cancel_order -> change_order": 1,
+    "check_payment_methods -> payment_issue": 1,
+    "check_refund_policy -> track_refund": 1,
+    "check_refund_policy -> get_refund": 1,
+    "edit_account -> switch_account": 1
+  },
+  "kb_has_example_questions": true,
+  "chunk_size": 800,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "run_at": "2026-12-14T12:13:06+00:00"
+}
