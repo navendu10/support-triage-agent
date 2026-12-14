@@ -1,6 +1,7 @@
 """Answer a customer message from the knowledge base (retrieve, then one LLM call)."""
 
 from langchain_core.prompts import ChatPromptTemplate
+from langsmith import traceable
 
 from triage.config import get_chat_model
 from triage.retriever import get_retriever
@@ -23,6 +24,11 @@ def format_context(docs) -> str:
     return "\n\n".join(f"[{d.metadata['source']}]\n{d.page_content}" for d in docs)
 
 
+# @traceable makes this function the parent run in LangSmith. Without it, the
+# retriever search and the model call each appear as a separate trace; with it,
+# one ask = one "ask" trace with both nested inside, so it is easier to read and
+# counts as one trace against the free monthly quota.
+@traceable(name="ask")
 def answer(message: str, retriever=None, model=None) -> dict:
     """Return {"answer": str, "sources": [article file names]}.
 

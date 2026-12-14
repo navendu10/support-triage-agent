@@ -4,8 +4,15 @@ from unittest.mock import MagicMock
 
 from langchain_core.documents import Document
 from langchain_core.messages import AIMessage
+from langsmith.run_helpers import is_traceable_function
 
 from triage import rag
+
+
+def test_answer_is_traceable_so_one_ask_is_one_trace():
+    # @traceable(name="ask") makes answer() the parent run, with the retriever
+    # and model calls nested inside it (instead of two separate traces).
+    assert is_traceable_function(rag.answer)
 
 
 def make_doc(source: str, text: str = "Refunds take 5-7 days.") -> Document:
