@@ -22,7 +22,7 @@ ARCHITECTURE_MD = ROOT / "docs" / "architecture.md"
 NODE_DESCRIPTIONS = {
     "classify": "Asks the chat model (structured output) for category, intent and a one-sentence reason; "
                 "if the category disagrees with the intent, the intent's KB category wins and "
-                "`category_overridden` is set.",
+                "`category_overridden` is set; if the category is `OTHER`, the intent is cleared.",
     "retrieve": "Finds the 3 most similar knowledge-base chunks within the predicted category, "
                 "falling back to an unfiltered search if the filter returns nothing.",
     "draft_reply": "Asks the chat model to answer using only the retrieved articles (the Week 1 prompt).",
