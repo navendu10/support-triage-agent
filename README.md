@@ -161,27 +161,34 @@ always matches `data/kb/`. The state passed between nodes is defined in
 ### Commands
 ```powershell
 .venv\Scripts\python -m triage.cli triage "I want my money back for order 123"   # shows every step
-.venv\Scripts\python -m triage.cli eval-classify --n 30 --out classify_baseline.json   # ~5 min
+.venv\Scripts\python -m triage.cli eval-classify --n 27 --out classify_baseline.json   # ~5 min
 .venv\Scripts\python -m triage.cli export-graph       # regenerate docs/architecture.md
 ```
 `triage` prints the category, intent, reason, route, sources and reply, and is one LangSmith trace.
-`eval-classify` runs only the `classify` node on the first N dev messages, one at a time
-(rate-limited to 6 calls/minute), as one LangSmith trace per message. Without `--out` it
-writes `evals/results/classify_latest.json` (gitignored).
+`eval-classify` runs only the `classify` node, one message at a time (rate-limited to 6
+calls/minute), as one LangSmith trace per message. Without `--out` it writes
+`evals/results/classify_latest.json` (gitignored).
 
-### Classification results (dev, first 30 messages)
+**Evaluation sample.** Both `eval-classify` and `eval-retrieval` pick their N dev messages
+round-robin across intents (alphabetical order, seed 42; see `eval_sample` in
+[data.py](src/triage/data.py)): `--n 27` tests one message per intent, `--n 54` two.
+The results JSON records the sampling method and the intents covered. The Week 1 retrieval
+numbers are unaffected: they used all 300 dev messages, which this method also selects.
+
+### Classification results (dev, 27 messages: one per intent)
 | Metric | Value |
 |---|---|
-| Category accuracy, raw model output | 0.933 (28/30) |
-| Category accuracy, final (after override) | 0.933 (28/30) |
-| Intent accuracy | 0.867 (26/30) |
+| Category accuracy, raw model output | 0.963 (26/27) |
+| Category accuracy, final (after override) | 0.963 (26/27) |
+| Intent accuracy | 0.852 (23/27) |
 | Category overrides | 0 |
 
-Model: `gemini-3.5-flash-lite`. All 4 intent errors are between similar intents:
-`change_shipping_address → set_up_shipping_address` (2, same category),
-`cancel_order → check_cancellation_fee` and `cancel_order → payment_issue` (these two are
-also the 2 category errors). The override never fired on these 30 messages. Thirty messages
-is a small sample (one message = 3.3 points), so treat these numbers as a first baseline.
+Model: `gemini-3.5-flash-lite`. The 4 intent errors are between similar intents:
+`check_invoice ↔ get_invoice` (one each way), `change_shipping_address → set_up_shipping_address`
+and `review → contact_customer_service`; only the last one is also a category error
+(FEEDBACK vs CONTACT). With one message per intent, each message is worth 3.7 points, so
+treat this as a first baseline. An earlier run took the first 30 rows of `dev.csv`, which is
+grouped by intent, so it covered only 3 of the 27 intents; this run replaces it.
 Full results: [evals/results/classify_baseline.json](evals/results/classify_baseline.json).
 
 ## Licence
