@@ -1,0 +1,15 @@
+{
+  "n": 30,
+  "category_accuracy_raw": 0.933,
+  "category_accuracy_final": 0.933,
+  "intent_accuracy": 0.867,
+  "category_overrides": 0,
+  "errors": 0,
+  "top_intent_confusions": {
+    "change_shipping_address -> set_up_shipping_address": 2,
+    "cancel_order -> check_cancellation_fee": 1,
+    "cancel_order -> payment_issue": 1
+  },
+  "chat_model": "google_genai:gemini-3.5-flash-lite",
+  "run_at": "2026-12-18T11:28:22+00:00"
+}

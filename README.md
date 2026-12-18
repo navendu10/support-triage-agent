@@ -172,10 +172,17 @@ writes `evals/results/classify_latest.json` (gitignored).
 ### Classification results (dev, first 30 messages)
 | Metric | Value |
 |---|---|
-| Category accuracy, raw model output | _to be filled in_ |
-| Category accuracy, final (after override) | _to be filled in_ |
-| Intent accuracy | _to be filled in_ |
-| Category overrides | _to be filled in_ |
+| Category accuracy, raw model output | 0.933 (28/30) |
+| Category accuracy, final (after override) | 0.933 (28/30) |
+| Intent accuracy | 0.867 (26/30) |
+| Category overrides | 0 |
+
+Model: `gemini-3.5-flash-lite`. All 4 intent errors are between similar intents:
+`change_shipping_address → set_up_shipping_address` (2, same category),
+`cancel_order → check_cancellation_fee` and `cancel_order → payment_issue` (these two are
+also the 2 category errors). The override never fired on these 30 messages. Thirty messages
+is a small sample (one message = 3.3 points), so treat these numbers as a first baseline.
+Full results: [evals/results/classify_baseline.json](evals/results/classify_baseline.json).
 
 ## Licence
 Code: MIT (see [LICENSE](LICENSE)). Data: CDLA-Sharing-1.0, © Bitext.
