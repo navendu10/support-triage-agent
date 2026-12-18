@@ -1,0 +1,33 @@
+"""The structured output the classify node asks the model for.
+
+The allowed values are built from data/kb/ at import time, so adding or
+removing an article automatically changes what the model may answer.
+`Literal[...]` becomes an "enum" in the JSON schema sent to Gemini, so the
+model can only pick one of these exact strings.
+"""
+
+from typing import Literal, Optional
+
+from pydantic import BaseModel, Field
+
+from triage import kb
+
+OTHER = "OTHER"  # for messages unrelated to an online store
+
+CATEGORIES: tuple[str, ...] = kb.categories() + (OTHER,)
+INTENTS: tuple[str, ...] = kb.intents()
+
+# Literal[("A", "B")] is the same as Literal["A", "B"]: built from a tuple at runtime.
+CategoryLiteral = Literal[CATEGORIES]
+IntentLiteral = Literal[INTENTS]
+
+
+class Classification(BaseModel):
+    """How to triage one customer message."""
+
+    category: CategoryLiteral = Field(
+        description="The message's category, or OTHER if it is unrelated to an online store.")
+    intent: Optional[IntentLiteral] = Field(
+        default=None,
+        description="The single best-matching intent, or null if none fits (e.g. category OTHER).")
+    reason: str = Field(description="One short sentence explaining the choice.")
