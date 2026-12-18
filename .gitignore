@@ -225,3 +225,4 @@ data/raw/
 chroma_db/
 # Scratch eval output (named results are committed)
 evals/results/retrieval_latest.json
+evals/results/classify_latest.json
