@@ -1,47 +1,18 @@
-"""Answer a customer message from the knowledge base (retrieve, then one LLM call)."""
+"""Week 1 entry point, kept so the `ask` command still works.
 
-from langchain_core.prompts import ChatPromptTemplate
-from langsmith import traceable
+answer() now runs the Week 2 LangGraph workflow (classify -> retrieve ->
+draft_reply, or classify -> handoff) and returns the Week 1 result shape.
+That means ask makes 2 model calls (classify + draft), or 1 on the handoff path.
+The prompt it used to hold now lives in prompts.py.
+"""
 
-from triage.config import get_chat_model
-from triage.retriever import get_retriever
-
-PROMPT = ChatPromptTemplate.from_messages([
-    ("system",
-     "You are a customer support assistant for ShopNest, an online store.\n"
-     "Answer ONLY using the information in the articles below. Do not invent policies, "
-     "prices, dates or contact details.\n"
-     "Keep the answer under 120 words.\n"
-     "If the articles do not cover the question, say that a human agent will follow up.\n"
-     "End with the sign-off: ShopNest Support\n\n"
-     "Articles:\n{context}"),
-    ("human", "{message}"),
-])
+from triage.graph import run
 
 
-def format_context(docs) -> str:
-    """Join retrieved chunks, labelled with their source file."""
-    return "\n\n".join(f"[{d.metadata['source']}]\n{d.page_content}" for d in docs)
-
-
-# @traceable makes this function the parent run in LangSmith. Without it, the
-# retriever search and the model call each appear as a separate trace; with it,
-# one ask = one "ask" trace with both nested inside, so it is easier to read and
-# counts as one trace against the free monthly quota.
-@traceable(name="ask")
-def answer(message: str, retriever=None, model=None) -> dict:
+def answer(message: str) -> dict:
     """Return {"answer": str, "sources": [article file names]}.
 
-    retriever and model can be passed in (e.g. fakes in tests); by default
-    they come from retriever.py and config.py.
+    The graph run is one LangSmith trace named "ask", with every step nested inside.
     """
-    retriever = retriever or get_retriever(k=3)
-    model = model or get_chat_model()
-
-    docs = retriever.invoke(message)
-    reply = model.invoke(PROMPT.format_messages(context=format_context(docs), message=message))
-
-    # Unique file names, keeping retrieval order.
-    sources = list(dict.fromkeys(d.metadata["source"] for d in docs))
-    # .text joins the text parts (Gemini 3.x returns a list of content blocks).
-    return {"answer": reply.text, "sources": sources}
+    state = run(message, run_name="ask")
+    return {"answer": state["reply"], "sources": state.get("sources", [])}

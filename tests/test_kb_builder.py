@@ -1,7 +1,7 @@
 """Tests for article rendering and placeholder replacement (no embeddings, no network)."""
 
 from triage import kb_builder
-from triage.retriever import parse_article
+from triage.kb import parse_article
 
 
 def test_store_placeholders_replaced_customer_placeholders_kept():

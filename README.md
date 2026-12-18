@@ -62,7 +62,7 @@ data/splits/  holdout.csv and dev.csv (committed)
 data/kb/      knowledge-base articles, one per intent (committed)
 evals/        evaluations; results in evals/results/
 tests/        pytest tests (model calls are mocked)
-docs/         notes and design docs
+docs/         architecture.md (generated graph diagram) and notes
 ```
 
 ## Week 1: knowledge base and retrieval
@@ -73,8 +73,10 @@ docs/         notes and design docs
 .venv\Scripts\python -m triage.cli build-kb        # 27 articles -> data/kb/ (no LLM calls)
 .venv\Scripts\python -m triage.cli index           # chunk + embed -> chroma_db/
 .venv\Scripts\python -m triage.cli eval-retrieval --n 300 --out retrieval_baseline.json
-.venv\Scripts\python -m triage.cli ask "I want my money back for order 123"   # ONE Gemini call
+.venv\Scripts\python -m triage.cli ask "I want my money back for order 123"   # see note below
 ```
+Since Week 2, `ask` runs the LangGraph workflow, so it makes 2 Gemini calls (classify + reply),
+or 1 when the message is handed off to a human.
 `build-kb` leaves out example customer questions by default; add `--with-examples` to
 experiment with them. `eval-retrieval` writes to `evals/results/retrieval_latest.json`
 (gitignored) unless you pass `--out`.
@@ -128,6 +130,66 @@ Full results: [evals/results/](evals/results/).
   articles. In several misses, all 3 chunks came from the same wrong article.
 - Choose diverse example questions (e.g. spread out across the intent's messages)
   instead of the 5 most typical ones.
+
+## Week 2: LangGraph workflow
+
+Each message goes through a small LangGraph `StateGraph`. The model first classifies it.
+A plain Python rule then decides whether to answer from the knowledge base or hand it to a
+human. See [docs/architecture.md](docs/architecture.md) for the generated diagram.
+
+```mermaid
+graph TD;
+	__start__([START]) --> classify;
+	classify -.->|OTHER or contact_human_agent| handoff;
+	classify -.->|everything else| retrieve;
+	retrieve --> draft_reply;
+	draft_reply --> __end__([END]);
+	handoff --> __end__;
+```
+
+| Node | What it does | Model calls |
+|---|---|---|
+| `classify` | Structured output (`Classification`: category, intent, reason). If the category disagrees with the intent, the intent's KB category wins and `category_overridden` is set. | 1 |
+| `retrieve` | Top 3 chunks filtered to the predicted category; unfiltered if the filter finds nothing. | 0 |
+| `draft_reply` | Answers only from the retrieved articles (the Week 1 prompt). | 1 |
+| `handoff` | Fixed "a human agent will follow up" reply. | 0 |
+
+The allowed categories and intents are read from the knowledge base articles, so the schema
+always matches `data/kb/`. The state passed between nodes is defined in
+[state.py](src/triage/state.py).
+
+### Commands
+```powershell
+.venv\Scripts\python -m triage.cli triage "I want my money back for order 123"   # shows every step
+.venv\Scripts\python -m triage.cli eval-classify --n 27 --out classify_baseline.json   # ~5 min
+.venv\Scripts\python -m triage.cli export-graph       # regenerate docs/architecture.md
+```
+`triage` prints the category, intent, reason, route, sources and reply, and is one LangSmith trace.
+`eval-classify` runs only the `classify` node, one message at a time (rate-limited to 6
+calls/minute), as one LangSmith trace per message. Without `--out` it writes
+`evals/results/classify_latest.json` (gitignored).
+
+**Evaluation sample.** Both `eval-classify` and `eval-retrieval` pick their N dev messages
+round-robin across intents (alphabetical order, seed 42; see `eval_sample` in
+[data.py](src/triage/data.py)): `--n 27` tests one message per intent, `--n 54` two.
+The results JSON records the sampling method and the intents covered. The Week 1 retrieval
+numbers are unaffected: they used all 300 dev messages, which this method also selects.
+
+### Classification results (dev, 27 messages: one per intent)
+| Metric | Value |
+|---|---|
+| Category accuracy, raw model output | 0.963 (26/27) |
+| Category accuracy, final (after override) | 0.963 (26/27) |
+| Intent accuracy | 0.852 (23/27) |
+| Category overrides | 0 |
+
+Model: `gemini-3.5-flash-lite`. The 4 intent errors are between similar intents:
+`check_invoice ↔ get_invoice` (one each way), `change_shipping_address → set_up_shipping_address`
+and `review → contact_customer_service`; only the last one is also a category error
+(FEEDBACK vs CONTACT). With one message per intent, each message is worth 3.7 points, so
+treat this as a first baseline. An earlier run took the first 30 rows of `dev.csv`, which is
+grouped by intent, so it covered only 3 of the 27 intents; this run replaces it.
+Full results: [evals/results/classify_baseline.json](evals/results/classify_baseline.json).
 
 ## Licence
 Code: MIT (see [LICENSE](LICENSE)). Data: CDLA-Sharing-1.0, © Bitext.

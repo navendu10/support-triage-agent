@@ -1,6 +1,7 @@
 """Retrieval evaluation: does the KB return an article with the right intent?
 
-For the first N dev messages we retrieve the top 3 chunks and check:
+For N dev messages spread across intents (see triage.data.eval_sample) we
+retrieve the top 3 chunks and check:
   hit@1: the top chunk comes from an article with the correct intent
   hit@3: any of the top 3 chunks does
 Zero LLM calls: only local embeddings.
@@ -14,14 +15,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from triage.config import DEFAULT_EMBEDDING_MODEL
-from triage.data import load_split
+from triage.data import EVAL_SAMPLING, eval_sample, load_split
 from triage.retriever import CHUNK_SIZE, KB_DIR, get_retriever
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
 
 
 def run(n: int = 100, out_name: str = "retrieval_latest.json") -> dict:
-    dev = load_split("dev").head(n)  # "first N" = deterministic, same rows every run
+    # Spread across intents (dev.csv is grouped by intent, so head(n) is not).
+    dev = eval_sample(load_split("dev"), n)
     retriever = get_retriever(k=3)
 
     hits1 = hits3 = 0
@@ -39,6 +41,9 @@ def run(n: int = 100, out_name: str = "retrieval_latest.json") -> dict:
         "hit@1": round(hits1 / total, 3),
         "hit@3": round(hits3 / total, 3),
         "top_wrong_matches": dict(wrong.most_common(10)),
+        "sampling": EVAL_SAMPLING,
+        "n_intents_covered": int(dev["intent"].nunique()),  # int(): numpy ints are not JSON
+        "intents_covered": sorted(dev["intent"].unique()),
         "kb_has_example_questions": any(
             "## Example customer questions" in p.read_text(encoding="utf-8") for p in KB_DIR.glob("*.md")),
         "chunk_size": CHUNK_SIZE,

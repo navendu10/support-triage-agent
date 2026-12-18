@@ -54,3 +54,33 @@ def test_build_set_uses_row_ids_from_split_files(tmp_path):
     build = data.build_set(raw, saved_holdout, pd.read_csv(tmp_path / "d.csv"))
     assert removed_id in set(build["row_id"])
     assert len(build) == len(raw) - len(saved_holdout) - len(dev)
+
+
+# --- eval_sample: evaluation rows spread across intents ----------------------
+
+
+def sorted_by_intent(n_intents: int = 27, rows_per_intent: int = 11) -> pd.DataFrame:
+    """Like dev.csv: rows grouped by intent, so head(n) would cover few intents."""
+    return fake_raw(n_intents, rows_per_intent)
+
+
+def test_eval_sample_27_covers_every_intent_once_and_is_reproducible():
+    dev = sorted_by_intent()
+    assert dev.head(27)["intent"].nunique() == 3  # the old "first N" problem
+
+    first = data.eval_sample(dev, 27)
+    again = data.eval_sample(dev, 27)
+    assert first["intent"].nunique() == 27
+    assert set(first["intent"].value_counts()) == {1}
+    assert list(first["row_id"]) == list(again["row_id"])  # same seed -> same rows, same order
+
+
+def test_eval_sample_54_gives_two_per_intent_and_large_n_returns_all():
+    dev = sorted_by_intent()
+    assert set(data.eval_sample(dev, 54)["intent"].value_counts()) == {2}
+    assert len(data.eval_sample(dev, 10_000)) == len(dev)  # no error when n > rows
+
+
+def test_eval_sample_27_on_real_dev_split_covers_all_27_intents():
+    dev = data.load_split("dev")  # committed file, no network
+    assert data.eval_sample(dev, 27)["intent"].nunique() == 27

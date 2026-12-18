@@ -15,22 +15,12 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from triage.config import get_embeddings
 from triage.data import ROOT
+from triage.kb import KB_DIR, parse_article  # noqa: F401  (parse_article re-exported for old imports)
 
-KB_DIR = ROOT / "data" / "kb"
 CHROMA_DIR = ROOT / "chroma_db"
 COLLECTION = "shopnest_kb"
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 100
-
-
-def parse_article(path: Path) -> tuple[dict, str, str]:
-    """Split an article into (front-matter dict, title, body)."""
-    text = path.read_text(encoding="utf-8")
-    _, front, body = text.split("---", 2)  # file starts with '---'
-    meta = dict(line.split(": ", 1) for line in front.strip().splitlines())
-    body = body.strip()
-    title = body.splitlines()[0].lstrip("# ").strip()
-    return meta, title, body
 
 
 def load_chunks(kb_dir: Path = KB_DIR) -> list[Document]:
@@ -68,6 +58,13 @@ def build_index() -> int:
     return len(chunks)
 
 
-def get_retriever(k: int = 3):
-    """A retriever returning the k most similar chunks."""
-    return _store().as_retriever(search_kwargs={"k": k})
+def get_retriever(k: int = 3, category: str | None = None):
+    """A retriever returning the k most similar chunks.
+
+    With a category, Chroma only searches chunks whose metadata has that
+    category (a metadata filter), e.g. only REFUND articles.
+    """
+    search_kwargs = {"k": k}
+    if category:
+        search_kwargs["filter"] = {"category": category}
+    return _store().as_retriever(search_kwargs=search_kwargs)
