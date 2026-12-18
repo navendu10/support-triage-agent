@@ -55,6 +55,11 @@ def test_metrics_and_saved_json(tmp_path):
     assert summary["errors"] == 1
     assert summary["top_intent_confusions"] == {"cancel_order -> change_order": 1}
 
+    assert summary["sampling"] == "round-robin by intent, alphabetical, seed 42"
+    assert summary["n_intents_covered"] == 4
+    assert summary["intents_covered"] == sorted(DEV["intent"])
+
     saved = json.loads((tmp_path / "test.json").read_text(encoding="utf-8"))
-    for key in ["category_accuracy_raw", "category_accuracy_final", "category_overrides"]:
+    for key in ["category_accuracy_raw", "category_accuracy_final", "category_overrides",
+                "sampling", "n_intents_covered", "intents_covered"]:
         assert saved[key] == summary[key]

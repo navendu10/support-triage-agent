@@ -50,6 +50,28 @@ def stratified_sample(df: pd.DataFrame, n: int, seed: int = SEED) -> pd.DataFram
     return ordered.head(n).drop(columns="_rank").sort_values("row_id")
 
 
+EVAL_SAMPLING = "round-robin by intent, alphabetical, seed 42"
+
+
+def eval_sample(df: pd.DataFrame, n: int, seed: int = SEED) -> pd.DataFrame:
+    """Pick n evaluation rows spread evenly across intents.
+
+    Why: dev.csv is sorted by row_id, and Bitext rows are grouped by intent, so
+    "the first 30 rows" covers only 3 of the 27 intents.
+
+    How: shuffle rows within each intent (fixed seed), then go round the intents
+    in alphabetical order taking one row each time: 1st row of every intent,
+    then 2nd row of every intent, ... So n=27 gives one message per intent and
+    n=54 gives two. The same n and seed always give the same rows.
+    (stratified_sample above is similar, but it made the committed split files,
+    so it must not change.)
+    """
+    shuffled = df.sample(frac=1, random_state=seed)
+    rank = shuffled.groupby("intent").cumcount()  # 0 for each intent's 1st row, 1 for its 2nd, ...
+    ordered = shuffled.assign(_rank=rank).sort_values(["_rank", "intent"], kind="stable")
+    return ordered.head(n).drop(columns="_rank")
+
+
 def make_splits(df: pd.DataFrame, seed: int = SEED) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return (holdout, dev). Dev is drawn only from rows not in holdout."""
     holdout = stratified_sample(df, HOLDOUT_SIZE, seed)

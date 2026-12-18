@@ -37,11 +37,11 @@ def main(argv: list[str] | None = None) -> None:
     tri = sub.add_parser("triage", help="run the graph and show every step (1-2 chat model calls)")
     tri.add_argument("message")
     ev = sub.add_parser("eval-retrieval", help="measure hit@1 / hit@3 on dev (no LLM calls)")
-    ev.add_argument("--n", type=int, default=100, help="number of dev messages (default 100)")
+    ev.add_argument("--n", type=int, default=100, help="number of dev messages, spread across intents (default 100)")
     ev.add_argument("--out", default="retrieval_latest.json",
                     help="file name in evals/results/ (default retrieval_latest.json)")
     ec = sub.add_parser("eval-classify", help="classify-node accuracy on dev (N chat model calls)")
-    ec.add_argument("--n", type=int, default=30, help="number of dev messages (default 30)")
+    ec.add_argument("--n", type=int, default=30, help="number of dev messages, spread across intents (27 = one per intent; default 30)")
     ec.add_argument("--out", default="classify_latest.json",
                     help="file name in evals/results/ (default classify_latest.json)")
     sub.add_parser("export-graph", help="write the graph diagram to docs/architecture.md")

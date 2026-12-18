@@ -1,10 +1,11 @@
 """Classification evaluation: how often does the classify node get it right?
 
-Runs ONLY the classify node (one chat model call per message) on the first N
-dev messages, one at a time (concurrency 1) to respect the Gemini free tier.
-At the rate limit in config.py (6 calls/minute), --n 30 takes about 5 minutes.
+Runs ONLY the classify node (one chat model call per message) on N dev messages
+spread across intents (see triage.data.eval_sample), one at a time
+(concurrency 1) to respect the Gemini free tier. At the rate limit in config.py
+(6 calls/minute), --n 27 (one message per intent) takes about 5 minutes.
 
-Run: .venv\\Scripts\\python -m triage.cli eval-classify --n 30 --out classify_baseline.json
+Run: .venv\\Scripts\\python -m triage.cli eval-classify --n 27 --out classify_baseline.json
 """
 
 import json
@@ -17,7 +18,7 @@ from langsmith import traceable
 
 from triage import nodes
 from triage.config import DEFAULT_CHAT_MODEL
-from triage.data import load_split
+from triage.data import EVAL_SAMPLING, eval_sample, load_split
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
 
@@ -31,7 +32,8 @@ def classify_one(message: str, expected_category: str, expected_intent: str) -> 
 
 
 def run(n: int = 30, out_name: str = "classify_latest.json") -> dict:
-    dev = load_split("dev").head(n)  # "first N" = the same rows every run
+    # Spread across intents: n=27 tests every intent once (dev.csv is grouped by intent).
+    dev = eval_sample(load_split("dev"), n)
     print(f"Classifying {len(dev)} dev messages one at a time (about {len(dev) / 6:.0f} min)...")
 
     raw_ok = final_ok = intent_ok = overrides = errors = 0
@@ -60,6 +62,9 @@ def run(n: int = 30, out_name: str = "classify_latest.json") -> dict:
         "category_overrides": overrides,
         "errors": errors,  # counted as wrong in every accuracy
         "top_intent_confusions": dict(confusions.most_common(5)),
+        "sampling": EVAL_SAMPLING,
+        "n_intents_covered": int(dev["intent"].nunique()),  # int(): numpy ints are not JSON
+        "intents_covered": sorted(dev["intent"].unique()),
         "chat_model": os.getenv("CHAT_MODEL") or DEFAULT_CHAT_MODEL,
         "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
