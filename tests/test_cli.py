@@ -10,6 +10,7 @@ No models, files or network are used.
 import sys
 from unittest.mock import patch
 
+import pytest
 from langsmith import tracing_context
 from langsmith.utils import tracing_is_enabled
 
@@ -84,3 +85,56 @@ def test_ask_keeps_tracing_on(capsys):
     with tracing_context(enabled=True), patch("triage.rag.answer", fake_answer):
         cli.main(["ask", "hi"])
     assert seen["tracing"] is True
+
+
+TICKET = {"ticket_id": "abc12345", "category": "REFUND", "intent": "get_refund", "risky": True,
+          "risk_reasons": ["refund request"], "status": "pending_review",
+          "waiting_for_review": True, "reply": "Draft.\nShopNest Support"}
+
+
+def test_submit_keeps_tracing_on_and_prints_pending_ticket(capsys):
+    seen = {}
+
+    def fake_submit(message):
+        seen["tracing"] = tracing_is_enabled()
+        return TICKET
+
+    with tracing_context(enabled=True), patch("triage.tickets.submit", fake_submit):
+        cli.main(["submit", "refund or I call my lawyer"])
+    assert seen["tracing"] is True
+    out = capsys.readouterr().out
+    for text in ["abc12345", "get_refund", "refund request", "pending_review", "Draft."]:
+        assert text in out
+
+
+def test_review_passes_action_and_text(capsys):
+    seen = {}
+
+    def fake_review(ticket_id, action, text):
+        seen.update(tracing=tracing_is_enabled(), args=(ticket_id, action, text))
+        return {**TICKET, "status": "edited_and_sent", "waiting_for_review": False, "reply": text}
+
+    with tracing_context(enabled=True), patch("triage.tickets.review", fake_review):
+        cli.main(["review", "abc12345", "--action", "edit", "--text", "New reply"])
+    assert seen == {"tracing": True, "args": ("abc12345", "edit", "New reply")}
+    assert "edited_and_sent" in capsys.readouterr().out
+
+
+def test_review_unknown_ticket_exits_with_message():
+    from triage.tickets import TicketNotFound
+
+    def fake_review(ticket_id, action, text):
+        raise TicketNotFound(ticket_id)
+
+    with patch("triage.tickets.review", fake_review), pytest.raises(SystemExit) as exit_info:
+        cli.main(["review", "nope1234", "--action", "approve"])
+    assert "No ticket with id nope1234" in str(exit_info.value)
+
+
+def test_triage_shows_pending_review_for_risky_message(capsys):
+    state = {"category": "REFUND", "intent": "get_refund", "route": "retrieve", "risky": True,
+             "risk_reasons": ["refund request"], "reply": "Draft.", "__interrupt__": ["..."]}
+    with patch("triage.graph.run", lambda message, run_name: state):
+        cli.main(["triage", "refund please"])
+    out = capsys.readouterr().out
+    assert "pending_review" in out and "Draft reply" in out

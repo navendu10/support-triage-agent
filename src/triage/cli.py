@@ -6,6 +6,8 @@ Run from the project root:
   .venv\\Scripts\\python -m triage.cli index
   .venv\\Scripts\\python -m triage.cli ask "Where is my refund?"
   .venv\\Scripts\\python -m triage.cli triage "Where is my refund?"
+  .venv\\Scripts\\python -m triage.cli submit "I want a refund or I call my lawyer"
+  .venv\\Scripts\\python -m triage.cli review 3f9a1c2e --action approve
   .venv\\Scripts\\python -m triage.cli eval-retrieval --n 100
   .venv\\Scripts\\python -m triage.cli eval-classify --n 30 --out classify_baseline.json
   .venv\\Scripts\\python -m triage.cli export-graph
@@ -19,7 +21,7 @@ from langsmith import tracing_context
 from triage.data import ROOT
 
 # Commands we WANT in LangSmith: they call the chat model, and each run is one trace.
-TRACED_COMMANDS = {"ask", "triage", "eval-classify"}
+TRACED_COMMANDS = {"ask", "triage", "eval-classify", "submit", "review"}
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -36,6 +38,12 @@ def main(argv: list[str] | None = None) -> None:
     ask.add_argument("message")
     tri = sub.add_parser("triage", help="run the graph and show every step (1-2 chat model calls)")
     tri.add_argument("message")
+    sm = sub.add_parser("submit", help="create a ticket; risky ones wait for review (1-2 chat model calls)")
+    sm.add_argument("message")
+    rv = sub.add_parser("review", help="approve, edit or reject a paused ticket (no model calls)")
+    rv.add_argument("ticket_id")
+    rv.add_argument("--action", required=True, choices=["approve", "edit", "reject"])
+    rv.add_argument("--text", help="the new reply (required with --action edit)")
     ev = sub.add_parser("eval-retrieval", help="measure hit@1 / hit@3 on dev (no LLM calls)")
     ev.add_argument("--n", type=int, default=100, help="number of dev messages, spread across intents (default 100)")
     ev.add_argument("--out", default="retrieval_latest.json",
@@ -73,11 +81,27 @@ def run_command(args: argparse.Namespace) -> None:
     elif args.command == "ask":
         from triage.rag import answer
         result = answer(args.message)
+        if result.get("needs_review"):
+            print("(Draft only: this message is risky and would need human review. "
+                  "Use `submit` to create a real ticket.)\n")
         print(result["answer"])
         print("\nSources:", ", ".join(result["sources"]) or "(none)")
     elif args.command == "triage":
         from triage.graph import run
         print_triage(run(args.message, run_name="triage"))
+    elif args.command == "submit":
+        from triage.tickets import submit
+        print_ticket(submit(args.message))
+    elif args.command == "review":
+        from triage.tickets import NotWaitingForReview, TicketNotFound, review
+        try:
+            print_ticket(review(args.ticket_id, args.action, args.text))
+        except TicketNotFound:
+            sys.exit(f"No ticket with id {args.ticket_id}.")
+        except NotWaitingForReview:
+            sys.exit(f"Ticket {args.ticket_id} is not waiting for review.")
+        except ValueError as err:
+            sys.exit(str(err))
     elif args.command == "eval-retrieval":
         sys.path.insert(0, str(ROOT))  # evals/ lives at the project root, outside src/
         from evals.retrieval_eval import run
@@ -102,7 +126,29 @@ def print_triage(state: dict) -> None:
     print(f"Reason:   {state.get('reason')}")
     print(f"Route:    {state.get('route')}")
     print(f"Sources:  {', '.join(state.get('sources') or []) or '(none)'}")
-    print(f"\nReply:\n{state.get('reply')}")
+    print(f"Risky:    {state.get('risky', False)}  {', '.join(state.get('risk_reasons') or [])}")
+    if "__interrupt__" in state:  # the run paused at human_review
+        print("Status:   pending_review (throwaway run: nothing is saved; use `submit` for a ticket)")
+        print(f"\nDraft reply:\n{state.get('reply')}")
+    else:
+        print(f"Status:   {state.get('status')}")
+        print(f"\nReply:\n{state.get('reply')}")
+
+
+def print_ticket(ticket: dict) -> None:
+    """Show a ticket after submit or review."""
+    print(f"Ticket:   {ticket['ticket_id']}")
+    print(f"Category: {ticket['category']}")
+    print(f"Intent:   {ticket['intent']}")
+    print(f"Risky:    {ticket['risky']}  {', '.join(ticket['risk_reasons'])}")
+    print(f"Status:   {ticket['status']}")
+    if ticket["waiting_for_review"]:
+        print(f"\nDraft reply (waiting for review):\n{ticket['reply']}")
+        print(f"\nNext: review {ticket['ticket_id']} --action approve|edit|reject [--text \"...\"]")
+    elif ticket["status"] == "rejected":
+        print("\nNo reply was sent.")
+    else:
+        print(f"\nReply:\n{ticket['reply']}")
 
 
 if __name__ == "__main__":

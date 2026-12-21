@@ -11,7 +11,8 @@ def test_answer_runs_graph_as_ask_and_returns_week1_shape():
         result = rag.answer("Where is my refund?")
 
     fake_run.assert_called_once_with("Where is my refund?", run_name="ask")  # one trace named "ask"
-    assert result == {"answer": "Hello\nShopNest Support", "sources": ["REFUND__get_refund.md"]}
+    assert result == {"answer": "Hello\nShopNest Support", "sources": ["REFUND__get_refund.md"],
+                      "needs_review": False}
 
 
 def test_answer_handoff_has_no_sources():
