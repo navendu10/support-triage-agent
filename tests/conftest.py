@@ -14,3 +14,15 @@ def no_langsmith_tracing():
     """
     with tracing_context(enabled=False):
         yield
+
+
+@pytest.fixture(autouse=True)
+def outbox(tmp_path, monkeypatch):
+    """Send finalize's records to a temp file, so no test writes data/outbox.jsonl.
+
+    Returns the temp path; tests read it to count the records written.
+    """
+    from triage import nodes
+    path = tmp_path / "outbox.jsonl"
+    monkeypatch.setattr(nodes, "OUTBOX", path)
+    return path

@@ -9,6 +9,7 @@ dependencies = [
     # Core LangChain 1.x + LangGraph 1.x
     "langchain>=1.0",
     "langgraph>=1.0",
+    "langgraph-checkpoint-sqlite",  # saves paused tickets to triage.db
     # Provider integrations
     "langchain-google-genai",   # Gemini chat models
     "langchain-huggingface",    # local HuggingFaceEmbeddings

@@ -226,3 +226,6 @@ chroma_db/
 # Scratch eval output (named results are committed)
 evals/results/retrieval_latest.json
 evals/results/classify_latest.json
+# Phase 3: ticket checkpoints (SQLite, plus its -wal/-shm side files) and sent records
+triage.db*
+data/outbox.jsonl

@@ -1,14 +1,24 @@
 r"""The LangGraph triage workflow.
 
-    START -> classify -> (route_after_classify) -> retrieve -> draft_reply -> END
-                                                \-> handoff ----------------> END
+    START -> classify -> (route_after_classify)
+               -> retrieve -> draft_reply -> risk_check -> (route_after_risk_check)
+                                                  -> human_review (pauses) -> finalize -> END
+                                                  \-> finalize -> END
+               \-> handoff -> finalize -> END
 
 Every node reads the shared TriageState and returns the fields it changes.
+human_review pauses the run with interrupt(); a checkpointer saves the paused
+state so a later process can resume it (see get_ticket_graph).
 """
 
+import sqlite3
+import uuid
+from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 
 from triage import nodes
@@ -17,6 +27,7 @@ from triage.schemas import OTHER
 from triage.state import TriageState
 
 ARCHITECTURE_MD = ROOT / "docs" / "architecture.md"
+TICKETS_DB = ROOT / "triage.db"  # SQLite file holding every ticket's checkpoints (gitignored)
 
 # One sentence per node, used for docs/architecture.md (see export_architecture).
 NODE_DESCRIPTIONS = {
@@ -27,6 +38,12 @@ NODE_DESCRIPTIONS = {
                 "falling back to an unfiltered search if the filter returns nothing.",
     "draft_reply": "Asks the chat model to answer using only the retrieved articles (the Week 1 prompt).",
     "handoff": "Returns a fixed reply saying a human agent will follow up; no model call.",
+    "risk_check": "Plain code, no model call: flags refund requests, legal-threat words "
+                  "(whole words, any case) and an angry tone, and lists the reasons.",
+    "human_review": "Pauses the run with `interrupt()` until a person approves, edits or "
+                    "rejects the draft; resumed later with `Command(resume=...)`.",
+    "finalize": "Sets the final status (sent, edited_and_sent, rejected or handed_off) and, for "
+                "real tickets, records it with the `create_support_record` tool.",
 }
 
 
@@ -41,34 +58,75 @@ def route_after_classify(state: TriageState) -> Literal["retrieve", "handoff"]:
     return "retrieve"
 
 
-def build_graph():
-    """Wire the nodes together and compile the graph."""
+def route_after_risk_check(state: TriageState) -> Literal["human_review", "finalize"]:
+    """Pure routing rule (no model): risky drafts wait for a human."""
+    return "human_review" if state.get("risky") else "finalize"
+
+
+def build_graph(checkpointer=None):
+    """Wire the nodes together and compile the graph.
+
+    interrupt() needs a checkpointer: it is where the paused state is saved.
+    """
     builder = StateGraph(TriageState)
     builder.add_node("classify", nodes.classify)
     builder.add_node("retrieve", nodes.retrieve)
     builder.add_node("draft_reply", nodes.draft_reply)
     builder.add_node("handoff", nodes.handoff)
+    builder.add_node("risk_check", nodes.risk_check)
+    builder.add_node("human_review", nodes.human_review)
+    builder.add_node("finalize", nodes.finalize)
 
     builder.add_edge(START, "classify")
     # The list names the possible targets, so the diagram can draw both branches.
     builder.add_conditional_edges("classify", route_after_classify, ["retrieve", "handoff"])
     builder.add_edge("retrieve", "draft_reply")
-    builder.add_edge("draft_reply", END)
-    builder.add_edge("handoff", END)
-    return builder.compile()
+    builder.add_edge("draft_reply", "risk_check")
+    builder.add_conditional_edges("risk_check", route_after_risk_check, ["human_review", "finalize"])
+    builder.add_edge("human_review", "finalize")
+    builder.add_edge("handoff", "finalize")
+    builder.add_edge("finalize", END)
+    return builder.compile(checkpointer=checkpointer)
 
 
-# Compiled once when the module is imported; reuse it everywhere.
-graph = build_graph()
+# For throwaway runs (ask / triage): checkpoints live in memory and vanish
+# when the process ends. Compiled once when the module is imported.
+graph = build_graph(checkpointer=InMemorySaver())
+
+
+@lru_cache(maxsize=1)
+def get_ticket_graph():
+    """The graph for real tickets, saving checkpoints to triage.db.
+
+    Opened on first use (not at import) so tests and export-graph never create
+    the file. check_same_thread=False lets FastAPI use the connection from its
+    worker threads.
+    """
+    conn = sqlite3.connect(str(TICKETS_DB), check_same_thread=False)
+    return build_graph(checkpointer=SqliteSaver(conn))
+
+
+def thread_config(thread_id: str, run_name: str) -> dict:
+    """Run config for one ticket.
+
+    configurable.thread_id tells the checkpointer which saved run to load or
+    continue. The same id in metadata lets LangSmith group the "submit" and
+    "review" traces of one ticket in its Threads view (LangGraph passes the
+    metadata on to every nested run).
+    """
+    return {"configurable": {"thread_id": thread_id},
+            "metadata": {"thread_id": thread_id},
+            "run_name": run_name}
 
 
 def run(message: str, run_name: str = "triage") -> TriageState:
     """Run the whole graph on one message and return the final state.
 
-    run_name is the name of the single LangSmith trace for this run; the
-    nodes, the retriever and the model calls appear nested inside it.
+    A throwaway run: no ticket_id, so finalize records nothing. A risky message
+    stops at human_review; the returned state then has an "__interrupt__" key.
+    run_name is the name of the single LangSmith trace for this run.
     """
-    return graph.invoke({"message": message}, config={"run_name": run_name})
+    return graph.invoke({"message": message}, config=thread_config(uuid.uuid4().hex, run_name))
 
 
 def export_architecture(path: Path = ARCHITECTURE_MD) -> Path:

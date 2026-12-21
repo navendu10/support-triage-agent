@@ -20,7 +20,7 @@ def run_classify(classification):
 def test_classify_returns_only_its_fields():
     update, model = run_classify(Classification(category="REFUND", intent="get_refund", reason="Refund."))
     assert update == {"category": "REFUND", "intent": "get_refund", "reason": "Refund.",
-                      "model_category": "REFUND", "category_overridden": False}
+                      "model_category": "REFUND", "category_overridden": False, "angry": False}
     assert model.calls == 1
     # The prompt lists the KB intents with their descriptions.
     assert "get_refund (REFUND)" in model.prompts[0][0].content

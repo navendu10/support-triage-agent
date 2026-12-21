@@ -31,3 +31,7 @@ class Classification(BaseModel):
         default=None,
         description="The single best-matching intent, or null if none fits (e.g. category OTHER).")
     reason: str = Field(description="One short sentence explaining the choice.")
+    # Read by risk_check. Asked for in the same call, so it costs no extra model call.
+    # The default keeps older code and test fakes that don't set it working.
+    angry: bool = Field(default=False,
+                        description="True only if the customer is very angry or abusive.")

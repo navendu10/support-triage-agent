@@ -26,7 +26,8 @@ The owner is a learner: keep code simple and add short comments explaining *why*
 ## Workflow
 - Always show a plan and wait for approval before writing code.
 - Never merge a pull request; the owner merges only when they explicitly ask.
-- One git branch and one pull request per phase (e.g. `phase-0-setup`).
+- At least 3 pull requests per phase, one at a time; start the next only after the
+  owner has merged the previous one (branches e.g. `phase-3a-risk-review`).
 - Run `pytest` before every commit. Tests must mock model calls; they never hit an API.
 - Never commit secrets (`.env`) or `data/raw/`.
 

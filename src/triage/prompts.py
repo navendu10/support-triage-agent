@@ -48,6 +48,7 @@ def classify_prompt() -> ChatPromptTemplate:
          "- category must be the category shown next to the chosen intent.\n"
          "- Use category OTHER and intent null only if the message is unrelated to an "
          "online store (e.g. weather, homework, jokes).\n"
-         "- reason: one short sentence."),
+         "- reason: one short sentence.\n"
+         "- angry: true only if the customer is very angry or abusive; otherwise false."),
         ("human", "{message}"),
     ])
