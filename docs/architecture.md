@@ -14,19 +14,29 @@ graph TD;
 	retrieve(retrieve)
 	draft_reply(draft_reply)
 	handoff(handoff)
+	risk_check(risk_check)
+	human_review(human_review)
+	finalize(finalize)
 	__end__([<p>__end__</p>]):::last
 	__start__ --> classify;
 	classify -.-> handoff;
 	classify -.-> retrieve;
+	draft_reply --> risk_check;
+	handoff --> finalize;
+	human_review --> finalize;
 	retrieve --> draft_reply;
-	draft_reply --> __end__;
-	handoff --> __end__;
+	risk_check -.-> finalize;
+	risk_check -.-> human_review;
+	finalize --> __end__;
 	classDef default fill:#f2f0ff,line-height:1.2
 	classDef first fill-opacity:0
 	classDef last fill:#bfb6fc
 ```
 
-Dashed arrows are the conditional edge `route_after_classify`: messages with category `OTHER` or intent `contact_human_agent` go to `handoff`; all others go to `retrieve`.
+Dashed arrows are conditional edges (plain Python rules, no model):
+
+- `route_after_classify`: messages with category `OTHER` or intent `contact_human_agent` go to `handoff`; all others go to `retrieve`.
+- `route_after_risk_check`: risky drafts go to `human_review`; the rest go straight to `finalize`.
 
 ## Nodes
 
@@ -34,3 +44,15 @@ Dashed arrows are the conditional edge `route_after_classify`: messages with cat
 - **retrieve**: Finds the 3 most similar knowledge-base chunks within the predicted category, falling back to an unfiltered search if the filter returns nothing.
 - **draft_reply**: Asks the chat model to answer using only the retrieved articles (the Week 1 prompt).
 - **handoff**: Returns a fixed reply saying a human agent will follow up; no model call.
+- **risk_check**: Plain code, no model call: flags refund requests, legal-threat words (whole words, any case) and an angry tone, and lists the reasons.
+- **human_review**: Pauses the run with `interrupt()` until a person approves, edits or rejects the draft; resumed later with `Command(resume=...)`.
+- **finalize**: Sets the final status (sent, edited_and_sent, rejected or handed_off) and, for real tickets, records it with the `create_support_record` tool.
+
+## Pausing for a human: interrupt, checkpointer and thread_id
+
+- **`interrupt(payload)`** (in `human_review`) stops the run and hands `payload` (ticket id, message, category, intent, draft reply, risk reasons) to the caller. The run is not finished: it is waiting.
+- **Checkpointer**: after every node LangGraph saves the whole state as a checkpoint. Tickets use `SqliteSaver` on `triage.db`, so a paused ticket survives a restart and can be resumed by another process (e.g. submitted from the CLI, reviewed through the API). `ask` and `triage` use an in-memory checkpointer that is thrown away.
+- **`thread_id`**: the key a run's checkpoints are saved under. Each ticket's id is its `thread_id`, so `Command(resume={"action": ...})` with the same id continues exactly that ticket. On resume, `human_review` runs again from its first line and `interrupt()` returns the reviewer's answer, which is why nothing with side effects comes before it.
+- The same `thread_id` is sent as LangSmith metadata, so a ticket's `submit` and `review` traces appear together in LangSmith's **Threads** view.
+
+Commands and an example session: [human-review.md](human-review.md).
