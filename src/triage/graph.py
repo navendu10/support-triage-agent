@@ -47,6 +47,28 @@ NODE_DESCRIPTIONS = {
 }
 
 
+# Appended to docs/architecture.md: how a run can stop and continue later.
+PAUSE_AND_RESUME = [
+    "## Pausing for a human: interrupt, checkpointer and thread_id",
+    "",
+    "- **`interrupt(payload)`** (in `human_review`) stops the run and hands `payload` "
+    "(ticket id, message, category, intent, draft reply, risk reasons) to the caller. "
+    "The run is not finished: it is waiting.",
+    "- **Checkpointer**: after every node LangGraph saves the whole state as a checkpoint. "
+    "Tickets use `SqliteSaver` on `triage.db`, so a paused ticket survives a restart and can "
+    "be resumed by another process (e.g. submitted from the CLI, reviewed through the API). `ask` and `triage` use "
+    "an in-memory checkpointer that is thrown away.",
+    "- **`thread_id`**: the key a run's checkpoints are saved under. Each ticket's id is its "
+    "`thread_id`, so `Command(resume={\"action\": ...})` with the same id continues exactly "
+    "that ticket. On resume, `human_review` runs again from its first line and `interrupt()` "
+    "returns the reviewer's answer, which is why nothing with side effects comes before it.",
+    "- The same `thread_id` is sent as LangSmith metadata, so a ticket's `submit` and "
+    "`review` traces appear together in LangSmith's **Threads** view.",
+    "",
+    "Commands and an example session: [human-review.md](human-review.md).",
+]
+
+
 def route_after_classify(state: TriageState) -> Literal["retrieve", "handoff"]:
     """Pure routing rule (no model): which node runs after classify.
 
@@ -141,13 +163,18 @@ def export_architecture(path: Path = ARCHITECTURE_MD) -> Path:
         mermaid.strip(),
         "```",
         "",
-        "Dashed arrows are the conditional edge `route_after_classify`: messages with category "
-        "`OTHER` or intent `contact_human_agent` go to `handoff`; all others go to `retrieve`.",
+        "Dashed arrows are conditional edges (plain Python rules, no model):",
+        "",
+        "- `route_after_classify`: messages with category `OTHER` or intent "
+        "`contact_human_agent` go to `handoff`; all others go to `retrieve`.",
+        "- `route_after_risk_check`: risky drafts go to `human_review`; the rest go "
+        "straight to `finalize`.",
         "",
         "## Nodes",
         "",
     ]
     lines += [f"- **{name}**: {text}" for name, text in NODE_DESCRIPTIONS.items()]
+    lines += ["", *PAUSE_AND_RESUME]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
