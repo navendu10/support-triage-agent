@@ -3,7 +3,7 @@
 Each ticket is one LangGraph thread saved in triage.db, and its ticket_id IS the
 thread_id. So a ticket submitted today can be reviewed tomorrow, from another
 process, as long as the same database file is used.
-The CLI (and later the API) call these functions; they never touch the graph directly.
+The CLI and the API both call these functions; they never touch the graph directly.
 """
 
 import uuid
@@ -29,7 +29,7 @@ def new_ticket_id() -> str:
     return uuid.uuid4().hex[:8]
 
 
-def _view(ticket_id: str) -> dict:
+def get(ticket_id: str) -> dict:
     """The ticket's saved state as a plain dict, plus whether it waits for review."""
     snapshot = get_ticket_graph().get_state({"configurable": {"thread_id": ticket_id}})
     if not snapshot.values:
@@ -56,7 +56,7 @@ def submit(message: str) -> dict:
     ticket_id = new_ticket_id()
     get_ticket_graph().invoke({"message": message, "ticket_id": ticket_id},
                               config=thread_config(ticket_id, "submit"))
-    return _view(ticket_id)
+    return get(ticket_id)
 
 
 def review(ticket_id: str, action: str, text: str | None = None) -> dict:
@@ -66,10 +66,33 @@ def review(ticket_id: str, action: str, text: str | None = None) -> dict:
     if action == "edit" and not text:
         raise ValueError("action 'edit' needs --text with the new reply")
     # Check before resuming: resuming a finished ticket would silently do nothing.
-    if not _view(ticket_id)["waiting_for_review"]:
+    if not get(ticket_id)["waiting_for_review"]:
         raise NotWaitingForReview(ticket_id)
     # Command(resume=...) continues the paused run: inside human_review,
     # interrupt() now returns this dict.
     get_ticket_graph().invoke(Command(resume={"action": action, "text": text}),
                               config=thread_config(ticket_id, "review"))
-    return _view(ticket_id)
+    return get(ticket_id)
+
+
+def ticket_ids() -> list[str]:
+    """Every ticket id in triage.db, newest first.
+
+    The checkpointer stores many checkpoints per ticket (one after each node);
+    listing them all and keeping each thread_id once gives the tickets.
+    Fine for a demo; a real system would keep a separate tickets table.
+    """
+    checkpoints = get_ticket_graph().checkpointer.list(None)  # None = all threads
+    ids = (c.config["configurable"]["thread_id"] for c in checkpoints)
+    return list(dict.fromkeys(ids))  # unique, keeping the first (newest) position
+
+
+def list_tickets(status: str | None = None) -> list[dict]:
+    """All tickets, or only those with the given status (e.g. "pending_review")."""
+    tickets = [get(tid) for tid in ticket_ids()]
+    return [t for t in tickets if status is None or t["status"] == status]
+
+
+def list_pending() -> list[dict]:
+    """Tickets paused at human_review, waiting for a person."""
+    return list_tickets(PENDING)

@@ -1,9 +1,17 @@
-"""Fake model and retriever for tests: no network, and they count calls."""
+"""Fake model and retriever for tests (no network, they count calls), plus shared helpers."""
+
+import sqlite3
 
 from langchain_core.documents import Document
 from langchain_core.messages import AIMessage
+from langgraph.checkpoint.sqlite import SqliteSaver
 
 from triage.schemas import Classification
+
+# Classifications and a draft reused by the ticket tests.
+REFUND = Classification(category="REFUND", intent="get_refund", reason="Wants a refund.")
+TRACK = Classification(category="ORDER", intent="track_order", reason="Wants tracking.")
+DRAFT = "Your refund is on its way.\nShopNest Support"
 
 
 class FakeChatModel:
@@ -56,3 +64,10 @@ class FakeRetrieverFactory:
                 return docs
 
         return _Retriever()
+
+
+def new_graph(db_path):
+    """A brand-new compiled graph on the given SQLite file, as a new process would build."""
+    from triage.graph import build_graph
+    conn = sqlite3.connect(str(db_path), check_same_thread=False)
+    return build_graph(checkpointer=SqliteSaver(conn)), conn

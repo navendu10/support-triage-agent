@@ -7,6 +7,8 @@ Run from the project root:
   .venv\\Scripts\\python -m triage.cli ask "Where is my refund?"
   .venv\\Scripts\\python -m triage.cli triage "Where is my refund?"
   .venv\\Scripts\\python -m triage.cli submit "I want a refund or I call my lawyer"
+  .venv\\Scripts\\python -m triage.cli pending
+  .venv\\Scripts\\python -m triage.cli status 3f9a1c2e
   .venv\\Scripts\\python -m triage.cli review 3f9a1c2e --action approve
   .venv\\Scripts\\python -m triage.cli eval-retrieval --n 100
   .venv\\Scripts\\python -m triage.cli eval-classify --n 30 --out classify_baseline.json
@@ -40,6 +42,9 @@ def main(argv: list[str] | None = None) -> None:
     tri.add_argument("message")
     sm = sub.add_parser("submit", help="create a ticket; risky ones wait for review (1-2 chat model calls)")
     sm.add_argument("message")
+    st = sub.add_parser("status", help="show a ticket's saved state (no model calls)")
+    st.add_argument("ticket_id")
+    sub.add_parser("pending", help="list tickets waiting for review (no model calls)")
     rv = sub.add_parser("review", help="approve, edit or reject a paused ticket (no model calls)")
     rv.add_argument("ticket_id")
     rv.add_argument("--action", required=True, choices=["approve", "edit", "reject"])
@@ -92,6 +97,22 @@ def run_command(args: argparse.Namespace) -> None:
     elif args.command == "submit":
         from triage.tickets import submit
         print_ticket(submit(args.message))
+    elif args.command == "status":
+        from triage.tickets import TicketNotFound, get
+        try:
+            ticket = get(args.ticket_id)
+        except TicketNotFound:
+            sys.exit(f"No ticket with id {args.ticket_id}.")
+        print(f"Message:  {ticket['message']}")
+        print(f"Waiting for review: {'yes' if ticket['waiting_for_review'] else 'no'}")
+        print_ticket(ticket)
+    elif args.command == "pending":
+        from triage.tickets import list_pending
+        pending = list_pending()
+        if not pending:
+            print("No tickets are waiting for review.")
+        for t in pending:
+            print(f"{t['ticket_id']}  {t['intent'] or t['category']:<24}  {', '.join(t['risk_reasons'])}")
     elif args.command == "review":
         from triage.tickets import NotWaitingForReview, TicketNotFound, review
         try:

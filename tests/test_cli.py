@@ -138,3 +138,30 @@ def test_triage_shows_pending_review_for_risky_message(capsys):
         cli.main(["triage", "refund please"])
     out = capsys.readouterr().out
     assert "pending_review" in out and "Draft reply" in out
+
+
+def test_status_and_pending_run_without_tracing(capsys):
+    seen = []
+
+    def fake_get(ticket_id):
+        seen.append(tracing_is_enabled())
+        return {**TICKET, "message": "refund or I call my lawyer"}
+
+    def fake_pending():
+        seen.append(tracing_is_enabled())
+        return [TICKET]
+
+    with tracing_context(enabled=True), patch("triage.tickets.get", fake_get), \
+         patch("triage.tickets.list_pending", fake_pending):
+        cli.main(["status", "abc12345"])
+        cli.main(["pending"])
+    assert seen == [False, False]  # no model calls, so nothing worth tracing
+    out = capsys.readouterr().out
+    assert "Waiting for review: yes" in out and "refund or I call my lawyer" in out
+    assert "abc12345  get_refund" in out
+
+
+def test_pending_with_empty_queue(capsys):
+    with patch("triage.tickets.list_pending", lambda: []):
+        cli.main(["pending"])
+    assert "No tickets are waiting" in capsys.readouterr().out
