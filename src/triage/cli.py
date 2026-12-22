@@ -14,6 +14,7 @@ Run from the project root:
   .venv\\Scripts\\python -m triage.cli eval-classify --n 30 --out classify_baseline.json
   .venv\\Scripts\\python -m triage.cli export-graph
   .venv\\Scripts\\python -m triage.cli eval-upload
+  .venv\\Scripts\\python -m triage.cli eval-run --experiment baseline-v1 --limit 3
 """
 
 import argparse
@@ -24,7 +25,7 @@ from langsmith import tracing_context
 from triage.data import ROOT
 
 # Commands we WANT in LangSmith: they call the chat model, and each run is one trace.
-TRACED_COMMANDS = {"ask", "triage", "eval-classify", "submit", "review"}
+TRACED_COMMANDS = {"ask", "triage", "eval-classify", "submit", "review", "eval-run"}
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -59,6 +60,11 @@ def main(argv: list[str] | None = None) -> None:
     ec.add_argument("--out", default="classify_latest.json",
                     help="file name in evals/results/ (default classify_latest.json)")
     sub.add_parser("eval-upload", help="upload evals/eval_set.csv to LangSmith (no model calls)")
+    er = sub.add_parser("eval-run", help="run an experiment on the LangSmith eval set "
+                                          "(~3 chat model calls per example)")
+    er.add_argument("--experiment", required=True,
+                    help="experiment name; results go to evals/results/<name>.json")
+    er.add_argument("--limit", type=int, help="only the first N examples (try 3 first)")
     sub.add_parser("export-graph", help="write the graph diagram to docs/architecture.md")
 
     args = parser.parse_args(argv)
@@ -137,6 +143,13 @@ def run_command(args: argparse.Namespace) -> None:
         sys.path.insert(0, str(ROOT))
         from evals.upload_eval_set import run
         run()
+    elif args.command == "eval-run":
+        sys.path.insert(0, str(ROOT))
+        from evals.run_eval import run
+        try:
+            run(args.experiment, limit=args.limit)
+        except ValueError as err:  # bad experiment name
+            sys.exit(str(err))
     elif args.command == "export-graph":
         from triage.graph import export_architecture
         path = export_architecture()
