@@ -52,3 +52,24 @@ def classify_prompt() -> ChatPromptTemplate:
          "- angry: true only if the customer is very angry or abusive; otherwise false."),
         ("human", "{message}"),
     ])
+
+
+# The LLM-as-judge prompt for evals/run_eval.py: one call grades two separate things.
+# Kept strict and concrete so the yes/no answers are repeatable.
+JUDGE_PROMPT = ChatPromptTemplate.from_messages([
+    ("system",
+     "You grade replies written by a customer-support assistant for ShopNest, an online store.\n"
+     "Give two separate yes/no grades, each with a one-sentence reason.\n\n"
+     "1. grounded: true only if EVERY factual claim in the reply (policies, steps, time frames, "
+     "amounts, fees, dates, contact details, links) is supported by the knowledge-base articles "
+     "below. Greetings, apologies and offers to help are not factual claims. If any claim is "
+     "missing from or contradicts the articles, answer false.\n"
+     "2. uses_customer_details: true if the reply uses the details the customer already gave "
+     "(e.g. an order number, item, date or problem) and does not ask for any of them again. "
+     "Placeholders such as {{{{Order Number}}}} count as details the customer gave. If the "
+     "customer gave no details, answer true unless the reply asks for something already stated."),
+    ("human",
+     "Customer message:\n{message}\n\n"
+     "Knowledge-base articles the reply was written from:\n{articles}\n\n"
+     "Reply to grade:\n{reply}"),
+])

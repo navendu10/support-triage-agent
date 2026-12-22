@@ -17,9 +17,11 @@ DRAFT = "Your refund is on its way.\nShopNest Support"
 class FakeChatModel:
     """Stands in for get_chat_model(). Counts every model call in .calls."""
 
-    def __init__(self, classification: Classification, reply: str = "Here is help.\nShopNest Support"):
+    def __init__(self, classification: Classification, reply: str = "Here is help.\nShopNest Support",
+                 verdict=None):
         self.classification = classification
         self.reply = reply
+        self.verdict = verdict  # what the LLM judge returns (a JudgeVerdict)
         self.calls = 0
         self.prompts = []  # the messages each call received
 
@@ -30,7 +32,8 @@ class FakeChatModel:
             def invoke(self, messages):
                 parent.calls += 1
                 parent.prompts.append(messages)
-                return parent.classification
+                # The judge asks for a JudgeVerdict; classify asks for a Classification.
+                return parent.verdict if schema.__name__ == "JudgeVerdict" else parent.classification
 
         return _Structured()
 
