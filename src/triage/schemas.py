@@ -35,3 +35,16 @@ class Classification(BaseModel):
     # The default keeps older code and test fakes that don't set it working.
     angry: bool = Field(default=False,
                         description="True only if the customer is very angry or abusive.")
+
+
+class JudgeVerdict(BaseModel):
+    """The LLM judge's grades for one reply (evals/run_eval.py). Two separate yes/no scores."""
+
+    grounded: bool = Field(
+        description="True if every factual claim in the reply is supported by the articles.")
+    grounded_reason: str = Field(description="One sentence explaining the grounded score.")
+    uses_customer_details: bool = Field(
+        description="True if the reply uses details the customer already gave instead of "
+                    "asking for them again.")
+    uses_customer_details_reason: str = Field(
+        description="One sentence explaining the uses_customer_details score.")
