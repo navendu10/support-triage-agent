@@ -13,6 +13,7 @@ Run from the project root:
   .venv\\Scripts\\python -m triage.cli eval-retrieval --n 100
   .venv\\Scripts\\python -m triage.cli eval-classify --n 30 --out classify_baseline.json
   .venv\\Scripts\\python -m triage.cli export-graph
+  .venv\\Scripts\\python -m triage.cli eval-upload
 """
 
 import argparse
@@ -57,6 +58,7 @@ def main(argv: list[str] | None = None) -> None:
     ec.add_argument("--n", type=int, default=30, help="number of dev messages, spread across intents (27 = one per intent; default 30)")
     ec.add_argument("--out", default="classify_latest.json",
                     help="file name in evals/results/ (default classify_latest.json)")
+    sub.add_parser("eval-upload", help="upload evals/eval_set.csv to LangSmith (no model calls)")
     sub.add_parser("export-graph", help="write the graph diagram to docs/architecture.md")
 
     args = parser.parse_args(argv)
@@ -131,6 +133,10 @@ def run_command(args: argparse.Namespace) -> None:
         sys.path.insert(0, str(ROOT))
         from evals.classify_eval import run
         run(n=args.n, out_name=args.out)
+    elif args.command == "eval-upload":
+        sys.path.insert(0, str(ROOT))
+        from evals.upload_eval_set import run
+        run()
     elif args.command == "export-graph":
         from triage.graph import export_architecture
         path = export_architecture()
