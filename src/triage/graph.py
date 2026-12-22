@@ -24,7 +24,7 @@ from langgraph.graph import END, START, StateGraph
 from triage import nodes
 from triage.data import ROOT
 from triage.schemas import OTHER
-from triage.state import TriageState
+from triage.state import TriageContext, TriageState
 
 ARCHITECTURE_MD = ROOT / "docs" / "architecture.md"
 TICKETS_DB = ROOT / "triage.db"  # SQLite file holding every ticket's checkpoints (gitignored)
@@ -36,7 +36,8 @@ NODE_DESCRIPTIONS = {
                 "`category_overridden` is set; if the category is `OTHER`, the intent is cleared.",
     "retrieve": "Finds the 3 most similar knowledge-base chunks within the predicted category, "
                 "falling back to an unfiltered search if the filter returns nothing.",
-    "draft_reply": "Asks the chat model to answer using only the retrieved articles (the Week 1 prompt).",
+    "draft_reply": "Asks the chat model to answer using only the retrieved articles (the Week 1 "
+                   "prompt; experiments can pick the Week 4 variant through the run-time context).",
     "handoff": "Returns a fixed reply saying a human agent will follow up; no model call.",
     "risk_check": "Plain code, no model call: flags refund requests, legal-threat words "
                   "(whole words, any case) and an angry tone, and lists the reasons.",
@@ -90,7 +91,8 @@ def build_graph(checkpointer=None):
 
     interrupt() needs a checkpointer: it is where the paused state is saved.
     """
-    builder = StateGraph(TriageState)
+    # context_schema: run-time settings (e.g. which draft prompt) kept out of the state.
+    builder = StateGraph(TriageState, context_schema=TriageContext)
     builder.add_node("classify", nodes.classify)
     builder.add_node("retrieve", nodes.retrieve)
     builder.add_node("draft_reply", nodes.draft_reply)
@@ -141,14 +143,16 @@ def thread_config(thread_id: str, run_name: str) -> dict:
             "run_name": run_name}
 
 
-def run(message: str, run_name: str = "triage") -> TriageState:
+def run(message: str, run_name: str = "triage", draft_prompt: str = "baseline") -> TriageState:
     """Run the whole graph on one message and return the final state.
 
     A throwaway run: no ticket_id, so finalize records nothing. A risky message
     stops at human_review; the returned state then has an "__interrupt__" key.
     run_name is the name of the single LangSmith trace for this run.
+    draft_prompt picks the draft prompt ("baseline" or "variant", for experiments).
     """
-    return graph.invoke({"message": message}, config=thread_config(uuid.uuid4().hex, run_name))
+    return graph.invoke({"message": message}, config=thread_config(uuid.uuid4().hex, run_name),
+                        context=TriageContext(draft_prompt=draft_prompt))
 
 
 def export_architecture(path: Path = ARCHITECTURE_MD) -> Path:

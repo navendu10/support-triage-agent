@@ -5,6 +5,7 @@ it changes, and LangGraph merges them in (newer value replaces older value).
 total=False means a key may be missing until the node that writes it has run.
 """
 
+from dataclasses import dataclass
 from typing import TypedDict
 
 from langchain_core.documents import Document
@@ -46,3 +47,14 @@ class TriageState(TypedDict, total=False):
     # "sent", "edited_and_sent", "rejected" or "handed_off". A ticket paused at
     # human_review has no status yet; callers report it as "pending_review".
     status: str
+
+
+@dataclass
+class TriageContext:
+    """Run-time settings that are not part of the state (LangGraph "context").
+
+    Passed with graph.invoke(..., context=TriageContext(...)); nodes read it
+    from runtime.context. Not saved in checkpoints, so a resumed review run
+    does not need it (draft_reply has already run by then).
+    """
+    draft_prompt: str = "baseline"  # a key of prompts.DRAFT_PROMPTS

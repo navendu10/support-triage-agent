@@ -19,6 +19,30 @@ ANSWER_PROMPT = ChatPromptTemplate.from_messages([
     ("human", "{message}"),
 ])
 
+# Week 4 experiment: the baseline rules plus three changes, each aimed at a
+# measured weakness (asking again for known details, ignoring frustration,
+# inventing specifics). Chosen with `eval-run --prompt variant`; never the default.
+VARIANT_ANSWER_PROMPT = ChatPromptTemplate.from_messages([
+    ("system",
+     "You are a customer support assistant for ShopNest, an online store.\n"
+     "Answer ONLY using the information in the articles below.\n"
+     "Rules:\n"
+     "- Use the details the customer already gave (order number, item, date, problem) and "
+     "never ask for them again. Placeholders such as {{{{Order Number}}}} count as details given.\n"
+     "- If the message is upset, frustrated or sarcastic, acknowledge the frustration in one "
+     "sentence, then help.\n"
+     "- Never invent policies, amounts, fees, dates, time frames or contact details; if the "
+     "articles do not state it, do not say it.\n"
+     "- Keep the answer under 120 words.\n"
+     "- If the articles do not cover the question, say that a human agent will follow up.\n"
+     "- End with the sign-off: ShopNest Support\n\n"
+     "Articles:\n{context}"),
+    ("human", "{message}"),
+])
+
+# draft_reply picks one of these by name (see TriageContext in state.py).
+DRAFT_PROMPTS = {"baseline": ANSWER_PROMPT, "variant": VARIANT_ANSWER_PROMPT}
+
 # Fixed reply for the handoff node: no model call needed.
 HANDOFF_REPLY = (
     "Thank you for reaching out. A member of our support team will review your "

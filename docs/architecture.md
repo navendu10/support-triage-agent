@@ -42,7 +42,7 @@ Dashed arrows are conditional edges (plain Python rules, no model):
 
 - **classify**: Asks the chat model (structured output) for category, intent and a one-sentence reason; if the category disagrees with the intent, the intent's KB category wins and `category_overridden` is set; if the category is `OTHER`, the intent is cleared.
 - **retrieve**: Finds the 3 most similar knowledge-base chunks within the predicted category, falling back to an unfiltered search if the filter returns nothing.
-- **draft_reply**: Asks the chat model to answer using only the retrieved articles (the Week 1 prompt).
+- **draft_reply**: Asks the chat model to answer using only the retrieved articles (the Week 1 prompt; experiments can pick the Week 4 variant through the run-time context).
 - **handoff**: Returns a fixed reply saying a human agent will follow up; no model call.
 - **risk_check**: Plain code, no model call: flags refund requests, legal-threat words (whole words, any case) and an angry tone, and lists the reasons.
 - **human_review**: Pauses the run with `interrupt()` until a person approves, edits or rejects the draft; resumed later with `Command(resume=...)`.
