@@ -165,3 +165,13 @@ def test_pending_with_empty_queue(capsys):
     with patch("triage.tickets.list_pending", lambda: []):
         cli.main(["pending"])
     assert "No tickets are waiting" in capsys.readouterr().out
+
+
+def test_every_command_loads_dotenv_first():
+    """eval-upload never imports config.py, so the CLI itself must load .env."""
+    order = []
+    with patch.object(cli, "load_dotenv", lambda path: order.append(("dotenv", path))), \
+         patch("evals.upload_eval_set.run", lambda: order.append(("upload", None))):
+        sys.path.insert(0, str(cli.ROOT))
+        cli.main(["eval-upload"])
+    assert order == [("dotenv", cli.ROOT / ".env"), ("upload", None)]

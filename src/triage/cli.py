@@ -20,6 +20,7 @@ Run from the project root:
 import argparse
 import sys
 
+from dotenv import load_dotenv
 from langsmith import tracing_context
 
 from triage.data import ROOT
@@ -29,6 +30,10 @@ TRACED_COMMANDS = {"ask", "triage", "eval-classify", "submit", "review", "eval-r
 
 
 def main(argv: list[str] | None = None) -> None:
+    # Load .env first, for EVERY command. Some commands (e.g. eval-upload) never
+    # import config.py, which is where .env was loaded before; without this they
+    # had no LANGSMITH_API_KEY / LANGSMITH_ENDPOINT and hit the wrong server.
+    load_dotenv(ROOT / ".env")
     parser = argparse.ArgumentParser(prog="triage", description="ShopNest support triage")
     sub = parser.add_subparsers(dest="command", required=True)
 
