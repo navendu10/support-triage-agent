@@ -54,7 +54,8 @@ category and intent questions are unchanged.
   handwritten edge cases, hw-1 to hw-5: a polite refund request, "court" shoes, sarcasm, an
   off-topic question and a request for a person. Each row has the expected category, intent and route, plus my own
   `should_escalate` label (12 true, 20 false). It is uploaded to LangSmith as the dataset
-  `shopnest-triage-eval-v1` (`eval-upload`).
+  `shopnest-triage-eval-v1` (`eval-upload`) and published on Hugging Face as
+  [navendu10/shopnest-triage-eval](https://huggingface.co/datasets/navendu10/shopnest-triage-eval).
 - **Target:** the whole graph, once per message, with a throwaway in-memory thread. A
   risky message stops at the review pause, and its draft is what gets graded.
 - **Prompts compared:** the baseline draft prompt and a variant with three extra rules:

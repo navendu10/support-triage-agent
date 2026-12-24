@@ -82,6 +82,8 @@ licensed under the
 [Community Data License Agreement – Sharing, Version 1.0 (CDLA-Sharing-1.0)](https://cdla.dev/sharing-1-0/).
 Thanks to Bitext for making it publicly available.
 
-The labelled eval set (32 messages) is published on Hugging Face: *link coming soon*.
+The labelled eval set (32 messages) is published on Hugging Face as
+[navendu10/shopnest-triage-eval](https://huggingface.co/datasets/navendu10/shopnest-triage-eval)
+(CDLA-Sharing-1.0, as it is derived from the Bitext dataset).
 
 Code: MIT (see [LICENSE](LICENSE)). Data: CDLA-Sharing-1.0, © Bitext.
