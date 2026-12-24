@@ -3,6 +3,7 @@
 Run through the CLI (test with --limit 3 first; Gemini quota is tight):
   .venv\\Scripts\\python -m triage.cli eval-run --experiment baseline-v1 --limit 3
   .venv\\Scripts\\python -m triage.cli eval-run --experiment baseline-v1
+  .venv\\Scripts\\python -m triage.cli eval-run --experiment variant-v1 --prompt variant
 
 Model calls per example: classify + draft_reply + 1 judge call = 3, or just 1
 (classify) when the message is handed off. A full run of 32 examples is about
@@ -26,7 +27,7 @@ from evals.upload_eval_set import DATASET_NAME
 from triage.config import get_chat_model
 from triage.data import ROOT
 from triage.graph import run as run_graph
-from triage.prompts import JUDGE_PROMPT
+from triage.prompts import DRAFT_PROMPTS, JUDGE_PROMPT
 from triage.schemas import JudgeVerdict
 
 RESULTS_DIR = ROOT / "evals" / "results"
@@ -37,14 +38,14 @@ NOT_SCORED_HANDOFF = "not scored: handed off, so no reply was drafted"
 
 # --- The target: what is being evaluated ----------------------------------------------
 
-def target(inputs: dict) -> dict:
+def target(inputs: dict, draft_prompt: str = "baseline") -> dict:
     """Run the whole graph on one message, as a throwaway run.
 
     graph.run() uses an in-memory checkpointer and a fresh thread, and passes no
     ticket_id, so finalize never writes data/outbox.jsonl. A risky message stops
     at the human_review pause; its draft reply is what gets graded.
     """
-    state = run_graph(inputs["message"], run_name="eval-target")
+    state = run_graph(inputs["message"], run_name="eval-target", draft_prompt=draft_prompt)
     return {
         "category": state.get("category"),
         "intent": state.get("intent"),
@@ -188,15 +189,24 @@ def check_experiment_name(name: str) -> str:
     return name
 
 
-def run(experiment: str, limit: int | None = None) -> dict:
-    """Run one experiment, print a summary and save evals/results/<experiment>.json."""
+def run(experiment: str, limit: int | None = None, prompt: str = "baseline") -> dict:
+    """Run one experiment, print a summary and save evals/results/<experiment>.json.
+
+    prompt picks the draft prompt ("baseline" or "variant"); everything else is identical.
+    """
     check_experiment_name(experiment)
-    prompt = "baseline"  # the draft prompt; a variant is added in a later step
+    if prompt not in DRAFT_PROMPTS:
+        raise ValueError(f"prompt must be one of {', '.join(DRAFT_PROMPTS)}")
+
+    def experiment_target(inputs: dict) -> dict:
+        # evaluate() only passes inputs, so the chosen prompt is captured here.
+        return target(inputs, draft_prompt=prompt)
+
     client = Client()
     examples = load_examples(client, limit)
     print(f"Running {len(examples)} example(s) one at a time (max_concurrency=1)...")
     results = evaluate(
-        target,
+        experiment_target,
         data=examples,
         evaluators=EVALUATORS,
         experiment_prefix=experiment,  # LangSmith adds a short suffix to keep names unique

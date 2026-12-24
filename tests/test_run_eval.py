@@ -237,9 +237,49 @@ def test_cli_eval_run_is_traced_and_passes_limit():
     from triage import cli
     seen = {}
 
-    def fake_run(experiment, limit):
-        seen.update(tracing=tracing_is_enabled(), experiment=experiment, limit=limit)
+    def fake_run(experiment, limit, prompt):
+        seen.update(tracing=tracing_is_enabled(), experiment=experiment, limit=limit, prompt=prompt)
 
     with tracing_context(enabled=True), patch("evals.run_eval.run", fake_run):
         cli.main(["eval-run", "--experiment", "baseline-v1", "--limit", "3"])
-    assert seen == {"tracing": True, "experiment": "baseline-v1", "limit": 3}
+    assert seen == {"tracing": True, "experiment": "baseline-v1", "limit": 3, "prompt": "baseline"}
+    with patch("evals.run_eval.run", fake_run):
+        cli.main(["eval-run", "--experiment", "variant-v1", "--prompt", "variant"])
+    assert seen["prompt"] == "variant"
+
+
+# --- the variant prompt ----------------------------------------------------------------------
+
+def system_prompt_of_draft(model):
+    """The system message draft_reply sent (the 2nd model call: classify, then draft)."""
+    return model.prompts[1][0].content
+
+
+def test_target_uses_baseline_by_default_and_variant_when_asked(fake_model):
+    run_eval.target({"message": "Where is my refund for order 222?"})
+    assert "acknowledge the frustration" not in system_prompt_of_draft(fake_model)
+    fake_model.prompts.clear()
+    run_eval.target({"message": "Where is my refund for order 222?"}, draft_prompt="variant")
+    variant = system_prompt_of_draft(fake_model)
+    for rule in ["never ask for them again", "acknowledge the frustration in one sentence",
+                 "Never invent policies, amounts"]:
+        assert rule in variant
+    assert "Refunds take 5-7 days." in variant  # same articles, only the instructions differ
+
+
+def test_run_records_the_prompt_and_rejects_unknown_ones(fake_model, tmp_path):
+    seen = {}
+
+    def recording_evaluate(target, *, data, metadata, **kwargs):
+        seen["metadata"] = metadata
+        target({"message": "Where is my refund?"})
+        return fake_evaluate(target, data=[], evaluators=[], max_concurrency=1)
+
+    with patch.object(run_eval, "Client", FakeClient), \
+         patch.object(run_eval, "evaluate", recording_evaluate), \
+         patch.object(run_eval, "RESULTS_DIR", tmp_path):
+        result = run_eval.run("variant-test", prompt="variant")
+    assert seen["metadata"]["prompt"] == "variant" and result["prompt"] == "variant"
+    assert "acknowledge the frustration" in system_prompt_of_draft(fake_model)
+    with pytest.raises(ValueError):
+        run_eval.run("x", prompt="shouty")

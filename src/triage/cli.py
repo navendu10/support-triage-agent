@@ -15,6 +15,9 @@ Run from the project root:
   .venv\\Scripts\\python -m triage.cli export-graph
   .venv\\Scripts\\python -m triage.cli eval-upload
   .venv\\Scripts\\python -m triage.cli eval-run --experiment baseline-v1 --limit 3
+  .venv\\Scripts\\python -m triage.cli eval-run --experiment variant-v1 --prompt variant
+  .venv\\Scripts\\python -m triage.cli judge-check-export --experiment baseline-v1
+  .venv\\Scripts\\python -m triage.cli judge-check-score
 """
 
 import argparse
@@ -70,6 +73,13 @@ def main(argv: list[str] | None = None) -> None:
     er.add_argument("--experiment", required=True,
                     help="experiment name; results go to evals/results/<name>.json")
     er.add_argument("--limit", type=int, help="only the first N examples (try 3 first)")
+    er.add_argument("--prompt", choices=["baseline", "variant"], default="baseline",
+                    help="draft prompt to test (default baseline)")
+    jx = sub.add_parser("judge-check-export",
+                        help="write 10 judged examples to evals/judge_check.csv for your labels")
+    jx.add_argument("--experiment", required=True, help="a finished eval-run experiment name")
+    jx.add_argument("--force", action="store_true", help="replace a file that already has labels")
+    sub.add_parser("judge-check-score", help="agreement between the judge and your labels")
     sub.add_parser("export-graph", help="write the graph diagram to docs/architecture.md")
 
     args = parser.parse_args(argv)
@@ -152,8 +162,18 @@ def run_command(args: argparse.Namespace) -> None:
         sys.path.insert(0, str(ROOT))
         from evals.run_eval import run
         try:
-            run(args.experiment, limit=args.limit)
+            run(args.experiment, limit=args.limit, prompt=args.prompt)
         except ValueError as err:  # bad experiment name
+            sys.exit(str(err))
+    elif args.command in ("judge-check-export", "judge-check-score"):
+        sys.path.insert(0, str(ROOT))
+        from evals.judge_check import run_export, run_score
+        try:
+            if args.command == "judge-check-export":
+                run_export(args.experiment, force=args.force)
+            else:
+                run_score()
+        except (FileExistsError, FileNotFoundError, ValueError) as err:
             sys.exit(str(err))
     elif args.command == "export-graph":
         from triage.graph import export_architecture

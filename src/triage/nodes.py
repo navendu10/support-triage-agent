@@ -10,15 +10,16 @@ import re
 from datetime import datetime, timezone
 
 from langchain.tools import tool
+from langgraph.runtime import Runtime
 from langgraph.types import interrupt
 
 from triage import kb
 from triage.config import get_chat_model
-from triage.prompts import ANSWER_PROMPT, HANDOFF_REPLY, classify_prompt, format_context
+from triage.prompts import DRAFT_PROMPTS, HANDOFF_REPLY, classify_prompt, format_context
 from triage.retriever import get_retriever
 from triage.schemas import OTHER, Classification
 from triage.data import ROOT
-from triage.state import TriageState
+from triage.state import TriageContext, TriageState
 
 # --- Risk rules (used by risk_check) -----------------------------------------
 # All in one place so they are easy to read and change. Any match means a
@@ -71,10 +72,16 @@ def retrieve(state: TriageState) -> dict:
     return {"route": "retrieve", "docs": docs, "sources": sources}
 
 
-def draft_reply(state: TriageState) -> dict:
-    """One model call: write the answer from the retrieved chunks (Week 1 prompt)."""
-    messages = ANSWER_PROMPT.format_messages(context=format_context(state["docs"]),
-                                             message=state["message"])
+def draft_reply(state: TriageState, runtime: Runtime[TriageContext] | None = None) -> dict:
+    """One model call: write the answer from the retrieved chunks.
+
+    LangGraph passes `runtime`; runtime.context says which prompt to use. With no
+    context (ask, triage, submit) it is the Week 1 "baseline" prompt.
+    """
+    context = runtime.context if runtime and runtime.context else TriageContext()
+    prompt = DRAFT_PROMPTS[context.draft_prompt]
+    messages = prompt.format_messages(context=format_context(state["docs"]),
+                                      message=state["message"])
     reply = get_chat_model().invoke(messages)
     # .text joins the text parts (Gemini 3.x returns a list of content blocks).
     return {"reply": reply.text}
