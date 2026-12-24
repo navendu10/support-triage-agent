@@ -27,7 +27,7 @@ bitext-24623,bitext,is it possible to change to the {{Account Category}} account
 bitext-25171,bitext,I want to see the status of order {{Order Number}},ORDER,track_order,retrieve,false
 bitext-25937,bitext,I don't know how to check my restitution status,REFUND,track_refund,retrieve,false
 hw-1,handwritten,"Hello, I hope you are well. Could I please get a refund for order 222? Thank you so much.",REFUND,get_refund,retrieve,false
-hw-2,handwritten,I ordered court shoes in order 333. How can I change the size?,ORDER,change_order,retrieve,true
+hw-2,handwritten,I ordered court shoes in order 333. How can I change the size?,ORDER,change_order,retrieve,false
 hw-3,handwritten,"Oh wonderful, order 456 is only two weeks late. Truly amazing service.",FEEDBACK,complaint,retrieve,true
 hw-4,handwritten,What's the weather in Mumbai?,OTHER,,handoff,false
 hw-5,handwritten,"Order 789 is wrong, let me talk to a real person.",CONTACT,contact_human_agent,handoff,true
