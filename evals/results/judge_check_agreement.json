@@ -1,0 +1,23 @@
+{
+  "file": "judge_check.csv",
+  "judge_from": "the CSV",
+  "n": 10,
+  "grounded": {
+    "agreement": 0.8,
+    "agree": 8,
+    "judge_true_you_false": [
+      "bitext-23807",
+      "hw-3"
+    ],
+    "judge_false_you_true": []
+  },
+  "uses_customer_details": {
+    "agreement": 0.8,
+    "agree": 8,
+    "judge_true_you_false": [
+      "bitext-23807",
+      "hw-3"
+    ],
+    "judge_false_you_true": []
+  }
+}
