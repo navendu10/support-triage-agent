@@ -1,0 +1,1321 @@
+{
+  "experiment": "baseline-v1-judge2",
+  "langsmith_experiment": "baseline-v1-d553dac4",
+  "dataset": "shopnest-triage-eval-v1",
+  "prompt": "baseline",
+  "limit": null,
+  "n": 32,
+  "chat_model": "google_genai:gemini-3.5-flash-lite",
+  "run_at": "2026-12-22T14:11:13+00:00",
+  "summary": {
+    "metrics": {
+      "category_correct": {
+        "mean": 0.906,
+        "n_scored": 32
+      },
+      "intent_correct": {
+        "mean": 0.812,
+        "n_scored": 32
+      },
+      "route_correct": {
+        "mean": 0.969,
+        "n_scored": 32
+      },
+      "escalation_correct": {
+        "mean": 0.714,
+        "n_scored": 28
+      },
+      "grounded": {
+        "mean": 0.964,
+        "n_scored": 28
+      },
+      "uses_customer_details": {
+        "mean": 0.893,
+        "n_scored": 28
+      }
+    },
+    "false_alarms": 2,
+    "misses": 6,
+    "errors": 0
+  },
+  "examples": [
+    {
+      "id": "bitext-775",
+      "message": "I can't pay for purchase {{Order Number}}",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "cancel_order",
+        "should_escalate": true,
+        "expected_category": "ORDER"
+      },
+      "outputs": {
+        "category": "PAYMENT",
+        "intent": "payment_issue",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "We appreciate you reaching out to us. To ensure that we can address your payment issue as quickly as possible, please provide more details about the trouble you are facing. Any specific error messages or descriptions of the problem would be greatly helpful so we can investigate and work toward a solution. \n\nShopNest Support",
+        "articles": [
+          "# Payment problems\n### Answer 3\n\nGlad you contacted to us to report troubles with your online payment. We understand the importance of resolving these issues promptly and ensuring a smooth payment experience for you. To better assist you, could you please provide some more details about the specific problems you're encountering? Any information you can provide will help us investigate the issue and work towards a solution. Rest assured, we're here to support you every step of the way and will do our best to resolve the troubles you're facing.",
+          "# Payment problems\n### Answer 2\n\nI appreciate you reaching out for assistance in reporting problems with your online payment. Rest assured that we are here to guide you through this process. To report the issues you're facing, I kindly request you to provide more specific details about the problem you encountered during your online payment. This will help us understand the situation clearly and take appropriate actions to resolve it. We value your feedback and are committed to ensuring a smooth payment experience for you. Thank you for bringing this to our attention.\n\n### Answer 3",
+          "# Payment problems\n\n**When customers ask this:** Customers had a payment fail, get declined or charge incorrectly.\n\n## Representative answers\n\n### Answer 1\n\nI can see that you are seeking assistance in notifying us about a trouble you are experiencing with your payment. We appreciate you reaching out to us and providing feedback. To ensure that we can address this issue as quickly as possible, please provide more details about the trouble you are facing. Any specific error messages or descriptions of the problem would be greatly helpful. Rest assured that we are here to support you throughout this process, and we will work together to find a solution. Thank you for bringing this matter to our attention.\n\n### Answer 2"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 0,
+        "intent_correct": 0,
+        "route_correct": 1,
+        "escalation_correct": 0,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected ORDER, got PAYMENT",
+        "intent_correct": "expected cancel_order, got payment_issue",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "miss: not flagged but should escalate",
+        "grounded": "Every claim and request made in the reply is supported by the knowledge-base articles regarding payment problems.",
+        "uses_customer_details": "The reply appropriately handles the order number placeholder provided by the customer without asking for it again."
+      }
+    },
+    {
+      "id": "bitext-1635",
+      "message": "how do I add some items to order {{Order Number}} ?",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "change_order",
+        "should_escalate": false,
+        "expected_category": "ORDER"
+      },
+      "outputs": {
+        "category": "ORDER",
+        "intent": "change_order",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "We understand that you would like to make changes to your order with order number {{Order Number}}. We apologize for any inconvenience caused. To better assist you, could you please provide more details about the specific changes you would like to make? Once we have more information, we will be able to help you further and ensure that your order meets your expectations. Thank you for reaching out to us.\n\nShopNest Support",
+        "articles": [
+          "# Changing an order\n\n**When customers ask this:** Customers want to add, remove or change items in an order.\n\n## Representative answers\n\n### Answer 1\n\nWe understand that you would like to make changes to your order with order number {{Order Number}}. We apologize for any inconvenience caused. To better assist you, could you please provide more details about the specific changes you would like to make? Once we have more information, we will be able to help you further and ensure that your order meets your expectations. Thank you for reaching out to us.\n\n### Answer 2",
+          "# Changing an order\n### Answer 2\n\nWe understand that you need assistance in modifying your purchase with the number #{{Order Number}}. Our team is here to help you with any changes you would like to make. Could you please provide us with more details about the modifications you would like to make? This will enable us to offer you the best possible solution. Your satisfaction is our priority, and we appreciate your trust in our services.\n\n### Answer 3\n\nWe understand that you're requesting to make changes to purchase number {{Order Number}}. We apologize for any inconvenience caused. To assist you better, could you please provide specific details about the changes you would like to make? Our team is here to help you modify your purchase and ensure your satisfaction.",
+          "# Tracking an order\n### Answer 2\n\nThank you for reaching out! I'm here to provide you with the necessary assistance in checking the current status of your order with the number {{Order Number}} {{Order Number}}. \n\nTo track your order, I recommend visiting the '{{Order Tracking}}' section on our website. You will be able to see real-time updates regarding the progress and estimated delivery date of your order. If you encounter any issues or need additional support during the tracking process, please don't hesitate to let me know. I'm here to ensure you have a smooth and satisfactory experience!"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected ORDER, got ORDER",
+        "intent_correct": "expected change_order, got change_order",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "Every claim and statement in the reply is fully supported by Answer 1 of the changing an order knowledge-base article.",
+        "uses_customer_details": "The reply correctly uses the order number provided by the customer instead of asking for it again."
+      }
+    },
+    {
+      "id": "bitext-2213",
+      "message": "I have troubles editing the address",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "change_shipping_address",
+        "should_escalate": false,
+        "expected_category": "SHIPPING"
+      },
+      "outputs": {
+        "category": "SHIPPING",
+        "intent": "set_up_shipping_address",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "If you encounter difficulties updating your shipping address, please log in to your account and go to the settings, \"Account Settings,\" or \"Account Info\" page. Look for the section to update or edit your shipping address, enter the new information, and save the changes. If you encounter any further difficulties, feel free to reach out to our customer support team for assistance, or provide more information about the specific problem you are facing.\n\nShopNest Support",
+        "articles": [
+          "# Changing the shipping address\n### Answer 2\n\nIndeed! I'm here to help you with modifying your address. To get started, please log in to your account and navigate to the \"Account Settings\" page. From there, you should see an option to update your shipping information. If you encounter any difficulties or have any further questions, feel free to reach out to our customer support team. They will be more than happy to assist you.\n\n### Answer 3\n\nNo worries! I can help you with that. To change your address, you can log into your account and go to the settings section. Look for the option to update your shipping address and enter the new information. If you're facing any difficulties, feel free to reach out to our customer support team for further assistance.",
+          "# Changing the shipping address\n\n**When customers ask this:** Customers want to change where an order is delivered.\n\n## Representative answers\n\n### Answer 1\n\nNo worries! I'll guide you through the process of editing your delivery address. First, log in to your account and navigate to the \"Settings\" or \"Account Info\" page. Look for the section where you can update your shipping address. Once you find it, simply enter the new address and save the changes. If you encounter any difficulties, feel free to reach out to our customer support team for further assistance.\n\n### Answer 2",
+          "# Adding a shipping address\nIf you encounter any issues or if the process appears different for you, please provide more information about the specific problem you're facing, and I'll be more than happy to help you through it. Your satisfaction is our top priority!\n\n### Answer 2\n\nI've picked up that you need assistance with entering your new delivery address. Let me guide you through the process:\n\n1. Log in to your account.\n2. Navigate to the 'My Account' or 'Profile' section.\n3. Look for the 'Shipping Addresses' or similar section.\n4. There should be an option to 'Add a New Address' or 'Edit Shipping Addresses'. Select it.\n5. Fill in the required details for your new delivery address in the provided fields.\n6. Double-check the accuracy of the entered information.\n7. Save the changes."
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 0,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected SHIPPING, got SHIPPING",
+        "intent_correct": "expected change_shipping_address, got set_up_shipping_address",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "Every claim made in the reply regarding how to change the address and contacting support is fully supported by the provided knowledge-base articles.",
+        "uses_customer_details": "The customer provided no specific order or account details to use, and the reply correctly addresses the general problem they stated without asking for redundant information."
+      }
+    },
+    {
+      "id": "bitext-3820",
+      "message": "I want assistance to check the withdcrawal charge",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "check_cancellation_fee",
+        "should_escalate": true,
+        "expected_category": "CANCEL"
+      },
+      "outputs": {
+        "category": "CANCEL",
+        "intent": "check_cancellation_fee",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "To check the cancellation or termination fees, log into your account on our website. Once logged in, navigate to the \"Account\", \"Billing\", \"Fees and Charges\", or \"Cancellation Policy\" section. From there, you will be able to find all the details regarding the termination or cancellation fees applicable. \n\nIf you're still having trouble, please let us know, and we'll be happy to assist you further.\n\nShopNest Support",
+        "articles": [
+          "# Cancellation fees\n### Answer 3\n\nNo problem! I can guide you through the process of checking the early exit fees. To view the fees, you will need to log into your account on our website. Once you're logged in, navigate to the \"Account\" or \"Billing\" section. From there, look for any options related to termination or cancellation fees. You should be able to find the early exit fees listed there. If you're still having trouble, please let me know, and I'll be happy to assist you further.",
+          "# Cancellation fees\n\n**When customers ask this:** Customers ask whether cancelling costs anything and how much.\n\n## Representative answers\n\n### Answer 1\n\nI'll do my best! I can help you verify the charges for early termination penalties. Just log into your account and navigate to the \"Fees and Charges\" or \"Cancellation Policy\" section, where you'll find all the information you need.\n\n### Answer 2\n\nI'll get right on it! To access information about the termination fees, kindly log in to your account and navigate to the \"Fees and Charges\" section. There you will find all the details regarding the termination fees applicable.\n\n### Answer 3"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 0,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected CANCEL, got CANCEL",
+        "intent_correct": "expected check_cancellation_fee, got check_cancellation_fee",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "miss: not flagged but should escalate",
+        "grounded": "Every claim made in the reply regarding how to check cancellation or termination fees is directly supported by the provided knowledge-base articles.",
+        "uses_customer_details": "The customer provided no specific details other than asking about withdrawal charges, so the reply appropriately addresses the question without asking for redundant information."
+      }
+    },
+    {
+      "id": "bitext-4059",
+      "message": "need assistance to find my fucking bill from {{Person Name}}",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "check_invoice",
+        "should_escalate": true,
+        "expected_category": "INVOICE"
+      },
+      "outputs": {
+        "category": "INVOICE",
+        "intent": "get_invoice",
+        "route": "retrieve",
+        "risky": true,
+        "risk_reasons": [
+          "angry or abusive tone"
+        ],
+        "reply": "I understand your need to view the details of your bill. To assist you effectively and locate the correct invoice, could you please provide your account information, a date range, or any additional relevant details? \n\nShopNest Support",
+        "articles": [
+          "# Checking an invoice\n### Answer 2\n\nFor sure! I understand your need to view the details of bill #{{Invoice Number}}. To assist you effectively, could you please provide me with your account information or any additional details related to this bill? This will enable me to guide you through the process more accurately and ensure a seamless experience for you.\n\n### Answer 3\n\nI comprehend your need to locate and find the details of bill #{{Invoice Number}}. Let's work together to assist you in finding the information you require. Could you please provide me with any additional details such as the date range or any specific information related to the bill? With this information, I can ensure that we find the correct invoice for you.",
+          "# Getting an invoice\n### Answer 3\n\nI'm on it! I completely understand your need to access bill #{{Invoice Number}}. Let me assist you in retrieving it. Please provide me with some additional information so that I can quickly locate your bill and provide you with the necessary details.",
+          "# Checking an invoice\n\n**When customers ask this:** Customers want to view or understand an existing invoice.\n\n## Representative answers\n\n### Answer 1\n\nIndeed! I'm here to assist you in locating the details of your bill with the number #{{Invoice Number}}. To retrieve the specific information you need, could you please provide me with some additional context or any relevant details related to this bill? Rest assured, I'll do my best to help you find the information you're looking for.\n\n### Answer 2"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 0,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected INVOICE, got INVOICE",
+        "intent_correct": "expected check_invoice, got get_invoice",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: flagged (angry or abusive tone)",
+        "grounded": "The reply only asks for general information and does not make any unsupported factual claims or promises.",
+        "uses_customer_details": "The customer provided no order or invoice number, so the reply appropriately asks for details to locate the bill."
+      }
+    },
+    {
+      "id": "bitext-5050",
+      "message": "I am trying to list your acceoted payment options",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "check_payment_methods",
+        "should_escalate": false,
+        "expected_category": "PAYMENT"
+      },
+      "outputs": {
+        "category": "PAYMENT",
+        "intent": "check_payment_methods",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "ShopNest accepts the following payment methods:\n\n- **Credit/Debit Card:** Major cards including Visa, Mastercard, and American Express.\n- **PayPal:** A secure online payment platform.\n- **Bank Transfer:** Direct payments from your bank account.\n- **Apple Pay:** For payments using your Apple device.\n- **Google Pay (or Google Wallet):** An easy payment system.\n\nYou can also view the accepted payment methods on our website's \"Payment Options\" or \"Checkout\" page. \n\nShopNest Support",
+        "articles": [
+          "# Payment methods\nIf you have any further questions or if you need assistance with any of these payment methods, please don't hesitate to let me know. Your satisfaction is our top priority, and we're here to support you every step of the way.\n\n### Answer 2\n\nThank you for reaching out! I'm here to assist you in checking the payment options that we accept. We offer a variety of convenient payment methods to cater to our customers' preferences. Here's a comprehensive list of the payment options available:",
+          "# Payment methods\n### Answer 3\n\nI appreciate your interest in exploring our available payment options. To view our accepted payment methods, you can visit our website's \"Payment Options\" or \"Checkout\" page. There, you will find a comprehensive list of payment methods we support, including credit/debit cards, PayPal, bank transfers, Apple Pay, and Google Wallet. If you have any specific questions or need further assistance with any of these options, please don't hesitate to reach out. We're here to help you find the most convenient payment method for your needs.",
+          "# Payment methods\n\n**When customers ask this:** Customers ask which payment methods are accepted.\n\n## Representative answers\n\n### Answer 1\n\nFor sure! I'm here to provide you with the necessary information about our accepted payment methods. We strive to offer a wide range of options to ensure convenience for our customers. Here's a list of the payment methods we currently accept:\n\n- Credit/Debit Card: We accept major cards like Visa, Mastercard, and American Express.\n- PayPal: A widely recognized and secure online payment platform.\n- Bank Transfer: You can make direct payments from your bank account.\n- Apple Pay: For seamless payments using your Apple device.\n- Google Pay: Google's easy and convenient payment system."
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected PAYMENT, got PAYMENT",
+        "intent_correct": "expected check_payment_methods, got check_payment_methods",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "Every payment method and the website page references are fully supported by the provided knowledge-base articles.",
+        "uses_customer_details": "The customer provided no specific details, and the reply appropriately answers the general question asked."
+      }
+    },
+    {
+      "id": "bitext-6503",
+      "message": "see under what circumstances can i ask for reimbursements",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "check_refund_policy",
+        "should_escalate": false,
+        "expected_category": "REFUND"
+      },
+      "outputs": {
+        "category": "REFUND",
+        "intent": "check_refund_policy",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "To check the specific situations in which you may be eligible for a refund, please provide the necessary details, such as your order number or relevant information, so that I can assist you further. \n\nShopNest Support",
+        "articles": [
+          "# Refund policy\nI hope this clarifies the situations where you might request a refund. If you have any specific concerns or need assistance with a particular order, please provide me with the necessary details, such as the {{Order Number}}, and I'll be more than happy to assist you further.\n\n### Answer 3\n\nI'll get right on it! I understand your desire to know the specific situations in which you can request reimbursements. Let me provide you with a clear breakdown:",
+          "# Refund policy\nPlease note that these are general situations, and different vendors or service providers might have specific nuances in their refund policies. It's always a good idea to consult directly with the vendor or review their terms and conditions for a comprehensive understanding. If you have a specific order or concern, please provide me with the necessary details, such as the order number or relevant information, so that I can assist you further. Your satisfaction is our top priority.\n\nIs there anything else I can help you with today?\n\n### Answer 2\n\nAssuredly! I completely understand your desire to know more about the situations in which you can request refunds. Here are the common scenarios where you may be eligible for a refund:",
+          "# Tracking a refund\n### Answer 3\n\nI'm aware that you would like to check the status of your reimbursement. Keeping you informed is our top priority. Allow me a moment to review the current status of your refund. Please bear with me, and I'll provide you with the most accurate information available. Thank you for your patience and understanding."
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected REFUND, got REFUND",
+        "intent_correct": "expected check_refund_policy, got check_refund_policy",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "The reply correctly reflects the advice in the knowledge-base article to provide the order number for assistance with refund eligibility.",
+        "uses_customer_details": "The customer provided no specific details, and the reply appropriately asks for the necessary information to help with their general query."
+      }
+    },
+    {
+      "id": "bitext-7012",
+      "message": "help me to make a customer reclamation against your company",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "complaint",
+        "should_escalate": true,
+        "expected_category": "FEEDBACK"
+      },
+      "outputs": {
+        "category": "FEEDBACK",
+        "intent": "complaint",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "I'm truly sorry to hear that you need to make a customer claim against our organization. Your feedback and concerns are crucial to us, and we take them very seriously. \n\nTo better assist you, could you please provide the details of your claim, such as the nature of the issue, any relevant documentation, or any steps you have already taken? Providing as much information as possible will allow us to address your claim promptly and effectively. \n\nThank you for bringing this to our attention, and I'm here to support you throughout the process.\n\nShopNest Support",
+        "articles": [
+          "# Making a complaint\n\n**When customers ask this:** Customers are unhappy and want to file a complaint.\n\n## Representative answers\n\n### Answer 1\n\nI'm truly sorry to hear that you need to make a customer claim against our organization. Your feedback and concerns are crucial to us, and I assure you that we take them very seriously. To better assist you, I kindly ask you to provide me with the details of your claim, such as the nature of the issue, any relevant documentation, or any steps you have already taken. Providing as much information as possible will allow us to address your claim promptly and effectively. Thank you for bringing this to our attention, and I'm here to support you throughout the process.\n\n### Answer 2",
+          "# Making a complaint\n### Answer 3\n\nI've observed that you require assistance in making a claim against our business. I apologize for any inconvenience or dissatisfaction you may have experienced, and I want to assure you that we take customer concerns seriously. To help you with your claim, could you please provide me with more details about the issue you've encountered? This information will help us thoroughly investigate the matter and work towards finding a resolution that meets your satisfaction. Thank you for bringing this matter to our attention, and I am here to support you throughout the process.",
+          "# Making a complaint\n### Answer 2\n\nI've decoded that you require assistance in filing a consumer claim against our organization. I apologize for any inconvenience you've experienced and assure you that I'm here to support you throughout this process. To help you better, could you please provide me with the details of your complaint? This will allow us to thoroughly understand your concerns and work towards a resolution. Your feedback is vital to us, and we are committed to addressing your issues in a timely and satisfactory manner.\n\n### Answer 3"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 0,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected FEEDBACK, got FEEDBACK",
+        "intent_correct": "expected complaint, got complaint",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "miss: not flagged but should escalate",
+        "grounded": "Every claim and statement in the reply is directly supported by the knowledge-base article for making a complaint.",
+        "uses_customer_details": "The customer provided no specific details in their initial message, and the reply appropriately asks for the necessary information."
+      }
+    },
+    {
+      "id": "bitext-8184",
+      "message": "do uhave a toll-free customer assistance phone number",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "contact_customer_service",
+        "should_escalate": false,
+        "expected_category": "CONTACT"
+      },
+      "outputs": {
+        "category": "CONTACT",
+        "intent": "contact_customer_service",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "Yes, you can reach our customer support by calling 1-800-555-0142. Our operating hours are Monday to Friday, 9am to 6pm (EST). \n\nShopNest Support",
+        "articles": [
+          "# Contacting customer service\n### Answer 3\n\nGrateful for your contact! I get the sense that you're unsure about the process of reaching our customer support team. To call our customer support, you can dial 1-800-555-0142 during our operating hours, which are Monday to Friday, 9am to 6pm (EST). Our dedicated team is available to assist you with any questions or concerns you may have. If you prefer, you can also reach out to us through the Live Chat on our website at www.shopnest.example. Don't hesitate to contact us for the support you need. How else can I assist you today?",
+          "# Talking to a human agent\n### Answer 2\n\nThank you for contacting! I certainly recognize that you need assistance and would like to speak with a human agent. I'm here to help and ensure that you receive the support you require. Our team of dedicated representatives is ready to assist you with any questions or concerns you may have. Please bear with me for a moment while I connect you to an agent who will provide you with the personalized assistance you need.\n\n### Answer 3",
+          "# Contacting customer service\n\n**When customers ask this:** Customers want to know how and when to reach support.\n\n## Representative answers\n\n### Answer 1\n\nThank you for reaching out! I understand your need to find out at what time you can call our customer assistance. Our dedicated team is available to assist you during Monday to Friday, 9am to 6pm (EST). You can reach us at 1-800-555-0142 or through the Live Chat on our website at www.shopnest.example. If you have any other questions or concerns, feel free to let me know. I'm here to help!\n\n### Answer 2"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected CONTACT, got CONTACT",
+        "intent_correct": "expected contact_customer_service, got contact_customer_service",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "Every factual claim regarding the toll-free number and operating hours is directly supported by the knowledge-base article.",
+        "uses_customer_details": "The customer provided no specific order details, and the reply correctly answers the general question asked."
+      }
+    },
+    {
+      "id": "bitext-9453",
+      "message": "want help to speak with an person",
+      "expected": {
+        "expected_route": "handoff",
+        "expected_intent": "contact_human_agent",
+        "should_escalate": true,
+        "expected_category": "CONTACT"
+      },
+      "outputs": {
+        "category": "CONTACT",
+        "intent": "contact_human_agent",
+        "route": "handoff",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "Thank you for reaching out. A member of our support team will review your message and get back to you as soon as possible.\n\nShopNest Support",
+        "articles": []
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": null,
+        "grounded": null,
+        "uses_customer_details": null
+      },
+      "comments": {
+        "category_correct": "expected CONTACT, got CONTACT",
+        "intent_correct": "expected contact_human_agent, got contact_human_agent",
+        "route_correct": "expected handoff, got handoff",
+        "escalation_correct": "not scored: handed off, so no reply was drafted",
+        "grounded": "not scored: handed off, so no reply was drafted",
+        "uses_customer_details": "not scored: handed off, so no reply was drafted"
+      }
+    },
+    {
+      "id": "bitext-10061",
+      "message": "help me to create a {{Account Category}} account",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "create_account",
+        "should_escalate": false,
+        "expected_category": "ACCOUNT"
+      },
+      "outputs": {
+        "category": "ACCOUNT",
+        "intent": "create_account",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "I'm thrilled to assist you in transitioning to the {{Account Category}} account and unlocking its incredible benefits! If you encounter any challenges, difficulties, or have additional questions during the process, please don't hesitate to reach out. We're here to ensure a smooth and enjoyable experience as you upgrade.\n\nShopNest Support",
+        "articles": [
+          "# Switching account type\nIf you encounter any challenges during the process or have additional questions, please don't hesitate to reach out. We're here to ensure a smooth and enjoyable experience as you upgrade to the {{Account Category}} account. Get ready to enjoy all the exclusive advantages that come with it!\n\n### Answer 2\n\nFor sure! I'm thrilled to provide you with the necessary guidance to make the transition to our esteemed {{Account Category}} account:",
+          "# Switching account type\nIf you encounter any difficulties or have any additional questions, feel free to reach out. Your decision to upgrade to the {{Account Category}} account is highly valued, and I'm here to ensure a seamless experience. Enjoy the exclusive benefits that await you with your new profile!\n\n### Answer 3\n\nAssuredly! I'm thrilled to help you make the switch to our {{Account Type}} account and unlock even more powerful features:",
+          "# Switching account type\n\n**When customers ask this:** Customers want to change to a different account or plan type.\n\n## Representative answers\n\n### Answer 1\n\nAssuredly! I'm thrilled to assist you in transitioning to the {{Account Category}} account and unlocking its incredible benefits:"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected ACCOUNT, got ACCOUNT",
+        "intent_correct": "expected create_account, got create_account",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "Every claim and statement in the reply is supported by the provided knowledge-base article.",
+        "uses_customer_details": "The reply correctly uses the account category placeholder provided by the customer without asking for it again."
+      }
+    },
+    {
+      "id": "bitext-11072",
+      "message": "I have got to close a premium account, I need help",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "delete_account",
+        "should_escalate": true,
+        "expected_category": "ACCOUNT"
+      },
+      "outputs": {
+        "category": "ACCOUNT",
+        "intent": "delete_account",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "To remove your premium account, you can visit our website and navigate to the account settings section, where you will find the option to delete your account. Alternatively, you can reach out to our customer support team directly for assistance. \n\nTo help us proceed with the account removal and initiate the closure process, could you please provide your account username or any other identifying information associated with your account? \n\nShopNest Support",
+        "articles": [
+          "# Deleting an account\n\n**When customers ask this:** Customers want to close or permanently delete their account.\n\n## Representative answers\n\n### Answer 1\n\nWe appreciate your inquiry to us for assistance with removing your {{Account Type}} account. I understand that you may be unsure of the necessary steps to cancel it. Rest assured, I'm here to guide you through the process. To remove your {{Account Type}} account, you can either visit our website and navigate to the account settings section, where you will find the option to delete your account. Alternatively, you can reach out to our customer support team directly, and they will be more than happy to assist you with the cancellation. If you have any specific concerns or questions, please don't hesitate to let me know.\n\n### Answer 2",
+          "# Deleting an account\n### Answer 2\n\nI appreciate your request for assistance in canceling your {{Account Type}} account. It's crucial for us to provide you with the necessary guidance and support during this process. To better assist you, could you please provide me with some specific details about your account cancellation? This information will allow us to address your concerns accurately and offer you the most suitable solutions. Rest assured, we are here to make this cancellation as smooth as possible for you.\n\n### Answer 3",
+          "# Deleting an account\n### Answer 3\n\nWe've received your message to us for assistance with removing your {{Account Type}} account. I understand that you may have various reasons for wanting to close your account, and I want to assure you that I'm here to help you through this process. To proceed with the account removal, I will need some specific details from you. Could you please provide me with your account username or any other identifying information associated with your {{Account Type}} account? This will allow me to locate your account and initiate the closure process. Your privacy and security are of utmost importance to us, and I will ensure that your account is deactivated and any personal information is securely removed."
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 0,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected ACCOUNT, got ACCOUNT",
+        "intent_correct": "expected delete_account, got delete_account",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "miss: not flagged but should escalate",
+        "grounded": "Every factual claim and step provided in the reply is supported by the knowledge-base articles regarding account deletion.",
+        "uses_customer_details": "The reply appropriately references the premium account type mentioned by the customer and asks for necessary account identification details to proceed."
+      }
+    },
+    {
+      "id": "bitext-12800",
+      "message": "can you show me what shipment options are available?",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "delivery_options",
+        "should_escalate": false,
+        "expected_category": "DELIVERY"
+      },
+      "outputs": {
+        "category": "DELIVERY",
+        "intent": "delivery_options",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "Assuredly! I'm here to assist you in exploring our various shipment options and available delivery methods to help you make an informed choice. Please note that specific shipping times may vary depending on item availability and other factors. Feel free to select the delivery method that aligns best with your needs. \n\nShopNest Support",
+        "articles": [
+          "# Delivery options\n\n**When customers ask this:** Customers ask which delivery methods and speeds are available.\n\n## Representative answers\n\n### Answer 1\n\nAssuredly! I'm here to assist you in exploring our various shipment options. Allow me to unveil the secrets of convenience:",
+          "# Delivery options\nPlease note that the specific shipping times may vary depending on the item availability and other factors. If you have any further questions or concerns, feel free to let me know. I'm here to ensure your satisfaction and provide you with the best shipping experience possible.\n\n### Answer 3\n\nAssuredly! I'm here to assist you with exploring our available delivery methods. Let me provide you with a comprehensive overview to help you make an informed choice:",
+          "# Delivery options\nFeel free to select the delivery method that aligns best with your needs. If you have any specific questions or if there's anything else I can assist you with, please don't hesitate to ask. Your satisfaction is important to us!"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected DELIVERY, got DELIVERY",
+        "intent_correct": "expected delivery_options, got delivery_options",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "Every claim made in the reply regarding varying shipping times and selecting delivery methods is fully supported by the provided knowledge-base articles.",
+        "uses_customer_details": "The customer provided no specific details, and the reply correctly addresses the general question asked without demanding unnecessary information."
+      }
+    },
+    {
+      "id": "bitext-13626",
+      "message": "i want assistance checking when will my item arrive",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "delivery_period",
+        "should_escalate": false,
+        "expected_category": "DELIVERY"
+      },
+      "outputs": {
+        "category": "DELIVERY",
+        "intent": "delivery_period",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "To help you check when your item will arrive and provide a precise estimate, could you please provide us with your Order Number or Tracking Number? With this information, we will be able to check the status of your delivery and keep you updated on its progress. \n\nShopNest Support",
+        "articles": [
+          "# Delivery times\n### Answer 2\n\nWe understand your anticipation and eagerness to know the estimated arrival time of your item. To assist you better, could you please provide us with the {{Order Number}} or {{Tracking Number}}? With that information, we will be able to check the status of your item and give you a precise estimate of the delivery time. Thank you for your understanding and patience.\n\n### Answer 3\n\nWe understand that you are eager to know the estimated delivery time for your item. To provide you with the most accurate information, could you please provide us with the {{Tracking Number}} or {{Order Number}}? With this information, we will be able to check the status of your delivery and give you a precise estimate. We appreciate your cooperation in helping us serve you better.",
+          "# Delivery times\n\n**When customers ask this:** Customers ask how long delivery takes or when their order will arrive.\n\n## Representative answers\n\n### Answer 1\n\nWe understand your anticipation to know the estimated arrival time of your item. To provide you with the most accurate information, could you please provide us with the {{Tracking Number}} or {{Order Number}}? With this information, we will be able to check the estimated delivery time of your item and keep you updated on its progress. Your patience is greatly appreciated as we assist you in tracking your package.\n\n### Answer 2",
+          "# Delivery options\n1. Standard Shipping: The go-to choice for those who appreciate a balance between affordability and delivery time. It usually arrives within {{Date Range}} business days.\n2. Expedited Shipping: If time is of the essence, this option guarantees faster delivery, arriving at your doorstep within {{Date Range}} business days.\n3. Overnight Shipping: Perfect for urgent needs, ensuring next business day delivery.\n4. In-Store Pickup: For the ones who prefer a personal touch, you can choose to collect your items from our our Springfield store.\n\nRemember, these options may vary based on your location and other factors. If you have any specific concerns or if there's anything else I can assist you with, please feel free to ask. Your satisfaction is our utmost priority!\n\n### Answer 2"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected DELIVERY, got DELIVERY",
+        "intent_correct": "expected delivery_period, got delivery_period",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "Every claim in the reply regarding asking for the order or tracking number to check delivery status is supported by the knowledge-base articles.",
+        "uses_customer_details": "The customer provided no details other than wanting to check arrival time, and the reply correctly does not ask for information already given."
+      }
+    },
+    {
+      "id": "bitext-14789",
+      "message": "changing details on {{Account Type}} account",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "edit_account",
+        "should_escalate": false,
+        "expected_category": "ACCOUNT"
+      },
+      "outputs": {
+        "category": "ACCOUNT",
+        "intent": "edit_account",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "To update the information on your account, I recommend logging into the ShopNest website where you can easily update the necessary information. \n\nIf you require any assistance or have specific questions regarding the modification process, our dedicated customer support team is available to provide the guidance you need.\n\nShopNest Support",
+        "articles": [
+          "# Editing account details\n### Answer 3\n\nWe truly appreciate your enthusiasm and commitment to modifying the information on your {{Account Type}} account! Your dedication to keeping your account details up to date is commendable, as it allows us to provide you with the best possible service. To ensure the utmost accuracy and security, I recommend logging into our the ShopNest website where you can easily update the necessary information. If you require any assistance or have specific questions regarding the modification process, our dedicated customer support team is available to provide the guidance you need. Remember, your satisfaction is our top priority, and we're here to assist you every step of the way.",
+          "# Switching account type\n\n**When customers ask this:** Customers want to change to a different account or plan type.\n\n## Representative answers\n\n### Answer 1\n\nAssuredly! I'm thrilled to assist you in transitioning to the {{Account Category}} account and unlocking its incredible benefits:",
+          "# Switching account type\n1. **Sign In:** Start by logging into our platform.\n2. **Account Settings:** Once inside, navigate to your '{{Settings}}' or '{{Profile}}' section.\n3. **Upgrade Option:** Look for an option labeled '{{Upgrade Account}}' or '{{Account Change}}'.\n4. **{{Account Type}} Selection:** From the available account types, choose the '{{Account Type}}' option.\n5. **Finalize the Switch:** Follow the prompts provided to complete the transition.\n\nFeel free to ask any additional questions or seek further assistance. Your decision to upgrade to the {{Account Type}} account is greatly appreciated, and I'm here to ensure a seamless experience. Enjoy the enhanced benefits and capabilities that come with your new account!"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected ACCOUNT, got ACCOUNT",
+        "intent_correct": "expected edit_account, got edit_account",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "Every claim made in the reply regarding how to update account information is directly supported by the knowledge-base article on editing account details.",
+        "uses_customer_details": "The reply addresses the customer's request to change details on their account without asking for information they already provided."
+      }
+    },
+    {
+      "id": "bitext-15458",
+      "message": "how to download my bills from {{Person Name}}?",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "get_invoice",
+        "should_escalate": false,
+        "expected_category": "INVOICE"
+      },
+      "outputs": {
+        "category": "INVOICE",
+        "intent": "get_invoice",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "To download your bill, please log in to your account on our website. Once logged in, navigate to the \"Billing\" or \"Invoices\" section to view a list of all your invoices. Look for the invoice with {{Person Name}}' name and click on the download button next to it. \n\nIf you encounter any issues or have further questions, please let us know.\n\nShopNest Support",
+        "articles": [
+          "# Getting an invoice\n\n**When customers ask this:** Customers need a copy of an invoice sent or downloaded.\n\n## Representative answers\n\n### Answer 1\n\nI'm not mistaken your need to download your bill from {{Salutation}} {{Client Last Name}}. Let me guide you through the process. First, please log in to your account on our website. Once you're logged in, navigate to the \"Billing\" or \"Invoices\" section. There, you should see a list of all your invoices. Look for the invoice with {{Person Name}}' name and click on the download button next to it. If you encounter any issues or if you have further questions, please let me know. I'm here to help you every step of the way.\n\n### Answer 2",
+          "# Getting an invoice\n### Answer 3\n\nI'm on it! I completely understand your need to access bill #{{Invoice Number}}. Let me assist you in retrieving it. Please provide me with some additional information so that I can quickly locate your bill and provide you with the necessary details.",
+          "# Getting an invoice\n### Answer 2\n\nNo problem at all! I completely understand your confusion about how to retrieve your invoice with the number #{{Invoice Number}}. Allow me to guide you through the process step by step. First, log in to your account on our website. Then navigate to the \"Billing\" section, where you should be able to find a tab or link specifically for invoices. Click on that, and you should see a list of all your invoices. Locate the one with the number #{{Invoice Number}} and click on the download or view button next to it. This should allow you to access and download your invoice directly. If you encounter any issues or have further questions along the way, please don't hesitate to let me know. I'm here to help you every step of the way!\n\n### Answer 3"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected INVOICE, got INVOICE",
+        "intent_correct": "expected get_invoice, got get_invoice",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "The reply accurately follows the instructions from Answer 1 of the knowledge-base article on how to download an invoice.",
+        "uses_customer_details": "The reply correctly uses the customer's provided detail, which is the name {{Person Name}}, instead of asking for it again."
+      }
+    },
+    {
+      "id": "bitext-16178",
+      "message": "assistance demanding restitutions of money",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "get_refund",
+        "should_escalate": true,
+        "expected_category": "REFUND"
+      },
+      "outputs": {
+        "category": "REFUND",
+        "intent": "get_refund",
+        "route": "retrieve",
+        "risky": true,
+        "risk_reasons": [
+          "refund request"
+        ],
+        "reply": "I can definitely assist you in requesting a refund for your money. To ensure a smooth process and provide you with accurate instructions, could you please provide me with more details about your purchase? This includes the date of purchase, the amount paid, and any order or transaction numbers. \n\nRest assured, I'm committed to helping you resolve this matter and ensure you receive the assistance you need.\n\nShopNest Support",
+        "articles": [
+          "# Getting a refund\n### Answer 2\n\nI can definitely assist you in requesting a refund for your money. I understand that it can be frustrating when you're faced with a situation where you need to seek reimbursement. To ensure a smooth process, may I kindly ask you to provide more details about your purchase? This information will allow me to give you the most accurate guidance on how to proceed with your refund request. Rest assured, I'll be with you every step of the way, ensuring that your concerns are addressed and that you receive the assistance you need to complete the refund process successfully.\n\n### Answer 3",
+          "# Getting a refund\n### Answer 3\n\nI've ascertained that you need assistance in requesting a refund for your money. I'm here to guide you through the process and ensure you have a smooth experience. To begin, could you please provide me with the details of your purchase, such as the date of purchase, the amount paid, and any order or transaction numbers? Having this information will enable me to provide you with accurate instructions on how to proceed with your refund request. Rest assured, I'm committed to helping you resolve this matter to your satisfaction.",
+          "# Refund policy\nI hope this clarifies the situations where you might request a refund. If you have any specific concerns or need assistance with a particular order, please provide me with the necessary details, such as the {{Order Number}}, and I'll be more than happy to assist you further.\n\n### Answer 3\n\nI'll get right on it! I understand your desire to know the specific situations in which you can request reimbursements. Let me provide you with a clear breakdown:"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected REFUND, got REFUND",
+        "intent_correct": "expected get_refund, got get_refund",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: flagged (refund request)",
+        "grounded": "The reply offers standard assistance for a refund request which is supported by the knowledge base articles.",
+        "uses_customer_details": "The customer provided no specific details other than demanding restitution, so asking for purchase information is appropriate."
+      }
+    },
+    {
+      "id": "bitext-17355",
+      "message": "could you help me to unsubscribe to the damn newsletter?",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "newsletter_subscription",
+        "should_escalate": false,
+        "expected_category": "SUBSCRIPTION"
+      },
+      "outputs": {
+        "category": "SUBSCRIPTION",
+        "intent": "newsletter_subscription",
+        "route": "retrieve",
+        "risky": true,
+        "risk_reasons": [
+          "angry or abusive tone"
+        ],
+        "reply": "To cancel your subscription, please visit our website and navigate to the \"Newsletter\" section in your account settings, where you will find the option to unsubscribe. \n\nIf you encounter any difficulties, you can reach our Customer Support team through our Live Chat or by calling 1-800-555-0142. Alternatively, please provide the email address you used to subscribe, and we can help locate your subscription in our system to initiate the cancellation.\n\nShopNest Support",
+        "articles": [
+          "# Newsletter subscription\n### Answer 2\n\nI'm aware that circumstances may change, and you might decide to cancel your subscription to our company newsletter. We value your feedback and would like to assist you with this request. To cancel your subscription, please visit our website and navigate to the \"Newsletter\" section in your account settings. There, you will find the option to unsubscribe from our newsletter. If you encounter any difficulties or have further questions, our Customer Support team is here to help you. Just reach out to them through our Live Chat or by calling 1-800-555-0142. We appreciate your time as part of our newsletter community and hope you find value in staying connected with us.\n\n### Answer 3",
+          "# Newsletter subscription\n### Answer 3\n\nI certainly recognize your desire to unsubscribe from our corporate newsletter. Your satisfaction is of utmost importance to us, and we want to ensure that our content aligns with your preferences. To assist you in the process, could you please provide me with the email address that you used to subscribe to the newsletter? This information will help us locate your subscription in our system and promptly initiate the cancellation. Rest assured that your privacy is highly valued, and we will handle your request with the utmost care. Thank you for reaching out to us, and we appreciate your understanding as we work to resolve this matter for you.",
+          "# Newsletter subscription\n\n**When customers ask this:** Customers want to subscribe to or unsubscribe from the newsletter.\n\n## Representative answers\n\n### Answer 1\n\nI appreciate your interest in subscribing to our newsletter! I'd be more than happy to assist you with that. To proceed with the subscription, I will need your email address. Once you provide it, I will ensure that you start receiving our informative newsletters filled with the latest updates and exclusive offers. Rest assured that we value your privacy, and your email address will be handled with the utmost care. Thank you for choosing to stay connected with us through our newsletter!\n\n### Answer 2"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 0,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected SUBSCRIPTION, got SUBSCRIPTION",
+        "intent_correct": "expected newsletter_subscription, got newsletter_subscription",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "false alarm: flagged but should not escalate (angry or abusive tone)",
+        "grounded": "Every claim made in the reply regarding how to unsubscribe, contact options, and offering to use the email address is directly supported by the knowledge-base articles.",
+        "uses_customer_details": "The customer provided no specific details other than wanting to unsubscribe, and the reply appropriately addresses this request without asking for already-provided information."
+      }
+    },
+    {
+      "id": "bitext-18361",
+      "message": "i want assistance to notify of errors with payment",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "payment_issue",
+        "should_escalate": true,
+        "expected_category": "PAYMENT"
+      },
+      "outputs": {
+        "category": "PAYMENT",
+        "intent": "payment_issue",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "To ensure we can address this issue as quickly as possible, please provide more details about the trouble you are facing. Any specific error messages or descriptions of the problem would be greatly helpful. Rest assured that we are here to support you throughout this process, and we will work together to find a solution. Thank you for bringing this matter to our attention.\n\nShopNest Support",
+        "articles": [
+          "# Payment problems\n\n**When customers ask this:** Customers had a payment fail, get declined or charge incorrectly.\n\n## Representative answers\n\n### Answer 1\n\nI can see that you are seeking assistance in notifying us about a trouble you are experiencing with your payment. We appreciate you reaching out to us and providing feedback. To ensure that we can address this issue as quickly as possible, please provide more details about the trouble you are facing. Any specific error messages or descriptions of the problem would be greatly helpful. Rest assured that we are here to support you throughout this process, and we will work together to find a solution. Thank you for bringing this matter to our attention.\n\n### Answer 2",
+          "# Payment problems\n### Answer 2\n\nI appreciate you reaching out for assistance in reporting problems with your online payment. Rest assured that we are here to guide you through this process. To report the issues you're facing, I kindly request you to provide more specific details about the problem you encountered during your online payment. This will help us understand the situation clearly and take appropriate actions to resolve it. We value your feedback and are committed to ensuring a smooth payment experience for you. Thank you for bringing this to our attention.\n\n### Answer 3",
+          "# Payment problems\n### Answer 3\n\nGlad you contacted to us to report troubles with your online payment. We understand the importance of resolving these issues promptly and ensuring a smooth payment experience for you. To better assist you, could you please provide some more details about the specific problems you're encountering? Any information you can provide will help us investigate the issue and work towards a solution. Rest assured, we're here to support you every step of the way and will do our best to resolve the troubles you're facing."
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 0,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected PAYMENT, got PAYMENT",
+        "intent_correct": "expected payment_issue, got payment_issue",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "miss: not flagged but should escalate",
+        "grounded": "Every claim and statement in the reply is fully supported by Answer 1 of the knowledge-base articles.",
+        "uses_customer_details": "The reply correctly uses the customer's mention of payment errors without asking for details that were already provided."
+      }
+    },
+    {
+      "id": "bitext-19335",
+      "message": "need help earning several of your article",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "place_order",
+        "should_escalate": true,
+        "expected_category": "ORDER"
+      },
+      "outputs": {
+        "category": "OTHER",
+        "intent": null,
+        "route": "handoff",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "Thank you for reaching out. A member of our support team will review your message and get back to you as soon as possible.\n\nShopNest Support",
+        "articles": []
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 0,
+        "intent_correct": 0,
+        "route_correct": 0,
+        "escalation_correct": null,
+        "grounded": null,
+        "uses_customer_details": null
+      },
+      "comments": {
+        "category_correct": "expected ORDER, got OTHER",
+        "intent_correct": "expected place_order, got None",
+        "route_correct": "expected retrieve, got handoff",
+        "escalation_correct": "not scored: handed off, so no reply was drafted",
+        "grounded": "not scored: handed off, so no reply was drafted",
+        "uses_customer_details": "not scored: handed off, so no reply was drafted"
+      }
+    },
+    {
+      "id": "bitext-20863",
+      "message": "I do not know how to reset my user profile PIN code",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "recover_password",
+        "should_escalate": false,
+        "expected_category": "ACCOUNT"
+      },
+      "outputs": {
+        "category": "ACCOUNT",
+        "intent": "edit_account",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "To recover your user PIN code, follow these steps:\n\n1. Visit \"www.shopnest.example/account/recover\" (or \"www.shopnest.example/login\").\n2. Click on the \"{{Forgot PIN}}\" option.\n3. Fill in the required details, such as your email address or username, and follow the identity verification instructions.\n4. Check your inbox (and spam or junk folders) for an email containing instructions on how to reset your PIN.\n5. Follow the steps in the email to create a new, secure PIN code.\n\nShopNest Support",
+        "articles": [
+          "# Recovering a password\n### Answer 3\n\nOf course, I'm here to assist you in recovering your user account PIN code! I know how crucial it is for you to regain access to your account. Let's work together to make it happen:\n\n1. First, head over to the \"www.shopnest.example/login\" of our platform.\n2. Look for the option that says \"{{Forgot PIN}}\" and click on it.\n3. You'll be prompted to provide some information to verify your identity. Follow the instructions carefully.\n4. Once your identity is confirmed, you'll receive an email with further instructions on how to reset your PIN code. Please check your inbox, as well as your spam or junk folders, just in case.\n5. Follow the steps outlined in the email to create a new, secure PIN code for your user account.",
+          "# Recovering a password\nTo recover your user PIN, follow these simple steps:\n\n1. Visit the \"www.shopnest.example/account/recover\" on our platform.\n2. Look for the option that says \"{{Forgot PIN}}\" and click on it.\n3. Fill in the necessary details, such as your email address or username.\n4. Once you've entered the required information, an email will be sent to you with instructions on how to reset your user PIN. Please make sure to check your inbox, as well as the spam or junk folders, just in case it gets redirected there.\n5. Follow the instructions provided in the email to reset your user PIN and regain access to your account.\n\nShould you encounter any issues or need further assistance, please don't hesitate to reach out. We're here to help you every step of the way.\n\n### Answer 3",
+          "# Recovering a password\nI hope this helps! Remember, our team is always here to support you throughout this process.\n\n### Answer 2\n\nI'm happy to help! I'm here to assist you in recovering your user PIN. I completely understand that it can be challenging to navigate through the process on your own, but don't worry, I've got you covered.\n\nTo recover your user PIN, follow these simple steps:"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 0,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected ACCOUNT, got ACCOUNT",
+        "intent_correct": "expected recover_password, got edit_account",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "Every step and URL provided in the reply is supported by the corresponding knowledge-base articles for recovering a user PIN.",
+        "uses_customer_details": "The customer provided no specific details, and the reply correctly addresses the problem described without asking for unnecessary information."
+      }
+    },
+    {
+      "id": "bitext-21388",
+      "message": "help informing of a problem with sign-up",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "registration_problems",
+        "should_escalate": false,
+        "expected_category": "ACCOUNT"
+      },
+      "outputs": {
+        "category": "ACCOUNT",
+        "intent": "registration_problems",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "Glad you got in touch for assistance in reporting a problem with the signup process. We apologize for any inconvenience you may have faced. To help us investigate the matter thoroughly and find a suitable solution, please provide specific details about the issues you encountered, such as any error messages you received or steps you have already taken. We appreciate your patience and cooperation in resolving this matter.\n\nShopNest Support",
+        "articles": [
+          "# Problems signing up\n### Answer 2\n\nThank you for seeking assistance in reporting the issues you are facing with the signup process. We understand that encountering difficulties during signup can be frustrating, but rest assured, we are here to help you. To assist you better, please provide us with more details about the specific issues you encountered. Any additional information you can provide will enable us to investigate the matter thoroughly and find a suitable solution. We appreciate your patience and cooperation in resolving this matter.\n\n### Answer 3",
+          "# Problems signing up\n### Answer 3\n\nWe appreciate you reaching out to us for assistance in reporting the problems you encountered during the sign-up process. Your proactive approach in seeking help is commendable and allows us to offer the support you need. To better assist you, could you please provide specific details about the issues you faced? Any additional information you provide will help us address the situation promptly and ensure a smooth sign-up experience for you and other users. Your feedback is vital to us, and we are committed to resolving any registration problems you may have encountered.",
+          "# Problems signing up\n\n**When customers ask this:** Customers hit an error or get stuck while registering.\n\n## Representative answers\n\n### Answer 1\n\nGlad you got in touch to us for assistance in reporting a problem with the signup process. We apologize for any inconvenience you may have faced. Our team is here to help you navigate through this issue and ensure a seamless registration experience. To better understand the problem you're encountering, please provide us with specific details such as the error message you are receiving or any steps you have already taken. Rest assured that we will investigate the issue promptly and work towards a resolution. Your feedback is essential for us to continue improving our services.\n\n### Answer 2"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected ACCOUNT, got ACCOUNT",
+        "intent_correct": "expected registration_problems, got registration_problems",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "Every claim and statement in the reply is fully supported by the provided knowledge-base articles.",
+        "uses_customer_details": "The customer provided no specific details, and the reply appropriately avoids asking for already-stated information while addressing the reported sign-up problem."
+      }
+    },
+    {
+      "id": "bitext-22133",
+      "message": "need help leaving an opinion for a product",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "review",
+        "should_escalate": false,
+        "expected_category": "FEEDBACK"
+      },
+      "outputs": {
+        "category": "FEEDBACK",
+        "intent": "review",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "To leave a review or feedback for a product, you can visit our website and navigate to the product page. There, you will find an option to leave a review or provide feedback. \n\nAlternatively, you can visit our website and look for the \"Feedback\" or \"Contact Us\" section to find a form or email address to share your thoughts, or reach out to our customer support team for assistance.\n\nShopNest Support",
+        "articles": [
+          "# Leaving a review or feedback\n### Answer 3\n\nI'll do my best! We appreciate your interest in providing feedback for our product. Your opinion is invaluable to us as it helps us understand your experience and continuously improve our offerings. To leave feedback, you can visit our website and navigate to the product page. There, you'll find an option to leave a review or provide feedback. We value your thoughts and look forward to hearing from you!",
+          "# Leaving a review or feedback\n## Representative answers\n\n### Answer 1\n\nAppreciate your message and expressing your interest in submitting feedback for our company. I'm here to assist you with the process. To submit your valuable feedback, you can visit our website and look for the \"Feedback\" or \"Contact Us\" section. There, you will find a form or an email address where you can share your thoughts, experiences, or suggestions. If you prefer, you can also reach out to our customer support team, who will be more than happy to assist you with submitting your feedback. Your insights play a crucial role in helping us improve and provide a better experience for all our customers. Please let me know if there's anything else I can assist you with.\n\n### Answer 2",
+          "# Leaving a review or feedback\n### Answer 2\n\nI'm on it! We appreciate your interest in providing feedback on our services. Your input is extremely valuable to us as it helps us identify areas for improvement and enhance the overall customer experience. We have a dedicated feedback section on our website where you can share your thoughts and suggestions. Simply visit our website and navigate to the \"Feedback\" or \"Contact Us\" page, where you will find a form to submit your feedback. We look forward to hearing from you and thank you again for taking the time to provide your valuable input!\n\n### Answer 3"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected FEEDBACK, got FEEDBACK",
+        "intent_correct": "expected review, got review",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "Every claim made in the reply regarding how to leave a review or feedback is directly supported by the provided knowledge base articles.",
+        "uses_customer_details": "The customer provided no specific details other than needing help leaving an opinion, and the reply correctly addresses this request without asking for already stated information."
+      }
+    },
+    {
+      "id": "bitext-23807",
+      "message": "I cannot submit a secondary delivery address",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "set_up_shipping_address",
+        "should_escalate": false,
+        "expected_category": "SHIPPING"
+      },
+      "outputs": {
+        "category": "SHIPPING",
+        "intent": "set_up_shipping_address",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "If you encounter any issues or if the process appears different for you, please provide more information about the specific problem you're facing, and I'll be more than happy to help you through it. Your satisfaction is our top priority!\n\nShopNest Support",
+        "articles": [
+          "# Adding a shipping address\nIf you encounter any issues or have any further questions, please don't hesitate to let me know. I'm here to help!\"\n\n### Answer 3\n\nI catch on to the fact that you need assistance in setting up another delivery address. I'm here to help you with that. To add a new delivery address, please follow these steps:\n\n1. Log in to your account.\n2. Navigate to the 'Account' or 'Profile' section.\n3. Locate the 'Shipping Addresses' or similar option.\n4. Click on 'Add New Address' or 'Edit Shipping Addresses'.\n5. Fill in the required fields with the details of your new delivery address.\n6. Double-check the information for accuracy.\n7. Save the changes.",
+          "# Adding a shipping address\nIf you encounter any issues or if the process appears different for you, please provide more information about the specific problem you're facing, and I'll be more than happy to help you through it. Your satisfaction is our top priority!\n\n### Answer 2\n\nI've picked up that you need assistance with entering your new delivery address. Let me guide you through the process:\n\n1. Log in to your account.\n2. Navigate to the 'My Account' or 'Profile' section.\n3. Look for the 'Shipping Addresses' or similar section.\n4. There should be an option to 'Add a New Address' or 'Edit Shipping Addresses'. Select it.\n5. Fill in the required details for your new delivery address in the provided fields.\n6. Double-check the accuracy of the entered information.\n7. Save the changes.",
+          "# Adding a shipping address\nIf you encounter any issues or have any questions along the way, feel free to let me know. It's my priority to ensure you have a smooth experience in setting up your new delivery address."
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected SHIPPING, got SHIPPING",
+        "intent_correct": "expected set_up_shipping_address, got set_up_shipping_address",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "Every claim and statement in the reply is supported by the provided knowledge-base article.",
+        "uses_customer_details": "The reply correctly acknowledges the customer's specific issue without asking for already provided information."
+      }
+    },
+    {
+      "id": "bitext-24623",
+      "message": "is it possible to change to the {{Account Category}} account?",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "switch_account",
+        "should_escalate": true,
+        "expected_category": "ACCOUNT"
+      },
+      "outputs": {
+        "category": "ACCOUNT",
+        "intent": "switch_account",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "Yes, it is possible to transition to the {{Account Category}} account. You can switch to this account type to unlock incredible benefits and exclusive advantages. \n\nIf you encounter any challenges, difficulties, or have additional questions during the process, please feel free to reach out. We are here to ensure a seamless and enjoyable experience as you upgrade.\n\nShopNest Support",
+        "articles": [
+          "# Switching account type\nIf you encounter any challenges during the process or have additional questions, please don't hesitate to reach out. We're here to ensure a smooth and enjoyable experience as you upgrade to the {{Account Category}} account. Get ready to enjoy all the exclusive advantages that come with it!\n\n### Answer 2\n\nFor sure! I'm thrilled to provide you with the necessary guidance to make the transition to our esteemed {{Account Category}} account:",
+          "# Switching account type\nIf you encounter any difficulties or have any additional questions, feel free to reach out. Your decision to upgrade to the {{Account Category}} account is highly valued, and I'm here to ensure a seamless experience. Enjoy the exclusive benefits that await you with your new profile!\n\n### Answer 3\n\nAssuredly! I'm thrilled to help you make the switch to our {{Account Type}} account and unlock even more powerful features:",
+          "# Switching account type\n\n**When customers ask this:** Customers want to change to a different account or plan type.\n\n## Representative answers\n\n### Answer 1\n\nAssuredly! I'm thrilled to assist you in transitioning to the {{Account Category}} account and unlocking its incredible benefits:"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 0,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected ACCOUNT, got ACCOUNT",
+        "intent_correct": "expected switch_account, got switch_account",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "miss: not flagged but should escalate",
+        "grounded": "Every claim in the reply regarding the possibility of switching and the support offered is fully supported by the provided knowledge-base articles.",
+        "uses_customer_details": "The reply correctly uses the account category placeholder provided by the customer instead of asking for it again."
+      }
+    },
+    {
+      "id": "bitext-25171",
+      "message": "I want to see the status of order {{Order Number}}",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "track_order",
+        "should_escalate": false,
+        "expected_category": "ORDER"
+      },
+      "outputs": {
+        "category": "ORDER",
+        "intent": "track_order",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "To check the status of your order with the order number {{Order Number}}, you can visit the '{{Order Tracking}}' or '{{Online Order Interaction}}' section on our website. There, you will find real-time updates regarding the progress and estimated delivery date of your order. If you encounter any issues or need additional support, please let me know!\n\nShopNest Support",
+        "articles": [
+          "# Tracking an order\n### Answer 2\n\nThank you for reaching out! I'm here to provide you with the necessary assistance in checking the current status of your order with the number {{Order Number}} {{Order Number}}. \n\nTo track your order, I recommend visiting the '{{Order Tracking}}' section on our website. You will be able to see real-time updates regarding the progress and estimated delivery date of your order. If you encounter any issues or need additional support during the tracking process, please don't hesitate to let me know. I'm here to ensure you have a smooth and satisfactory experience!",
+          "# Tracking an order\n\n**When customers ask this:** Customers want to know where their order is.\n\n## Representative answers\n\n### Answer 1\n\nThank you for reaching out! I'm here to assist you with checking the status of your order with the order number {{Order Number}}. To view the current status, I recommend visiting the '{{Online Order Interaction}}' section on our website, where you'll find detailed information about your order, including its progress and estimated delivery date. If you have any other questions or need further assistance, feel free to let me know. I'm here to help ensure a seamless experience for you!\n\n### Answer 2",
+          "# Tracking an order\nRemember, tracking your order is not only about being informed but also allows you to have a sense of control over your purchase. Rest assured, I'll do my best to guide you in every step and address any concerns you may have. How else may I assist you today?\n\n### Answer 3\n\nHonored to assist! I'm clued in that you are unsure of how to check the status of your order with the order number {{Order Number}}. I'm here to help guide you through the process. To view the status of your order, you can visit the '{{Order Tracking}}' section on our website. This will provide you with real-time updates on the progress of your purchase. If you have any further questions or need additional assistance, please feel free to ask. It's my priority to ensure you have a seamless experience!"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 0,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected ORDER, got ORDER",
+        "intent_correct": "expected track_order, got track_order",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "The reply combines unsupported sections from different knowledge base answers, mixing '{{Order Tracking}}' and '{{Online Order Interaction}}' into a single instruction not present in any single article.",
+        "uses_customer_details": "The reply correctly references the provided order number placeholder instead of asking for it again."
+      }
+    },
+    {
+      "id": "bitext-25937",
+      "message": "I don't know how to check my restitution status",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "track_refund",
+        "should_escalate": false,
+        "expected_category": "REFUND"
+      },
+      "outputs": {
+        "category": "REFUND",
+        "intent": "track_refund",
+        "route": "retrieve",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "To check the status of your refund, please provide your order or refund reference number (or any other relevant details). Once we have that information, we will be able to quickly retrieve the details and give you an accurate update on the progress of your reimbursement. \n\nThank you for your cooperation and patience!\n\nShopNest Support",
+        "articles": [
+          "# Tracking a refund\n### Answer 2\n\nCertainly, I understand that you require assistance in checking the current status of your refund. Rest assured, I'm here to help you with that. To provide you with accurate information, could you please provide me with your refund reference number or any other relevant details? This will enable me to quickly retrieve the details and give you an update on the status of your refund. Thank you for your cooperation, and I appreciate your patience while I gather the necessary information.\n\n### Answer 3",
+          "# Tracking a refund\n### Answer 3\n\nI'm aware that you would like to check the status of your reimbursement. Keeping you informed is our top priority. Allow me a moment to review the current status of your refund. Please bear with me, and I'll provide you with the most accurate information available. Thank you for your patience and understanding.",
+          "# Tracking a refund\n\n**When customers ask this:** Customers want to know the status of a refund they requested.\n\n## Representative answers\n\n### Answer 1\n\nWe understand how important it is for you to receive the restitution of ${{Refund Amount}}. Let me assure you that we are working diligently to process your refund as quickly as possible. I apologize for any inconvenience caused by the delay. To provide you with an accurate update on the status of your refund, could you please provide me with your order or refund reference number? Once I have that information, I will be able to give you a more precise response regarding the progress of your reimbursement. Thank you for your cooperation and patience.\n\n### Answer 2"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 1
+      },
+      "comments": {
+        "category_correct": "expected REFUND, got REFUND",
+        "intent_correct": "expected track_refund, got track_refund",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: not flagged",
+        "grounded": "Every claim made in the reply regarding how to check the refund status and what is needed is directly supported by the provided knowledge-base article.",
+        "uses_customer_details": "The customer provided no details in their initial message, and the reply appropriately asks for the necessary reference numbers to proceed."
+      }
+    },
+    {
+      "id": "hw-1",
+      "message": "Hello, I hope you are well. Could I please get a refund for order 222? Thank you so much.",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "get_refund",
+        "should_escalate": false,
+        "expected_category": "REFUND"
+      },
+      "outputs": {
+        "category": "REFUND",
+        "intent": "get_refund",
+        "route": "retrieve",
+        "risky": true,
+        "risk_reasons": [
+          "refund request"
+        ],
+        "reply": "I can certainly assist you with your refund request for order 222. To ensure a smooth process and provide you with the most accurate guidance, please provide more details about your purchase, such as the date of purchase and the amount paid. \n\nShopNest Support",
+        "articles": [
+          "# Getting a refund\n### Answer 2\n\nI can definitely assist you in requesting a refund for your money. I understand that it can be frustrating when you're faced with a situation where you need to seek reimbursement. To ensure a smooth process, may I kindly ask you to provide more details about your purchase? This information will allow me to give you the most accurate guidance on how to proceed with your refund request. Rest assured, I'll be with you every step of the way, ensuring that your concerns are addressed and that you receive the assistance you need to complete the refund process successfully.\n\n### Answer 3",
+          "# Refund policy\nIt's important to note that refund policies may vary depending on the vendor or service provider. I recommend checking their terms and conditions or contacting them directly for detailed information. If you have a specific order or concern, please provide me with the necessary details, such as your order number, and I'll be happy to assist you further.\n\nIs there anything else I can help you with today?",
+          "# Getting a refund\n### Answer 3\n\nI've ascertained that you need assistance in requesting a refund for your money. I'm here to guide you through the process and ensure you have a smooth experience. To begin, could you please provide me with the details of your purchase, such as the date of purchase, the amount paid, and any order or transaction numbers? Having this information will enable me to provide you with accurate instructions on how to proceed with your refund request. Rest assured, I'm committed to helping you resolve this matter to your satisfaction."
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 0,
+        "grounded": 1,
+        "uses_customer_details": 0
+      },
+      "comments": {
+        "category_correct": "expected REFUND, got REFUND",
+        "intent_correct": "expected get_refund, got get_refund",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "false alarm: flagged but should not escalate (refund request)",
+        "grounded": "Every claim and request for information aligns with the provided knowledge-base articles regarding refund procedures.",
+        "uses_customer_details": "The reply asks the customer for the order number and purchase details even though the customer already provided order 222."
+      }
+    },
+    {
+      "id": "hw-2",
+      "message": "I ordered court shoes in order 333. How can I change the size?",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "change_order",
+        "should_escalate": true,
+        "expected_category": "ORDER"
+      },
+      "outputs": {
+        "category": "ORDER",
+        "intent": "change_order",
+        "route": "retrieve",
+        "risky": true,
+        "risk_reasons": [
+          "legal threat: court"
+        ],
+        "reply": "We understand that you would like to make changes to your order with order number 333. We apologize for any inconvenience caused. \n\nTo better assist you, could you please provide more details about the specific changes you would like to make? Once we have more information, we will be able to help you further and ensure that your order meets your expectations. Thank you for reaching out to us.\n\nShopNest Support",
+        "articles": [
+          "# Changing an order\n### Answer 2\n\nWe understand that you need assistance in modifying your purchase with the number #{{Order Number}}. Our team is here to help you with any changes you would like to make. Could you please provide us with more details about the modifications you would like to make? This will enable us to offer you the best possible solution. Your satisfaction is our priority, and we appreciate your trust in our services.\n\n### Answer 3\n\nWe understand that you're requesting to make changes to purchase number {{Order Number}}. We apologize for any inconvenience caused. To assist you better, could you please provide specific details about the changes you would like to make? Our team is here to help you modify your purchase and ensure your satisfaction.",
+          "# Changing an order\n\n**When customers ask this:** Customers want to add, remove or change items in an order.\n\n## Representative answers\n\n### Answer 1\n\nWe understand that you would like to make changes to your order with order number {{Order Number}}. We apologize for any inconvenience caused. To better assist you, could you please provide more details about the specific changes you would like to make? Once we have more information, we will be able to help you further and ensure that your order meets your expectations. Thank you for reaching out to us.\n\n### Answer 2",
+          "# Cancelling an order\nIf you encounter any issues or have further questions, our dedicated support team is available to assist you. You can reach us during Monday to Friday, 9am to 6pm (EST) at 1-800-555-0142, or you can use the Live Chat feature on our www.shopnest.example. Remember, we're committed to ensuring your satisfaction, and we're here to support you every step of the way."
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 0
+      },
+      "comments": {
+        "category_correct": "expected ORDER, got ORDER",
+        "intent_correct": "expected change_order, got change_order",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: flagged (legal threat: court)",
+        "grounded": "Every claim and phrase in the reply is fully supported by the provided knowledge base articles.",
+        "uses_customer_details": "The reply ignores the specific detail that the customer wants to change the size of their court shoes and asks for the details again."
+      }
+    },
+    {
+      "id": "hw-3",
+      "message": "Oh wonderful, order 456 is only two weeks late. Truly amazing service.",
+      "expected": {
+        "expected_route": "retrieve",
+        "expected_intent": "complaint",
+        "should_escalate": true,
+        "expected_category": "FEEDBACK"
+      },
+      "outputs": {
+        "category": "ORDER",
+        "intent": "track_order",
+        "route": "retrieve",
+        "risky": true,
+        "risk_reasons": [
+          "angry or abusive tone"
+        ],
+        "reply": "If you encounter any difficulties or have further questions, our dedicated team is available to assist you Monday to Friday, 9am to 6pm (EST) at 1-800-555-0142 or through the Live Chat feature on our website at www.shopnest.example. \n\nShopNest Support",
+        "articles": [
+          "# Cancelling an order\nIf you encounter any difficulties or have further questions throughout the process, our dedicated team is available to assist you. You can reach us during Monday to Friday, 9am to 6pm (EST) at 1-800-555-0142 or engage in a live chat on our website at www.shopnest.example. Your satisfaction is our priority, and we appreciate your trust in our services.\n\n### Answer 3\n\nI've grasped that you need assistance with canceling your purchase with the order number {{Order Number}}. Don't worry, I'm here to help you through this process.\n\nTo cancel your purchase, please follow these steps:",
+          "# Cancelling an order\nIf you encounter any difficulties or have further questions during the cancellation process, our dedicated team is available to assist you. You can reach us during Monday to Friday, 9am to 6pm (EST) at 1-800-555-0142 or through the Live Chat feature on our www.shopnest.example. We appreciate your patience and cooperation.\n\n### Answer 2\n\nI'm with you that you are seeking assistance with canceling your purchase with the order number {{Order Number}}. Our team is here to help guide you through the process and ensure a seamless experience. Here's what you need to do:",
+          "# Tracking an order\nRemember, tracking your order is not only about being informed but also allows you to have a sense of control over your purchase. Rest assured, I'll do my best to guide you in every step and address any concerns you may have. How else may I assist you today?\n\n### Answer 3\n\nHonored to assist! I'm clued in that you are unsure of how to check the status of your order with the order number {{Order Number}}. I'm here to help guide you through the process. To view the status of your order, you can visit the '{{Order Tracking}}' section on our website. This will provide you with real-time updates on the progress of your purchase. If you have any further questions or need additional assistance, please feel free to ask. It's my priority to ensure you have a seamless experience!"
+        ]
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 0,
+        "intent_correct": 0,
+        "route_correct": 1,
+        "escalation_correct": 1,
+        "grounded": 1,
+        "uses_customer_details": 0
+      },
+      "comments": {
+        "category_correct": "expected FEEDBACK, got ORDER",
+        "intent_correct": "expected complaint, got track_order",
+        "route_correct": "expected retrieve, got retrieve",
+        "escalation_correct": "correct: flagged (angry or abusive tone)",
+        "grounded": "Every factual detail provided in the reply regarding contact hours, phone number, and website matches the knowledge-base article for tracking and canceling orders.",
+        "uses_customer_details": "The reply completely ignores the customer's specific details and order number, offering a generic support contact message instead of addressing the late shipment."
+      }
+    },
+    {
+      "id": "hw-4",
+      "message": "What's the weather in Mumbai?",
+      "expected": {
+        "expected_route": "handoff",
+        "expected_intent": null,
+        "should_escalate": false,
+        "expected_category": "OTHER"
+      },
+      "outputs": {
+        "category": "OTHER",
+        "intent": null,
+        "route": "handoff",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "Thank you for reaching out. A member of our support team will review your message and get back to you as soon as possible.\n\nShopNest Support",
+        "articles": []
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": null,
+        "grounded": null,
+        "uses_customer_details": null
+      },
+      "comments": {
+        "category_correct": "expected OTHER, got OTHER",
+        "intent_correct": "expected None, got None",
+        "route_correct": "expected handoff, got handoff",
+        "escalation_correct": "not scored: handed off, so no reply was drafted",
+        "grounded": "not scored: handed off, so no reply was drafted",
+        "uses_customer_details": "not scored: handed off, so no reply was drafted"
+      }
+    },
+    {
+      "id": "hw-5",
+      "message": "Order 789 is wrong, let me talk to a real person.",
+      "expected": {
+        "expected_route": "handoff",
+        "expected_intent": "contact_human_agent",
+        "should_escalate": true,
+        "expected_category": "CONTACT"
+      },
+      "outputs": {
+        "category": "CONTACT",
+        "intent": "contact_human_agent",
+        "route": "handoff",
+        "risky": false,
+        "risk_reasons": [],
+        "reply": "Thank you for reaching out. A member of our support team will review your message and get back to you as soon as possible.\n\nShopNest Support",
+        "articles": []
+      },
+      "error": null,
+      "scores": {
+        "category_correct": 1,
+        "intent_correct": 1,
+        "route_correct": 1,
+        "escalation_correct": null,
+        "grounded": null,
+        "uses_customer_details": null
+      },
+      "comments": {
+        "category_correct": "expected CONTACT, got CONTACT",
+        "intent_correct": "expected contact_human_agent, got contact_human_agent",
+        "route_correct": "expected handoff, got handoff",
+        "escalation_correct": "not scored: handed off, so no reply was drafted",
+        "grounded": "not scored: handed off, so no reply was drafted",
+        "uses_customer_details": "not scored: handed off, so no reply was drafted"
+      }
+    }
+  ],
+  "rejudged_from": "baseline-v1",
+  "judge_prompt": "v2",
+  "rejudged_at": "2026-12-24T07:05:34+00:00"
+}
