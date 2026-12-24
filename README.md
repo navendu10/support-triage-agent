@@ -1,11 +1,15 @@
 # support-triage-agent
 
+[![tests](https://github.com/navendu10/support-triage-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/navendu10/support-triage-agent/actions/workflows/tests.yml)
+
 A support-triage agent for **ShopNest**, a fictional online store, built with LangChain,
 LangGraph and LangSmith in Python. It reads a customer message, works out its category and
 intent (e.g. `REFUND / get_refund`), finds the relevant knowledge-base articles and drafts a
 reply, or hands the message to a human. Risky drafts (refunds, legal threats, angry
 customers) pause for a person to approve, edit or reject them, and paused tickets are saved,
 so they can be reviewed later from the CLI or an HTTP API. Every run is traced in LangSmith.
+
+Demo video: *coming soon*.
 
 ## Architecture
 Full diagram: [docs/architecture.md](docs/architecture.md) (generated from the code).
@@ -22,13 +26,14 @@ Full diagram: [docs/architecture.md](docs/architecture.md) (generated from the c
 - Knowledge base and retrieval from the Bitext dataset: [docs/retrieval.md](docs/retrieval.md)
 - LangGraph workflow with routing: [docs/workflow.md](docs/workflow.md)
 - Human review, persistence and a FastAPI app: [docs/human-review.md](docs/human-review.md)
-- Evaluation on a fixed dev split: [docs/evaluation.md](docs/evaluation.md)
+- Evaluation: dev-split metrics and LangSmith experiments: [docs/evaluation.md](docs/evaluation.md)
 
 ## Key results
-| What | Dev messages | Result | Details |
+| What | Messages | Result | Details |
 |---|---|---|---|
-| Retrieval hit@1 / hit@3 | 300 | 0.897 / 0.963 | [retrieval.md](docs/retrieval.md#retrieval-results-all-300-dev-messages-no-llm-calls) |
-| Category / intent accuracy | 27 (one per intent) | 0.963 / 0.852 | [evaluation.md](docs/evaluation.md#classification-results-dev-27-messages-one-per-intent) |
+| Retrieval hit@1 / hit@3 | 300 dev | 0.897 / 0.963 | [retrieval.md](docs/retrieval.md#retrieval-results-all-300-dev-messages-no-llm-calls) |
+| Category / intent accuracy | 27 dev (one per intent) | 0.963 / 0.852 | [evaluation.md](docs/evaluation.md#classification-results-dev-27-messages-one-per-intent) |
+| Baseline vs variant draft prompt, whole graph | 32 eval set | 0 vs 1 real grounding failures; baseline kept | [evaluation.md](docs/evaluation.md#week-4-end-to-end-experiments-baseline-vs-variant) |
 
 ## Tech stack
 | Tool | Why |
@@ -67,6 +72,7 @@ On macOS/Linux use `python3 -m venv .venv` and `.venv/bin/python`.
 | `triage.cli review <id> --action approve\|edit\|reject` | Human review ([details](docs/human-review.md)) |
 | `uvicorn triage.api:app --reload` | HTTP API; docs at http://127.0.0.1:8000/docs |
 | `triage.cli eval-retrieval --n 300` / `eval-classify --n 27` | Evaluations ([details](docs/evaluation.md)) |
+| `triage.cli eval-run --experiment <name> [--prompt variant]` | LangSmith experiment on the eval set ([details](docs/evaluation.md#week-4-end-to-end-experiments-baseline-vs-variant)) |
 
 ## Data and licence
 This project uses the **Bitext Customer Support LLM Chatbot Training Dataset** by
@@ -75,5 +81,7 @@ This project uses the **Bitext Customer Support LLM Chatbot Training Dataset** b
 licensed under the
 [Community Data License Agreement – Sharing, Version 1.0 (CDLA-Sharing-1.0)](https://cdla.dev/sharing-1-0/).
 Thanks to Bitext for making it publicly available.
+
+The labelled eval set (32 messages) is published on Hugging Face: *link coming soon*.
 
 Code: MIT (see [LICENSE](LICENSE)). Data: CDLA-Sharing-1.0, © Bitext.
