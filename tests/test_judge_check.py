@@ -33,7 +33,6 @@ def results_dir(tmp_path, monkeypatch):
              for i in range(2)]
     (tmp_path / "baseline-v1.json").write_text(json.dumps({"examples": rows}), encoding="utf-8")
     monkeypatch.setattr(judge_check, "RESULTS_DIR", tmp_path)
-    monkeypatch.setattr(judge_check, "AGREEMENT_JSON", tmp_path / "agreement.json")
     return tmp_path
 
 
@@ -56,6 +55,7 @@ def test_export_picks_10_judged_examples_across_intents(results_dir):
     assert set(df.judge_grounded) <= {"true", "false"}
     assert (df.my_grounded == "").all() and (df.my_uses_customer_details == "").all()
     assert "article A" in df.articles[0] and df.judge_grounded_reason[0].startswith("g")
+    assert (df.note == "").all()  # optional, e.g. to explain a corrected label
 
 
 def test_export_refuses_to_overwrite_your_labels(results_dir):
@@ -113,4 +113,76 @@ def test_cli_judge_check_commands(results_dir, monkeypatch, capsys):
     label(path, pd.read_csv(path, dtype=str).judge_grounded.str.lower(), ["true"] * 10)
     cli.main(["judge-check-score"])
     assert "grounded" in capsys.readouterr().out
-    assert json.loads((results_dir / "agreement.json").read_text())["grounded"]["agreement"] == 1.0
+    saved = json.loads((results_dir / "judge_check_agreement.json").read_text())
+    assert saved["grounded"]["agreement"] == 1.0 and saved["judge_from"] == "the CSV"
+
+
+# --- a second round after the judge changed -------------------------------------------
+
+def test_export_excludes_ids_used_in_an_earlier_round(results_dir):
+    round1, _ = judge_check.export("baseline-v1", path=results_dir / "judge_check.csv")
+    round2, n = judge_check.export("baseline-v1", path=results_dir / "round2.csv",
+                                   exclude=[round1])
+    ids1 = set(pd.read_csv(round1, dtype=str).id)
+    ids2 = set(pd.read_csv(round2, dtype=str).id)
+    assert n == 5 and len(ids2) == 5  # 15 judged - 10 already used
+    assert not ids1 & ids2
+    with pytest.raises(ValueError) as err:  # nothing left to pick
+        judge_check.export("baseline-v1", path=results_dir / "round3.csv", exclude=[round1, round2])
+    assert "after excluding" in str(err.value)
+
+
+def write_rejudged(results_dir, flip_ids):
+    """A re-judged copy of baseline-v1 where grounded is flipped for flip_ids."""
+    data = json.loads((results_dir / "baseline-v1.json").read_text(encoding="utf-8"))
+    for r in data["examples"]:
+        if r["id"] in flip_ids:
+            r["scores"]["grounded"] = 1 - r["scores"]["grounded"]
+    (results_dir / "baseline-v1-judge2.json").write_text(json.dumps(data), encoding="utf-8")
+
+
+def test_score_can_take_the_judge_verdicts_from_another_experiment(results_dir):
+    path, _ = judge_check.export("baseline-v1", path=results_dir / "judge_check.csv")
+    df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    label(path, df.judge_grounded, df.judge_uses_customer_details)  # agree with judge v1
+    assert judge_check.score(path)["grounded"]["agreement"] == 1.0
+    write_rejudged(results_dir, flip_ids=set(df.id[:3]))
+    summary = judge_check.score(path, experiment="baseline-v1-judge2")
+    assert summary["judge_from"] == "baseline-v1-judge2"
+    assert summary["grounded"]["agree"] == 7  # same labels, new verdicts on 3 rows
+    assert summary["uses_customer_details"]["agreement"] == 1.0
+
+
+def test_score_against_an_experiment_needs_every_id_judged(results_dir):
+    path, _ = judge_check.export("baseline-v1", path=results_dir / "judge_check.csv")
+    label(path, ["true"] * 10, ["true"] * 10)
+    data = json.loads((results_dir / "baseline-v1.json").read_text(encoding="utf-8"))
+    data["examples"] = data["examples"][1:]  # ex-00 is missing
+    (results_dir / "other.json").write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError) as err:
+        judge_check.score(path, experiment="other")
+    assert "ex-00" in str(err.value)
+
+
+def test_cli_second_round_options(results_dir, capsys):
+    from triage import cli
+    round1, round2 = results_dir / "judge_check.csv", results_dir / "round2.csv"
+    cli.main(["judge-check-export", "--experiment", "baseline-v1", "--out", str(round1)])
+    cli.main(["judge-check-export", "--experiment", "baseline-v1", "--out", str(round2),
+              "--exclude", str(round1)])
+    assert "5 examples" in capsys.readouterr().out
+    for path in (round1, round2):
+        df = pd.read_csv(path, dtype=str, keep_default_na=False)
+        label(path, df.judge_grounded, df.judge_uses_customer_details)
+    cli.main(["judge-check-score", "--path", str(round2)])
+    assert json.loads((results_dir / "round2_agreement.json").read_text())["n"] == 5
+    write_rejudged(results_dir, flip_ids={"ex-00"})
+    cli.main(["judge-check-score", "--path", str(round1), "--experiment", "baseline-v1-judge2"])
+    out = capsys.readouterr().out
+    assert "baseline-v1-judge2" in out and "ex-00" in out
+    saved = json.loads((results_dir / "judge_check_vs_baseline-v1-judge2_agreement.json").read_text())
+    assert saved["grounded"]["agree"] == 9
+
+
+def test_relative_paths_count_from_the_project_root():
+    assert judge_check.resolve("evals/judge_check.csv") == ROOT / "evals" / "judge_check.csv"

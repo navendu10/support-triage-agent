@@ -18,6 +18,9 @@ Run from the project root:
   .venv\\Scripts\\python -m triage.cli eval-run --experiment variant-v1 --prompt variant
   .venv\\Scripts\\python -m triage.cli judge-check-export --experiment baseline-v1
   .venv\\Scripts\\python -m triage.cli judge-check-score
+  .venv\\Scripts\\python -m triage.cli eval-rejudge --experiment baseline-v1 --limit 3
+  .venv\\Scripts\\python -m triage.cli judge-check-export --experiment baseline-v1-judge2 --exclude evals/judge_check.csv --out evals/judge_check_round2.csv
+  .venv\\Scripts\\python -m triage.cli judge-check-score --path evals/judge_check_round2.csv
 """
 
 import argparse
@@ -29,7 +32,8 @@ from langsmith import tracing_context
 from triage.data import ROOT
 
 # Commands we WANT in LangSmith: they call the chat model, and each run is one trace.
-TRACED_COMMANDS = {"ask", "triage", "eval-classify", "submit", "review", "eval-run"}
+TRACED_COMMANDS = {"ask", "triage", "eval-classify", "submit", "review", "eval-run",
+                   "eval-rejudge"}
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -75,11 +79,23 @@ def main(argv: list[str] | None = None) -> None:
     er.add_argument("--limit", type=int, help="only the first N examples (try 3 first)")
     er.add_argument("--prompt", choices=["baseline", "variant"], default="baseline",
                     help="draft prompt to test (default baseline)")
+    rj = sub.add_parser("eval-rejudge", help="re-run only the judge on a saved experiment "
+                                             "(1 chat model call per drafted reply)")
+    rj.add_argument("--experiment", required=True,
+                    help="saved experiment; writes evals/results/<name>-judge2.json")
+    rj.add_argument("--limit", type=int, help="only the first N drafted replies (try 3 first)")
+    rj.add_argument("--force", action="store_true", help="replace an existing -judge2 file")
     jx = sub.add_parser("judge-check-export",
                         help="write 10 judged examples to evals/judge_check.csv for your labels")
     jx.add_argument("--experiment", required=True, help="a finished eval-run experiment name")
     jx.add_argument("--force", action="store_true", help="replace a file that already has labels")
-    sub.add_parser("judge-check-score", help="agreement between the judge and your labels")
+    jx.add_argument("--out", help="CSV to write (default evals/judge_check.csv)")
+    jx.add_argument("--exclude", action="append",
+                    help="an earlier judge-check CSV whose ids to skip (can be repeated)")
+    js = sub.add_parser("judge-check-score", help="agreement between the judge and your labels")
+    js.add_argument("--path", help="labelled CSV to score (default evals/judge_check.csv)")
+    js.add_argument("--experiment",
+                    help="take the judge's verdicts from this results file instead of the CSV")
     sub.add_parser("export-graph", help="write the graph diagram to docs/architecture.md")
 
     args = parser.parse_args(argv)
@@ -165,14 +181,21 @@ def run_command(args: argparse.Namespace) -> None:
             run(args.experiment, limit=args.limit, prompt=args.prompt)
         except ValueError as err:  # bad experiment name
             sys.exit(str(err))
+    elif args.command == "eval-rejudge":
+        sys.path.insert(0, str(ROOT))
+        from evals.rejudge import rejudge
+        try:
+            rejudge(args.experiment, limit=args.limit, force=args.force)
+        except (FileExistsError, FileNotFoundError, ValueError) as err:
+            sys.exit(str(err))
     elif args.command in ("judge-check-export", "judge-check-score"):
         sys.path.insert(0, str(ROOT))
         from evals.judge_check import run_export, run_score
         try:
             if args.command == "judge-check-export":
-                run_export(args.experiment, force=args.force)
+                run_export(args.experiment, force=args.force, out=args.out, exclude=args.exclude)
             else:
-                run_score()
+                run_score(args.path, experiment=args.experiment)
         except (FileExistsError, FileNotFoundError, ValueError) as err:
             sys.exit(str(err))
     elif args.command == "export-graph":

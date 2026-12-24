@@ -116,6 +116,16 @@ def test_judge_returns_two_separate_scores_from_one_call(fake_model):
         assert text in prompt
 
 
+def test_judge_uses_v2_rules_by_default_and_v1_when_asked(fake_model):
+    out = {"route": "retrieve", "reply": "Call 1-800-555-0142.", "articles": ["ARTICLE"]}
+    run_eval.judge({"message": "order 456 is late"}, out)
+    run_eval.judge({"message": "order 456 is late"}, out, judge_prompt="v1")
+    v2, v1 = (call[0].content for call in fake_model.prompts)
+    assert "When in doubt, answer false" in v2 and "ignores those details" in v2
+    assert "When in doubt" not in v1  # v1 kept unchanged for the earlier results
+    assert "{{Order Number}}" in v2  # the placeholder survives the template escaping
+
+
 def test_judge_skips_handoff_without_a_model_call(fake_model):
     result = run_eval.judge({"message": "a person please"}, {"route": "handoff", "reply": "..."})
     assert all(r["score"] is None for r in result["results"])
@@ -217,6 +227,7 @@ def test_run_scores_saves_json_and_prints_table(fake_model, tmp_path, capsys, ou
     assert s["false_alarms"] == 1 and s["misses"] == 0
     saved = json.loads((tmp_path / "baseline-test.json").read_text(encoding="utf-8"))
     assert saved["langsmith_experiment"] == "baseline-test-1a2b" and saved["prompt"] == "baseline"
+    assert saved["judge_prompt"] == "v2"
     hw2 = next(r for r in saved["examples"] if r["id"] == "hw-2")
     assert hw2["comments"]["escalation_correct"].startswith("false alarm")
     assert hw2["outputs"]["articles"]  # kept for the judge check later

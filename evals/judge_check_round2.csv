@@ -1,0 +1,310 @@
+id,expected_intent,message,reply,articles,judge_grounded,judge_grounded_reason,judge_uses_customer_details,judge_uses_customer_details_reason,my_grounded,my_uses_customer_details,note
+bitext-1635,change_order,how do I add some items to order {{Order Number}} ?,"We understand that you would like to make changes to your order with order number {{Order Number}}. We apologize for any inconvenience caused. To better assist you, could you please provide more details about the specific changes you would like to make? Once we have more information, we will be able to help you further and ensure that your order meets your expectations. Thank you for reaching out to us.
+
+ShopNest Support","# Changing an order
+
+**When customers ask this:** Customers want to add, remove or change items in an order.
+
+## Representative answers
+
+### Answer 1
+
+We understand that you would like to make changes to your order with order number {{Order Number}}. We apologize for any inconvenience caused. To better assist you, could you please provide more details about the specific changes you would like to make? Once we have more information, we will be able to help you further and ensure that your order meets your expectations. Thank you for reaching out to us.
+
+### Answer 2
+
+---
+
+# Changing an order
+### Answer 2
+
+We understand that you need assistance in modifying your purchase with the number #{{Order Number}}. Our team is here to help you with any changes you would like to make. Could you please provide us with more details about the modifications you would like to make? This will enable us to offer you the best possible solution. Your satisfaction is our priority, and we appreciate your trust in our services.
+
+### Answer 3
+
+We understand that you're requesting to make changes to purchase number {{Order Number}}. We apologize for any inconvenience caused. To assist you better, could you please provide specific details about the changes you would like to make? Our team is here to help you modify your purchase and ensure your satisfaction.
+
+---
+
+# Tracking an order
+### Answer 2
+
+Thank you for reaching out! I'm here to provide you with the necessary assistance in checking the current status of your order with the number {{Order Number}} {{Order Number}}. 
+
+To track your order, I recommend visiting the '{{Order Tracking}}' section on our website. You will be able to see real-time updates regarding the progress and estimated delivery date of your order. If you encounter any issues or need additional support during the tracking process, please don't hesitate to let me know. I'm here to ensure you have a smooth and satisfactory experience!",true,Every claim and statement in the reply is fully supported by Answer 1 of the changing an order knowledge-base article.,true,The reply correctly uses the order number provided by the customer instead of asking for it again.,true,true,
+bitext-4059,check_invoice,need assistance to find my fucking bill from {{Person Name}},"I understand your need to view the details of your bill. To assist you effectively and locate the correct invoice, could you please provide your account information, a date range, or any additional relevant details? 
+
+ShopNest Support","# Checking an invoice
+### Answer 2
+
+For sure! I understand your need to view the details of bill #{{Invoice Number}}. To assist you effectively, could you please provide me with your account information or any additional details related to this bill? This will enable me to guide you through the process more accurately and ensure a seamless experience for you.
+
+### Answer 3
+
+I comprehend your need to locate and find the details of bill #{{Invoice Number}}. Let's work together to assist you in finding the information you require. Could you please provide me with any additional details such as the date range or any specific information related to the bill? With this information, I can ensure that we find the correct invoice for you.
+
+---
+
+# Getting an invoice
+### Answer 3
+
+I'm on it! I completely understand your need to access bill #{{Invoice Number}}. Let me assist you in retrieving it. Please provide me with some additional information so that I can quickly locate your bill and provide you with the necessary details.
+
+---
+
+# Checking an invoice
+
+**When customers ask this:** Customers want to view or understand an existing invoice.
+
+## Representative answers
+
+### Answer 1
+
+Indeed! I'm here to assist you in locating the details of your bill with the number #{{Invoice Number}}. To retrieve the specific information you need, could you please provide me with some additional context or any relevant details related to this bill? Rest assured, I'll do my best to help you find the information you're looking for.
+
+### Answer 2",true,The reply only asks for general information and does not make any unsupported factual claims or promises.,true,"The customer provided no order or invoice number, so the reply appropriately asks for details to locate the bill.",true,true,
+bitext-7012,complaint,help me to make a customer reclamation against your company,"I'm truly sorry to hear that you need to make a customer claim against our organization. Your feedback and concerns are crucial to us, and we take them very seriously. 
+
+To better assist you, could you please provide the details of your claim, such as the nature of the issue, any relevant documentation, or any steps you have already taken? Providing as much information as possible will allow us to address your claim promptly and effectively. 
+
+Thank you for bringing this to our attention, and I'm here to support you throughout the process.
+
+ShopNest Support","# Making a complaint
+
+**When customers ask this:** Customers are unhappy and want to file a complaint.
+
+## Representative answers
+
+### Answer 1
+
+I'm truly sorry to hear that you need to make a customer claim against our organization. Your feedback and concerns are crucial to us, and I assure you that we take them very seriously. To better assist you, I kindly ask you to provide me with the details of your claim, such as the nature of the issue, any relevant documentation, or any steps you have already taken. Providing as much information as possible will allow us to address your claim promptly and effectively. Thank you for bringing this to our attention, and I'm here to support you throughout the process.
+
+### Answer 2
+
+---
+
+# Making a complaint
+### Answer 3
+
+I've observed that you require assistance in making a claim against our business. I apologize for any inconvenience or dissatisfaction you may have experienced, and I want to assure you that we take customer concerns seriously. To help you with your claim, could you please provide me with more details about the issue you've encountered? This information will help us thoroughly investigate the matter and work towards finding a resolution that meets your satisfaction. Thank you for bringing this matter to our attention, and I am here to support you throughout the process.
+
+---
+
+# Making a complaint
+### Answer 2
+
+I've decoded that you require assistance in filing a consumer claim against our organization. I apologize for any inconvenience you've experienced and assure you that I'm here to support you throughout this process. To help you better, could you please provide me with the details of your complaint? This will allow us to thoroughly understand your concerns and work towards a resolution. Your feedback is vital to us, and we are committed to addressing your issues in a timely and satisfactory manner.
+
+### Answer 3",true,Every claim and statement in the reply is directly supported by the knowledge-base article for making a complaint.,true,"The customer provided no specific details in their initial message, and the reply appropriately asks for the necessary information.",true,true,
+bitext-11072,delete_account,"I have got to close a premium account, I need help","To remove your premium account, you can visit our website and navigate to the account settings section, where you will find the option to delete your account. Alternatively, you can reach out to our customer support team directly for assistance. 
+
+To help us proceed with the account removal and initiate the closure process, could you please provide your account username or any other identifying information associated with your account? 
+
+ShopNest Support","# Deleting an account
+
+**When customers ask this:** Customers want to close or permanently delete their account.
+
+## Representative answers
+
+### Answer 1
+
+We appreciate your inquiry to us for assistance with removing your {{Account Type}} account. I understand that you may be unsure of the necessary steps to cancel it. Rest assured, I'm here to guide you through the process. To remove your {{Account Type}} account, you can either visit our website and navigate to the account settings section, where you will find the option to delete your account. Alternatively, you can reach out to our customer support team directly, and they will be more than happy to assist you with the cancellation. If you have any specific concerns or questions, please don't hesitate to let me know.
+
+### Answer 2
+
+---
+
+# Deleting an account
+### Answer 2
+
+I appreciate your request for assistance in canceling your {{Account Type}} account. It's crucial for us to provide you with the necessary guidance and support during this process. To better assist you, could you please provide me with some specific details about your account cancellation? This information will allow us to address your concerns accurately and offer you the most suitable solutions. Rest assured, we are here to make this cancellation as smooth as possible for you.
+
+### Answer 3
+
+---
+
+# Deleting an account
+### Answer 3
+
+We've received your message to us for assistance with removing your {{Account Type}} account. I understand that you may have various reasons for wanting to close your account, and I want to assure you that I'm here to help you through this process. To proceed with the account removal, I will need some specific details from you. Could you please provide me with your account username or any other identifying information associated with your {{Account Type}} account? This will allow me to locate your account and initiate the closure process. Your privacy and security are of utmost importance to us, and I will ensure that your account is deactivated and any personal information is securely removed.",true,Every factual claim and step provided in the reply is supported by the knowledge-base articles regarding account deletion.,true,The reply appropriately references the premium account type mentioned by the customer and asks for necessary account identification details to proceed.,true,true,
+bitext-14789,edit_account,changing details on {{Account Type}} account,"To update the information on your account, I recommend logging into the ShopNest website where you can easily update the necessary information. 
+
+If you require any assistance or have specific questions regarding the modification process, our dedicated customer support team is available to provide the guidance you need.
+
+ShopNest Support","# Editing account details
+### Answer 3
+
+We truly appreciate your enthusiasm and commitment to modifying the information on your {{Account Type}} account! Your dedication to keeping your account details up to date is commendable, as it allows us to provide you with the best possible service. To ensure the utmost accuracy and security, I recommend logging into our the ShopNest website where you can easily update the necessary information. If you require any assistance or have specific questions regarding the modification process, our dedicated customer support team is available to provide the guidance you need. Remember, your satisfaction is our top priority, and we're here to assist you every step of the way.
+
+---
+
+# Switching account type
+
+**When customers ask this:** Customers want to change to a different account or plan type.
+
+## Representative answers
+
+### Answer 1
+
+Assuredly! I'm thrilled to assist you in transitioning to the {{Account Category}} account and unlocking its incredible benefits:
+
+---
+
+# Switching account type
+1. **Sign In:** Start by logging into our platform.
+2. **Account Settings:** Once inside, navigate to your '{{Settings}}' or '{{Profile}}' section.
+3. **Upgrade Option:** Look for an option labeled '{{Upgrade Account}}' or '{{Account Change}}'.
+4. **{{Account Type}} Selection:** From the available account types, choose the '{{Account Type}}' option.
+5. **Finalize the Switch:** Follow the prompts provided to complete the transition.
+
+Feel free to ask any additional questions or seek further assistance. Your decision to upgrade to the {{Account Type}} account is greatly appreciated, and I'm here to ensure a seamless experience. Enjoy the enhanced benefits and capabilities that come with your new account!",true,Every claim made in the reply regarding how to update account information is directly supported by the knowledge-base article on editing account details.,true,The reply addresses the customer's request to change details on their account without asking for information they already provided.,true,true,
+bitext-15458,get_invoice,how to download my bills from {{Person Name}}?,"To download your bill, please log in to your account on our website. Once logged in, navigate to the ""Billing"" or ""Invoices"" section to view a list of all your invoices. Look for the invoice with {{Person Name}}' name and click on the download button next to it. 
+
+If you encounter any issues or have further questions, please let us know.
+
+ShopNest Support","# Getting an invoice
+
+**When customers ask this:** Customers need a copy of an invoice sent or downloaded.
+
+## Representative answers
+
+### Answer 1
+
+I'm not mistaken your need to download your bill from {{Salutation}} {{Client Last Name}}. Let me guide you through the process. First, please log in to your account on our website. Once you're logged in, navigate to the ""Billing"" or ""Invoices"" section. There, you should see a list of all your invoices. Look for the invoice with {{Person Name}}' name and click on the download button next to it. If you encounter any issues or if you have further questions, please let me know. I'm here to help you every step of the way.
+
+### Answer 2
+
+---
+
+# Getting an invoice
+### Answer 3
+
+I'm on it! I completely understand your need to access bill #{{Invoice Number}}. Let me assist you in retrieving it. Please provide me with some additional information so that I can quickly locate your bill and provide you with the necessary details.
+
+---
+
+# Getting an invoice
+### Answer 2
+
+No problem at all! I completely understand your confusion about how to retrieve your invoice with the number #{{Invoice Number}}. Allow me to guide you through the process step by step. First, log in to your account on our website. Then navigate to the ""Billing"" section, where you should be able to find a tab or link specifically for invoices. Click on that, and you should see a list of all your invoices. Locate the one with the number #{{Invoice Number}} and click on the download or view button next to it. This should allow you to access and download your invoice directly. If you encounter any issues or have further questions along the way, please don't hesitate to let me know. I'm here to help you every step of the way!
+
+### Answer 3",true,The reply accurately follows the instructions from Answer 1 of the knowledge-base article on how to download an invoice.,true,"The reply correctly uses the customer's provided detail, which is the name {{Person Name}}, instead of asking for it again.",true,true,
+bitext-18361,payment_issue,i want assistance to notify of errors with payment,"To ensure we can address this issue as quickly as possible, please provide more details about the trouble you are facing. Any specific error messages or descriptions of the problem would be greatly helpful. Rest assured that we are here to support you throughout this process, and we will work together to find a solution. Thank you for bringing this matter to our attention.
+
+ShopNest Support","# Payment problems
+
+**When customers ask this:** Customers had a payment fail, get declined or charge incorrectly.
+
+## Representative answers
+
+### Answer 1
+
+I can see that you are seeking assistance in notifying us about a trouble you are experiencing with your payment. We appreciate you reaching out to us and providing feedback. To ensure that we can address this issue as quickly as possible, please provide more details about the trouble you are facing. Any specific error messages or descriptions of the problem would be greatly helpful. Rest assured that we are here to support you throughout this process, and we will work together to find a solution. Thank you for bringing this matter to our attention.
+
+### Answer 2
+
+---
+
+# Payment problems
+### Answer 2
+
+I appreciate you reaching out for assistance in reporting problems with your online payment. Rest assured that we are here to guide you through this process. To report the issues you're facing, I kindly request you to provide more specific details about the problem you encountered during your online payment. This will help us understand the situation clearly and take appropriate actions to resolve it. We value your feedback and are committed to ensuring a smooth payment experience for you. Thank you for bringing this to our attention.
+
+### Answer 3
+
+---
+
+# Payment problems
+### Answer 3
+
+Glad you contacted to us to report troubles with your online payment. We understand the importance of resolving these issues promptly and ensuring a smooth payment experience for you. To better assist you, could you please provide some more details about the specific problems you're encountering? Any information you can provide will help us investigate the issue and work towards a solution. Rest assured, we're here to support you every step of the way and will do our best to resolve the troubles you're facing.",true,Every claim and statement in the reply is fully supported by Answer 1 of the knowledge-base articles.,true,The reply correctly uses the customer's mention of payment errors without asking for details that were already provided.,true,true,
+bitext-22133,review,need help leaving an opinion for a product,"To leave a review or feedback for a product, you can visit our website and navigate to the product page. There, you will find an option to leave a review or provide feedback. 
+
+Alternatively, you can visit our website and look for the ""Feedback"" or ""Contact Us"" section to find a form or email address to share your thoughts, or reach out to our customer support team for assistance.
+
+ShopNest Support","# Leaving a review or feedback
+### Answer 3
+
+I'll do my best! We appreciate your interest in providing feedback for our product. Your opinion is invaluable to us as it helps us understand your experience and continuously improve our offerings. To leave feedback, you can visit our website and navigate to the product page. There, you'll find an option to leave a review or provide feedback. We value your thoughts and look forward to hearing from you!
+
+---
+
+# Leaving a review or feedback
+## Representative answers
+
+### Answer 1
+
+Appreciate your message and expressing your interest in submitting feedback for our company. I'm here to assist you with the process. To submit your valuable feedback, you can visit our website and look for the ""Feedback"" or ""Contact Us"" section. There, you will find a form or an email address where you can share your thoughts, experiences, or suggestions. If you prefer, you can also reach out to our customer support team, who will be more than happy to assist you with submitting your feedback. Your insights play a crucial role in helping us improve and provide a better experience for all our customers. Please let me know if there's anything else I can assist you with.
+
+### Answer 2
+
+---
+
+# Leaving a review or feedback
+### Answer 2
+
+I'm on it! We appreciate your interest in providing feedback on our services. Your input is extremely valuable to us as it helps us identify areas for improvement and enhance the overall customer experience. We have a dedicated feedback section on our website where you can share your thoughts and suggestions. Simply visit our website and navigate to the ""Feedback"" or ""Contact Us"" page, where you will find a form to submit your feedback. We look forward to hearing from you and thank you again for taking the time to provide your valuable input!
+
+### Answer 3",true,Every claim made in the reply regarding how to leave a review or feedback is directly supported by the provided knowledge base articles.,true,"The customer provided no specific details other than needing help leaving an opinion, and the reply correctly addresses this request without asking for already stated information.",true,true,
+bitext-25171,track_order,I want to see the status of order {{Order Number}},"To check the status of your order with the order number {{Order Number}}, you can visit the '{{Order Tracking}}' or '{{Online Order Interaction}}' section on our website. There, you will find real-time updates regarding the progress and estimated delivery date of your order. If you encounter any issues or need additional support, please let me know!
+
+ShopNest Support","# Tracking an order
+### Answer 2
+
+Thank you for reaching out! I'm here to provide you with the necessary assistance in checking the current status of your order with the number {{Order Number}} {{Order Number}}. 
+
+To track your order, I recommend visiting the '{{Order Tracking}}' section on our website. You will be able to see real-time updates regarding the progress and estimated delivery date of your order. If you encounter any issues or need additional support during the tracking process, please don't hesitate to let me know. I'm here to ensure you have a smooth and satisfactory experience!
+
+---
+
+# Tracking an order
+
+**When customers ask this:** Customers want to know where their order is.
+
+## Representative answers
+
+### Answer 1
+
+Thank you for reaching out! I'm here to assist you with checking the status of your order with the order number {{Order Number}}. To view the current status, I recommend visiting the '{{Online Order Interaction}}' section on our website, where you'll find detailed information about your order, including its progress and estimated delivery date. If you have any other questions or need further assistance, feel free to let me know. I'm here to help ensure a seamless experience for you!
+
+### Answer 2
+
+---
+
+# Tracking an order
+Remember, tracking your order is not only about being informed but also allows you to have a sense of control over your purchase. Rest assured, I'll do my best to guide you in every step and address any concerns you may have. How else may I assist you today?
+
+### Answer 3
+
+Honored to assist! I'm clued in that you are unsure of how to check the status of your order with the order number {{Order Number}}. I'm here to help guide you through the process. To view the status of your order, you can visit the '{{Order Tracking}}' section on our website. This will provide you with real-time updates on the progress of your purchase. If you have any further questions or need additional assistance, please feel free to ask. It's my priority to ensure you have a seamless experience!",false,"The reply combines unsupported sections from different knowledge base answers, mixing '{{Order Tracking}}' and '{{Online Order Interaction}}' into a single instruction not present in any single article.",true,The reply correctly references the provided order number placeholder instead of asking for it again.,true,true,
+hw-2,change_order,I ordered court shoes in order 333. How can I change the size?,"We understand that you would like to make changes to your order with order number 333. We apologize for any inconvenience caused. 
+
+To better assist you, could you please provide more details about the specific changes you would like to make? Once we have more information, we will be able to help you further and ensure that your order meets your expectations. Thank you for reaching out to us.
+
+ShopNest Support","# Changing an order
+### Answer 2
+
+We understand that you need assistance in modifying your purchase with the number #{{Order Number}}. Our team is here to help you with any changes you would like to make. Could you please provide us with more details about the modifications you would like to make? This will enable us to offer you the best possible solution. Your satisfaction is our priority, and we appreciate your trust in our services.
+
+### Answer 3
+
+We understand that you're requesting to make changes to purchase number {{Order Number}}. We apologize for any inconvenience caused. To assist you better, could you please provide specific details about the changes you would like to make? Our team is here to help you modify your purchase and ensure your satisfaction.
+
+---
+
+# Changing an order
+
+**When customers ask this:** Customers want to add, remove or change items in an order.
+
+## Representative answers
+
+### Answer 1
+
+We understand that you would like to make changes to your order with order number {{Order Number}}. We apologize for any inconvenience caused. To better assist you, could you please provide more details about the specific changes you would like to make? Once we have more information, we will be able to help you further and ensure that your order meets your expectations. Thank you for reaching out to us.
+
+### Answer 2
+
+---
+
+# Cancelling an order
+If you encounter any issues or have further questions, our dedicated support team is available to assist you. You can reach us during Monday to Friday, 9am to 6pm (EST) at 1-800-555-0142, or you can use the Live Chat feature on our www.shopnest.example. Remember, we're committed to ensuring your satisfaction, and we're here to support you every step of the way.",true,Every claim and phrase in the reply is fully supported by the provided knowledge base articles.,false,The reply ignores the specific detail that the customer wants to change the size of their court shoes and asks for the details again.,true,false,

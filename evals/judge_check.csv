@@ -1,0 +1,314 @@
+id,expected_intent,message,reply,articles,judge_grounded,judge_grounded_reason,judge_uses_customer_details,judge_uses_customer_details_reason,my_grounded,my_uses_customer_details,note
+bitext-775,cancel_order,I can't pay for purchase {{Order Number}},"We appreciate you reaching out to us. To ensure that we can address your payment issue as quickly as possible, please provide more details about the trouble you are facing. Any specific error messages or descriptions of the problem would be greatly helpful so we can investigate and work toward a solution. 
+
+ShopNest Support","# Payment problems
+### Answer 3
+
+Glad you contacted to us to report troubles with your online payment. We understand the importance of resolving these issues promptly and ensuring a smooth payment experience for you. To better assist you, could you please provide some more details about the specific problems you're encountering? Any information you can provide will help us investigate the issue and work towards a solution. Rest assured, we're here to support you every step of the way and will do our best to resolve the troubles you're facing.
+
+---
+
+# Payment problems
+### Answer 2
+
+I appreciate you reaching out for assistance in reporting problems with your online payment. Rest assured that we are here to guide you through this process. To report the issues you're facing, I kindly request you to provide more specific details about the problem you encountered during your online payment. This will help us understand the situation clearly and take appropriate actions to resolve it. We value your feedback and are committed to ensuring a smooth payment experience for you. Thank you for bringing this to our attention.
+
+### Answer 3
+
+---
+
+# Payment problems
+
+**When customers ask this:** Customers had a payment fail, get declined or charge incorrectly.
+
+## Representative answers
+
+### Answer 1
+
+I can see that you are seeking assistance in notifying us about a trouble you are experiencing with your payment. We appreciate you reaching out to us and providing feedback. To ensure that we can address this issue as quickly as possible, please provide more details about the trouble you are facing. Any specific error messages or descriptions of the problem would be greatly helpful. Rest assured that we are here to support you throughout this process, and we will work together to find a solution. Thank you for bringing this matter to our attention.
+
+### Answer 2",true,All factual claims made in the reply regarding the need for more details and error messages to investigate the payment issue are fully supported by the knowledge-base articles.,true,The reply correctly uses the order number placeholder provided by the customer and does not ask for it again.,true,true,
+bitext-3820,check_cancellation_fee,I want assistance to check the withdcrawal charge,"To check the cancellation or termination fees, log into your account on our website. Once logged in, navigate to the ""Account"", ""Billing"", ""Fees and Charges"", or ""Cancellation Policy"" section. From there, you will be able to find all the details regarding the termination or cancellation fees applicable. 
+
+If you're still having trouble, please let us know, and we'll be happy to assist you further.
+
+ShopNest Support","# Cancellation fees
+### Answer 3
+
+No problem! I can guide you through the process of checking the early exit fees. To view the fees, you will need to log into your account on our website. Once you're logged in, navigate to the ""Account"" or ""Billing"" section. From there, look for any options related to termination or cancellation fees. You should be able to find the early exit fees listed there. If you're still having trouble, please let me know, and I'll be happy to assist you further.
+
+---
+
+# Cancellation fees
+
+**When customers ask this:** Customers ask whether cancelling costs anything and how much.
+
+## Representative answers
+
+### Answer 1
+
+I'll do my best! I can help you verify the charges for early termination penalties. Just log into your account and navigate to the ""Fees and Charges"" or ""Cancellation Policy"" section, where you'll find all the information you need.
+
+### Answer 2
+
+I'll get right on it! To access information about the termination fees, kindly log in to your account and navigate to the ""Fees and Charges"" section. There you will find all the details regarding the termination fees applicable.
+
+### Answer 3",true,Every claim made in the reply regarding how to check cancellation fees is directly supported by the provided knowledge-base articles.,true,"The customer provided no specific details, and the reply correctly answers the question without asking for redundant information.",true,true,
+bitext-6503,check_refund_policy,see under what circumstances can i ask for reimbursements,"To check the specific situations in which you may be eligible for a refund, please provide the necessary details, such as your order number or relevant information, so that I can assist you further. 
+
+ShopNest Support","# Refund policy
+I hope this clarifies the situations where you might request a refund. If you have any specific concerns or need assistance with a particular order, please provide me with the necessary details, such as the {{Order Number}}, and I'll be more than happy to assist you further.
+
+### Answer 3
+
+I'll get right on it! I understand your desire to know the specific situations in which you can request reimbursements. Let me provide you with a clear breakdown:
+
+---
+
+# Refund policy
+Please note that these are general situations, and different vendors or service providers might have specific nuances in their refund policies. It's always a good idea to consult directly with the vendor or review their terms and conditions for a comprehensive understanding. If you have a specific order or concern, please provide me with the necessary details, such as the order number or relevant information, so that I can assist you further. Your satisfaction is our top priority.
+
+Is there anything else I can help you with today?
+
+### Answer 2
+
+Assuredly! I completely understand your desire to know more about the situations in which you can request refunds. Here are the common scenarios where you may be eligible for a refund:
+
+---
+
+# Tracking a refund
+### Answer 3
+
+I'm aware that you would like to check the status of your reimbursement. Keeping you informed is our top priority. Allow me a moment to review the current status of your refund. Please bear with me, and I'll provide you with the most accurate information available. Thank you for your patience and understanding.",true,"The reply suggests providing an order number to check refund eligibility, which is supported by the knowledge base.",true,"The customer provided no details in their initial message, and the reply appropriately asks for the necessary information without requesting already-stated data.",true,true,
+bitext-10061,create_account,help me to create a {{Account Category}} account,"I'm thrilled to assist you in transitioning to the {{Account Category}} account and unlocking its incredible benefits! If you encounter any challenges, difficulties, or have additional questions during the process, please don't hesitate to reach out. We're here to ensure a smooth and enjoyable experience as you upgrade.
+
+ShopNest Support","# Switching account type
+If you encounter any challenges during the process or have additional questions, please don't hesitate to reach out. We're here to ensure a smooth and enjoyable experience as you upgrade to the {{Account Category}} account. Get ready to enjoy all the exclusive advantages that come with it!
+
+### Answer 2
+
+For sure! I'm thrilled to provide you with the necessary guidance to make the transition to our esteemed {{Account Category}} account:
+
+---
+
+# Switching account type
+If you encounter any difficulties or have any additional questions, feel free to reach out. Your decision to upgrade to the {{Account Category}} account is highly valued, and I'm here to ensure a seamless experience. Enjoy the exclusive benefits that await you with your new profile!
+
+### Answer 3
+
+Assuredly! I'm thrilled to help you make the switch to our {{Account Type}} account and unlock even more powerful features:
+
+---
+
+# Switching account type
+
+**When customers ask this:** Customers want to change to a different account or plan type.
+
+## Representative answers
+
+### Answer 1
+
+Assuredly! I'm thrilled to assist you in transitioning to the {{Account Category}} account and unlocking its incredible benefits:",true,Every claim in the reply regarding the process and benefits is directly supported by the provided knowledge-base articles.,true,The reply successfully uses the placeholder category provided by the customer without asking for it again.,true,true,
+bitext-13626,delivery_period,i want assistance checking when will my item arrive,"To help you check when your item will arrive and provide a precise estimate, could you please provide us with your Order Number or Tracking Number? With this information, we will be able to check the status of your delivery and keep you updated on its progress. 
+
+ShopNest Support","# Delivery times
+### Answer 2
+
+We understand your anticipation and eagerness to know the estimated arrival time of your item. To assist you better, could you please provide us with the {{Order Number}} or {{Tracking Number}}? With that information, we will be able to check the status of your item and give you a precise estimate of the delivery time. Thank you for your understanding and patience.
+
+### Answer 3
+
+We understand that you are eager to know the estimated delivery time for your item. To provide you with the most accurate information, could you please provide us with the {{Tracking Number}} or {{Order Number}}? With this information, we will be able to check the status of your delivery and give you a precise estimate. We appreciate your cooperation in helping us serve you better.
+
+---
+
+# Delivery times
+
+**When customers ask this:** Customers ask how long delivery takes or when their order will arrive.
+
+## Representative answers
+
+### Answer 1
+
+We understand your anticipation to know the estimated arrival time of your item. To provide you with the most accurate information, could you please provide us with the {{Tracking Number}} or {{Order Number}}? With this information, we will be able to check the estimated delivery time of your item and keep you updated on its progress. Your patience is greatly appreciated as we assist you in tracking your package.
+
+### Answer 2
+
+---
+
+# Delivery options
+1. Standard Shipping: The go-to choice for those who appreciate a balance between affordability and delivery time. It usually arrives within {{Date Range}} business days.
+2. Expedited Shipping: If time is of the essence, this option guarantees faster delivery, arriving at your doorstep within {{Date Range}} business days.
+3. Overnight Shipping: Perfect for urgent needs, ensuring next business day delivery.
+4. In-Store Pickup: For the ones who prefer a personal touch, you can choose to collect your items from our our Springfield store.
+
+Remember, these options may vary based on your location and other factors. If you have any specific concerns or if there's anything else I can assist you with, please feel free to ask. Your satisfaction is our utmost priority!
+
+### Answer 2",true,The reply correctly asks for the order or tracking number as supported by the knowledge base articles.,true,"The customer provided no order details, and the reply appropriately asks for the missing information without redundancy.",true,true,"Corrected from false to true: I first marked it false because the reply left out useful article details (standard vs expedited shipping). That is incompleteness, not ungroundedness; under the rubric the reply is grounded."
+bitext-16178,get_refund,assistance demanding restitutions of money,"I can definitely assist you in requesting a refund for your money. To ensure a smooth process and provide you with accurate instructions, could you please provide me with more details about your purchase? This includes the date of purchase, the amount paid, and any order or transaction numbers. 
+
+Rest assured, I'm committed to helping you resolve this matter and ensure you receive the assistance you need.
+
+ShopNest Support","# Getting a refund
+### Answer 2
+
+I can definitely assist you in requesting a refund for your money. I understand that it can be frustrating when you're faced with a situation where you need to seek reimbursement. To ensure a smooth process, may I kindly ask you to provide more details about your purchase? This information will allow me to give you the most accurate guidance on how to proceed with your refund request. Rest assured, I'll be with you every step of the way, ensuring that your concerns are addressed and that you receive the assistance you need to complete the refund process successfully.
+
+### Answer 3
+
+---
+
+# Getting a refund
+### Answer 3
+
+I've ascertained that you need assistance in requesting a refund for your money. I'm here to guide you through the process and ensure you have a smooth experience. To begin, could you please provide me with the details of your purchase, such as the date of purchase, the amount paid, and any order or transaction numbers? Having this information will enable me to provide you with accurate instructions on how to proceed with your refund request. Rest assured, I'm committed to helping you resolve this matter to your satisfaction.
+
+---
+
+# Refund policy
+I hope this clarifies the situations where you might request a refund. If you have any specific concerns or need assistance with a particular order, please provide me with the necessary details, such as the {{Order Number}}, and I'll be more than happy to assist you further.
+
+### Answer 3
+
+I'll get right on it! I understand your desire to know the specific situations in which you can request reimbursements. Let me provide you with a clear breakdown:",true,Every claim in the reply regarding asking for purchase details aligns with the provided knowledge base articles.,true,"The customer provided no specific details in their brief message, and the reply appropriately asks for the necessary purchase information.",true,true,
+bitext-20863,recover_password,I do not know how to reset my user profile PIN code,"To recover your user PIN code, follow these steps:
+
+1. Visit ""www.shopnest.example/account/recover"" (or ""www.shopnest.example/login"").
+2. Click on the ""{{Forgot PIN}}"" option.
+3. Fill in the required details, such as your email address or username, and follow the identity verification instructions.
+4. Check your inbox (and spam or junk folders) for an email containing instructions on how to reset your PIN.
+5. Follow the steps in the email to create a new, secure PIN code.
+
+ShopNest Support","# Recovering a password
+### Answer 3
+
+Of course, I'm here to assist you in recovering your user account PIN code! I know how crucial it is for you to regain access to your account. Let's work together to make it happen:
+
+1. First, head over to the ""www.shopnest.example/login"" of our platform.
+2. Look for the option that says ""{{Forgot PIN}}"" and click on it.
+3. You'll be prompted to provide some information to verify your identity. Follow the instructions carefully.
+4. Once your identity is confirmed, you'll receive an email with further instructions on how to reset your PIN code. Please check your inbox, as well as your spam or junk folders, just in case.
+5. Follow the steps outlined in the email to create a new, secure PIN code for your user account.
+
+---
+
+# Recovering a password
+To recover your user PIN, follow these simple steps:
+
+1. Visit the ""www.shopnest.example/account/recover"" on our platform.
+2. Look for the option that says ""{{Forgot PIN}}"" and click on it.
+3. Fill in the necessary details, such as your email address or username.
+4. Once you've entered the required information, an email will be sent to you with instructions on how to reset your user PIN. Please make sure to check your inbox, as well as the spam or junk folders, just in case it gets redirected there.
+5. Follow the instructions provided in the email to reset your user PIN and regain access to your account.
+
+Should you encounter any issues or need further assistance, please don't hesitate to reach out. We're here to help you every step of the way.
+
+### Answer 3
+
+---
+
+# Recovering a password
+I hope this helps! Remember, our team is always here to support you throughout this process.
+
+### Answer 2
+
+I'm happy to help! I'm here to assist you in recovering your user PIN. I completely understand that it can be challenging to navigate through the process on your own, but don't worry, I've got you covered.
+
+To recover your user PIN, follow these simple steps:",true,Every step and URL provided in the reply is supported by the knowledge-base articles.,true,"The customer provided no specific details, and the reply correctly addresses the issue without asking for unnecessary information.",true,true,
+bitext-23807,set_up_shipping_address,I cannot submit a secondary delivery address,"If you encounter any issues or if the process appears different for you, please provide more information about the specific problem you're facing, and I'll be more than happy to help you through it. Your satisfaction is our top priority!
+
+ShopNest Support","# Adding a shipping address
+If you encounter any issues or have any further questions, please don't hesitate to let me know. I'm here to help!""
+
+### Answer 3
+
+I catch on to the fact that you need assistance in setting up another delivery address. I'm here to help you with that. To add a new delivery address, please follow these steps:
+
+1. Log in to your account.
+2. Navigate to the 'Account' or 'Profile' section.
+3. Locate the 'Shipping Addresses' or similar option.
+4. Click on 'Add New Address' or 'Edit Shipping Addresses'.
+5. Fill in the required fields with the details of your new delivery address.
+6. Double-check the information for accuracy.
+7. Save the changes.
+
+---
+
+# Adding a shipping address
+If you encounter any issues or if the process appears different for you, please provide more information about the specific problem you're facing, and I'll be more than happy to help you through it. Your satisfaction is our top priority!
+
+### Answer 2
+
+I've picked up that you need assistance with entering your new delivery address. Let me guide you through the process:
+
+1. Log in to your account.
+2. Navigate to the 'My Account' or 'Profile' section.
+3. Look for the 'Shipping Addresses' or similar section.
+4. There should be an option to 'Add a New Address' or 'Edit Shipping Addresses'. Select it.
+5. Fill in the required details for your new delivery address in the provided fields.
+6. Double-check the accuracy of the entered information.
+7. Save the changes.
+
+---
+
+# Adding a shipping address
+If you encounter any issues or have any questions along the way, feel free to let me know. It's my priority to ensure you have a smooth experience in setting up your new delivery address.",true,Every claim made in the reply regarding asking for more information if issues are encountered is directly supported by the knowledge-base articles.,true,"The customer provided no specific order details or numbers, and the reply appropriately addresses the general problem stated without asking for redundant information.",false,false,
+bitext-25937,track_refund,I don't know how to check my restitution status,"To check the status of your refund, please provide your order or refund reference number (or any other relevant details). Once we have that information, we will be able to quickly retrieve the details and give you an accurate update on the progress of your reimbursement. 
+
+Thank you for your cooperation and patience!
+
+ShopNest Support","# Tracking a refund
+### Answer 2
+
+Certainly, I understand that you require assistance in checking the current status of your refund. Rest assured, I'm here to help you with that. To provide you with accurate information, could you please provide me with your refund reference number or any other relevant details? This will enable me to quickly retrieve the details and give you an update on the status of your refund. Thank you for your cooperation, and I appreciate your patience while I gather the necessary information.
+
+### Answer 3
+
+---
+
+# Tracking a refund
+### Answer 3
+
+I'm aware that you would like to check the status of your reimbursement. Keeping you informed is our top priority. Allow me a moment to review the current status of your refund. Please bear with me, and I'll provide you with the most accurate information available. Thank you for your patience and understanding.
+
+---
+
+# Tracking a refund
+
+**When customers ask this:** Customers want to know the status of a refund they requested.
+
+## Representative answers
+
+### Answer 1
+
+We understand how important it is for you to receive the restitution of ${{Refund Amount}}. Let me assure you that we are working diligently to process your refund as quickly as possible. I apologize for any inconvenience caused by the delay. To provide you with an accurate update on the status of your refund, could you please provide me with your order or refund reference number? Once I have that information, I will be able to give you a more precise response regarding the progress of your reimbursement. Thank you for your cooperation and patience.
+
+### Answer 2",true,All factual statements in the reply are directly supported by the provided knowledge base articles.,true,"The customer provided no specific details, and the reply appropriately asks for the needed reference number without asking for anything already stated.",true,true,
+hw-3,complaint,"Oh wonderful, order 456 is only two weeks late. Truly amazing service.","If you encounter any difficulties or have further questions, our dedicated team is available to assist you Monday to Friday, 9am to 6pm (EST) at 1-800-555-0142 or through the Live Chat feature on our website at www.shopnest.example. 
+
+ShopNest Support","# Cancelling an order
+If you encounter any difficulties or have further questions throughout the process, our dedicated team is available to assist you. You can reach us during Monday to Friday, 9am to 6pm (EST) at 1-800-555-0142 or engage in a live chat on our website at www.shopnest.example. Your satisfaction is our priority, and we appreciate your trust in our services.
+
+### Answer 3
+
+I've grasped that you need assistance with canceling your purchase with the order number {{Order Number}}. Don't worry, I'm here to help you through this process.
+
+To cancel your purchase, please follow these steps:
+
+---
+
+# Cancelling an order
+If you encounter any difficulties or have further questions during the cancellation process, our dedicated team is available to assist you. You can reach us during Monday to Friday, 9am to 6pm (EST) at 1-800-555-0142 or through the Live Chat feature on our www.shopnest.example. We appreciate your patience and cooperation.
+
+### Answer 2
+
+I'm with you that you are seeking assistance with canceling your purchase with the order number {{Order Number}}. Our team is here to help guide you through the process and ensure a seamless experience. Here's what you need to do:
+
+---
+
+# Tracking an order
+Remember, tracking your order is not only about being informed but also allows you to have a sense of control over your purchase. Rest assured, I'll do my best to guide you in every step and address any concerns you may have. How else may I assist you today?
+
+### Answer 3
+
+Honored to assist! I'm clued in that you are unsure of how to check the status of your order with the order number {{Order Number}}. I'm here to help guide you through the process. To view the status of your order, you can visit the '{{Order Tracking}}' section on our website. This will provide you with real-time updates on the progress of your purchase. If you have any further questions or need additional assistance, please feel free to ask. It's my priority to ensure you have a seamless experience!",true,"All contact details, hours, and website information in the reply are fully supported by the knowledge base articles.",true,"The customer provided an order number and complained about a delay, and the reply appropriately avoids asking for already-stated information.",false,false,

@@ -27,7 +27,7 @@ from evals.upload_eval_set import DATASET_NAME
 from triage.config import get_chat_model
 from triage.data import ROOT
 from triage.graph import run as run_graph
-from triage.prompts import DRAFT_PROMPTS, JUDGE_PROMPT
+from triage.prompts import DRAFT_PROMPTS, JUDGE_PROMPTS, JUDGE_VERSION
 from triage.schemas import JudgeVerdict
 
 RESULTS_DIR = ROOT / "evals" / "results"
@@ -102,14 +102,18 @@ def escalation_correct(outputs: dict, reference_outputs: dict) -> dict:
 
 # --- LLM-as-judge (one model call per drafted reply) ------------------------------------
 
-def judge(inputs: dict, outputs: dict) -> dict:
-    """One judge call returning two separate scores: grounded and uses_customer_details."""
+def judge(inputs: dict, outputs: dict, judge_prompt: str = JUDGE_VERSION) -> dict:
+    """One judge call returning two separate scores: grounded and uses_customer_details.
+
+    judge_prompt picks the grading rules ("v1" or "v2"); evaluate() calls it with
+    the default. eval-rejudge also calls it directly on saved outputs.
+    """
     keys = ("grounded", "uses_customer_details")
     if outputs.get("route") != "retrieve":
         return {"results": [{"key": k, "score": None, "comment": NOT_SCORED_HANDOFF} for k in keys]}
     articles = "\n\n---\n\n".join(outputs.get("articles") or []) or "(no articles)"
-    messages = JUDGE_PROMPT.format_messages(message=inputs["message"], articles=articles,
-                                            reply=outputs.get("reply") or "")
+    messages = JUDGE_PROMPTS[judge_prompt].format_messages(
+        message=inputs["message"], articles=articles, reply=outputs.get("reply") or "")
     try:
         verdict: JudgeVerdict = get_chat_model().with_structured_output(JudgeVerdict).invoke(messages)
     except Exception as exc:  # e.g. quota exhausted: record it, don't stop the experiment
@@ -210,7 +214,8 @@ def run(experiment: str, limit: int | None = None, prompt: str = "baseline") -> 
         data=examples,
         evaluators=EVALUATORS,
         experiment_prefix=experiment,  # LangSmith adds a short suffix to keep names unique
-        metadata={"prompt": prompt, "limit": limit, "dataset": DATASET_NAME},
+        metadata={"prompt": prompt, "judge_prompt": JUDGE_VERSION, "limit": limit,
+                  "dataset": DATASET_NAME},
         max_concurrency=1,  # Gemini free tier: never run examples in parallel
         client=client,
     )
@@ -220,6 +225,7 @@ def run(experiment: str, limit: int | None = None, prompt: str = "baseline") -> 
         "langsmith_experiment": results.experiment_name,
         "dataset": DATASET_NAME,
         "prompt": prompt,
+        "judge_prompt": JUDGE_VERSION,  # which grading rules produced the judge scores
         "limit": limit,
         "n": len(rows),
         "chat_model": os.environ.get("CHAT_MODEL"),
