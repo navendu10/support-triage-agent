@@ -1,6 +1,6 @@
 # support-triage-agent
 
-[![tests](https://github.com/navendu10/support-triage-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/navendu10/support-triage-agent/actions/workflows/tests.yml)
+[![tests](https://github.com/navendu10/support-triage-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/navendu10/support-triage-agent/actions/workflows/tests.yml) · **[Demo video (2½ min)](https://youtu.be/reyrlAponig)**
 
 A support-triage agent for **ShopNest**, a fictional online store, built with LangChain,
 LangGraph and LangSmith in Python. It reads a customer message, works out its category and
@@ -8,8 +8,6 @@ intent (e.g. `REFUND / get_refund`), finds the relevant knowledge-base articles 
 reply, or hands the message to a human. Risky drafts (refunds, legal threats, angry
 customers) pause for a person to approve, edit or reject them, and paused tickets are saved,
 so they can be reviewed later from the CLI or an HTTP API. Every run is traced in LangSmith.
-
-Demo video: *coming soon*.
 
 ## Architecture
 Full diagram: [docs/architecture.md](docs/architecture.md) (generated from the code).
@@ -82,8 +80,7 @@ licensed under the
 [Community Data License Agreement – Sharing, Version 1.0 (CDLA-Sharing-1.0)](https://cdla.dev/sharing-1-0/).
 Thanks to Bitext for making it publicly available.
 
-The labelled eval set (32 messages) is published on Hugging Face as
-[navendu10/shopnest-triage-eval](https://huggingface.co/datasets/navendu10/shopnest-triage-eval)
+The labelled eval set (32 messages) is on Hugging Face as [navendu10/shopnest-triage-eval](https://huggingface.co/datasets/navendu10/shopnest-triage-eval)
 (CDLA-Sharing-1.0, as it is derived from the Bitext dataset).
 
 Code: MIT (see [LICENSE](LICENSE)). Data: CDLA-Sharing-1.0, © Bitext.
