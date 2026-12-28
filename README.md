@@ -1,6 +1,6 @@
 # support-triage-agent
 
-[![tests](https://github.com/navendu10/support-triage-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/navendu10/support-triage-agent/actions/workflows/tests.yml) · **[Demo video (2½ min)](https://youtu.be/reyrlAponig)**
+[![tests](https://github.com/navendu10/support-triage-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/navendu10/support-triage-agent/actions/workflows/tests.yml) · **[Demo video (~3 min)](https://youtu.be/reyrlAponig)**
 
 A support-triage agent for **ShopNest**, a fictional online store, built with LangChain,
 LangGraph and LangSmith in Python. It reads a customer message, works out its category and
