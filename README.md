@@ -87,3 +87,7 @@ The labelled eval set (32 messages) is published on Hugging Face as
 (CDLA-Sharing-1.0, as it is derived from the Bitext dataset).
 
 Code: MIT (see [LICENSE](LICENSE)). Data: CDLA-Sharing-1.0, © Bitext.
+
+## Contributors
+1. **Navendu Vyas** ([@navendu10](https://github.com/navendu10)): author and maintainer.
+2. [Claude Code](https://claude.com/claude-code) (Anthropic): AI pair programmer.
